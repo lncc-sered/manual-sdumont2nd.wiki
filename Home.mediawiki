@@ -1,5 +1,7 @@
 [[images/sdumont_front_container.jpeg]]
 
+'''MANUAL EM CONSTRUÇÃO!'''
+
 =O que é o SDumont=
 
 O supercomputador Santos Dumont (SDumont), adquirido junto a empresa francesa EVIDEN/ATOS/BULL, está localizado na sede do Laboratório Nacional de Computação Científica [https://www.lncc.br LNCC], em Petrópolis-RJ, atuando como nó central (Tier-0) do Sistema Nacional de Processamento de Alto Desempenho - [https://www.lncc.br/sinapad SINAPAD].
