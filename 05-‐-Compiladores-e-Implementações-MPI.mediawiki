@@ -1,0 +1,215 @@
+Compiladores disponíveis
+
+=GNU GCC=
+Inclui os compiladores C/C++/GFortran
+
+* Versão 8.5.0 - Compilador padrão do Sistema Operacional. Não é necessário carregar módulo!
+* Outras versões (6.X, 7.X, 9.X etc) - Disponíveis através do <tt>module</tt>. 
+** Para listar todas as versões disponíveis, executar o comando <tt>module avail gcc</tt>.
+** Para carregar o módulo, executar o comando <tt>module load gcc/<VERSAO></tt>.
+
+[https://github.com/lncc-sered/manual-sdumont2nd/wiki/05-%E2%80%90-Compiladores-e-Implementa%C3%A7%C3%B5es-MPI Início]
+----
+
+=Intel Parallel Studio XE=
+
+Inclui os compiladores C, C++ e Fortran, Integrated Performance Primitives (IPP), Math Kernel Library (MKL), Threading Building Blocks (TBB), Data Analytics Acceleration Library (DAAL), Intel Advisor, Intel VTune Profiler (formerly VTune Amplifier), Intel MPI Library, Intel Trace Analyzer and Collector e Intel Distribution for Python.
+
+Necessário carregar o módulo ou configurar o ambiente!
+
+* Para listar todas as versões disponíveis, executar o comando <tt>module avail intel_psxe</tt>.
+* Para carregar o módulo, executar o comando <tt>module load intel_psxe/<VERSAO></tt>.
+* Outra forma de configurar o Intel PSXE é através do comando <tt>source</tt>. Exemplo: <tt>source /petrobr/app_sequana/modulos2/intel-psxe-<VERSAO>.sh</tt>
+
+<b>OBS:</b> Essa já é uma versão antiga dos compiladores Intel. Recomendamos utilizar através do Intel OneAPI (a seguir).
+
+[https://github.com/lncc-sered/manual-sdumont2nd/wiki/05-%E2%80%90-Compiladores-e-Implementa%C3%A7%C3%B5es-MPI Início]
+----
+
+=Intel OneAPI=
+
+Conjunto de softwares da Intel que veio para substituir o Parallel Studio XE após a versão 2020.
+
+Necessário carregar o módulo ou configurar o ambiente!
+
+* Versões disponíveis
+** 2022: <tt>module load intel-oneapi/2022_sequana</tt>
+** 2022: <tt>module load intel-oneapi/2025.0_sequana</tt>
+
+'''ATENÇÃO''': A partir da versão 2025 Intel OneAPI, os compiladores icc, i++, icpc e ifort foram descontinuados e não estão mais disponíveis. Então é necessário utilizar os comandos abaixo:
+
+*'''<tt>icx</tt>''': Compilador C
+*'''<tt>icpx</tt>''': Compilador C++
+*'''<tt>ifx</tt>''': Compilador Fortran
+
+<u>Exemplo, usando o Intel OneAPI 2025</u>:
+
+```
+#Carrega o módulo
+$ module load intel-oneapi/2025.0_sequana
+
+$ icx --version
+Intel(R) oneAPI DPC++/C++ Compiler 2025.0.4 (2025.0.4.20241205)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/intel/oneapi/2025.0/compiler/2025.0/bin/compiler
+Configuration file: /opt/intel/oneapi/2025.0/compiler/2025.0/bin/compiler/../icx.cfg
+
+$ icc --version
+-bash: icc: comando não encontrado << erro esperado, pois o compilador não está disponível nessa versão!
+
+$ icpx --version
+Intel(R) oneAPI DPC++/C++ Compiler 2025.0.4 (2025.0.4.20241205)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/intel/oneapi/2025.0/compiler/2025.0/bin/compiler
+Configuration file: /opt/intel/oneapi/2025.0/compiler/2025.0/bin/compiler/../icpx.cfg
+
+$ icpc --version
+-bash: icpc: comando não encontrado << erro esperado, pois o compilador não está disponível nessa versão!
+
+$ ifx --version
+ifx (IFX) 2025.0.4 20241205
+Copyright (C) 1985-2024 Intel Corporation. All rights reserved.
+
+$ ifort --version
+-bash: ifort: comando não encontrado << erro esperado, pois o compilador não está disponível nessa versão!
+
+```
+
+[https://github.com/lncc-sered/manual-sdumont2nd/wiki/05-%E2%80%90-Compiladores-e-Implementa%C3%A7%C3%B5es-MPI Início]
+----
+
+=MPI=
+
+As opções de MPI são OpenMPI, MPICH e o Intel MPI (baseado no MPICH e fornecido pelo Intel PSXE ou OneAPI). Para colocar os executáveis ( mpicc , mpif77 , etc) no path , execute um dos comandos abaixo.
+
+==OpenMPI==
+
+* Utilizando compiladores GNU (gcc, g++, gfortran):  
+'''<nowiki>*OBS*</nowiki>''': É necessário carregar apenas o módulo da versão do OpenMPI desejada, pois esta já carrega as dependências necessárias
+ module load openmpi/gnu/4.1.1_sequana
+
+Para uma lista completa das versões do OpenMPI disponíveis:  
+
+ module avail openmpi
+
+==MPICH==
+
+* Listar as versões disponívies: 
+ module avail mpich
+* Carregar o módulo:
+ module load mpich/<VERSAO>
+
+==Intel MPI==
+
+Disponível ao carregar um dos módulos informados em [https://github.com/lncc-sered/manual-sdumont2nd/wiki/Compiladores-e-Implementa%C3%A7%C3%B5es-MPI/_edit#user-content-Intel_Parallel_Studio_XE Parallel Studio XE] ou [https://github.com/lncc-sered/manual-sdumont2nd/wiki/Compiladores-e-Implementa%C3%A7%C3%B5es-MPI/_edit#user-content-Intel_OneAPI OneAPI].
+
+Para compilar uma aplicação com o Intel MPI e os compiladores Intel, é necessário utilizar os seguintes comandos: 
+*'''<tt>mpiicc</tt>''': Compilador C
+*'''<tt>mpiicpc</tt>''': Compilador C++
+*'''<tt>mpiifort</tt>''': Compilador Fortran
+
+Os comandos padrão (mpicc, mpic++, mpif90, mpifort etc) utilizam os compiladores GNU (gcc, g++ e gfortran).
+
+'''ATENÇÃO''': A partir da versão 2025 Intel OneAPI, os compiladores icc, i++, icpc e ifort foram descontinuados e não estão mais disponíveis. Então, para compilar alguma aplicação MPI utilizando os compiladores Intel, é necessário utilizar os comandos abaixo:
+
+*'''<tt>mpiicx</tt>''': Compilador C
+*'''<tt>mpiicpx</tt>''': Compilador C++
+*'''<tt>mpiifx</tt>''': Compilador Fortran
+
+<u>Exemplo, usando o Intel PSXE 2017</u>:
+
+```
+#Carrega o módulo do Intel PSXE
+$ module load intel_psxe/2017_sequana
+
+#Verifica a versão do compilador C
+$ icc --version
+icc (ICC) 17.0.4 20170411
+Copyright (C) 1985-2017 Intel Corporation.  All rights reserved.
+
+#Verifica a versão do compilador MPI C com icc
+$ mpiicc --version
+icc (ICC) 17.0.4 20170411
+Copyright (C) 1985-2017 Intel Corporation.  All rights reserved.
+
+#Verifica a versão do compilador MPI C com GCC
+$ mpicc --version
+gcc (GCC) 8.5.0 20210514 (Red Hat 8.5.0-18)
+Copyright (C) 2018 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+#Verifica a versão do MPI da Intel
+$ mpirun --version
+Intel(R) MPI Library for Linux* OS, Version 2017 Update 3 Build 20170405 (id: 17193)
+Copyright (C) 2003-2017, Intel Corporation. All rights reserved.
+```
+
+<u>Exemplo, usando o Intel OneAPI 2022</u>:
+
+```
+#Carrega o módulo
+$ module load intel-oneapi/2022_sequana
+ 
+$ icc --version
+icc (ICC) 2021.5.0 20211109
+Copyright (C) 1985-2021 Intel Corporation.  All rights reserved.
+ 
+$ mpiicc --version
+icc (ICC) 2021.5.0 20211109
+Copyright (C) 1985-2021 Intel Corporation.  All rights reserved.
+ 
+$ mpicc --version
+gcc (GCC) 8.5.0 20210514 (Red Hat 8.5.0-18)
+Copyright (C) 2018 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+$ mpirun --version
+Intel(R) MPI Library for Linux* OS, Version 2021.5 Build 20211102 (id: 9279b7d62)
+Copyright 2003-2021, Intel Corporation.
+```
+
+<u>Exemplo, usando o Intel OneAPI 2025</u>:
+
+```
+#Carrega o módulo
+$ module load intel-oneapi/2025.0_sequana
+
+$ icx --version
+Intel(R) oneAPI DPC++/C++ Compiler 2025.0.4 (2025.0.4.20241205)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/intel/oneapi/2025.0/compiler/2025.0/bin/compiler
+Configuration file: /opt/intel/oneapi/2025.0/compiler/2025.0/bin/compiler/../icx.cfg
+
+$ mpiicx --version
+Intel(R) oneAPI DPC++/C++ Compiler 2025.0.4 (2025.0.4.20241205)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/intel/oneapi/2025.0/compiler/2025.0/bin/compiler
+Configuration file: /opt/intel/oneapi/2025.0/compiler/2025.0/bin/compiler/../icx.cfg
+
+$ mpiicx -show
+icx -I"/opt/intel/oneapi/2025.0/mpi/2021.14/include" -L"/opt/intel/oneapi/2025.0/mpi/2021.14/lib" -L"/opt/intel/oneapi/2025.0/mpi/2021.14/lib" -Xlinker --enable-new-dtags -Xlinker -rpath -Xlinker "/opt/intel/oneapi/2025.0/mpi/2021.14/lib" -Xlinker -rpath -Xlinker "/opt/intel/oneapi/2025.0/mpi/2021.14/lib" -lmpifort -lmpi -ldl -lrt -lpthread
+
+$ mpiicc --version
+-bash: /opt/intel/oneapi/2025.0/mpi/2021.14/bin/mpiicc: Permission denied <<<< erro esperado, por conta de que esse comando foi desabilitado!
+
+$ mpicc --version
+gcc (GCC) 8.5.0 20210514 (Red Hat 8.5.0-18)
+Copyright (C) 2018 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+$ mpicc --show
+gcc: error: unrecognized command line option ‘--show’; did you mean ‘-Wshadow’?
+[andrercsd@sdumont18 pore01]$ mpicc -show
+gcc -I"/opt/intel/oneapi/2025.0/mpi/2021.14/include" -L"/opt/intel/oneapi/2025.0/mpi/2021.14/lib" -L"/opt/intel/oneapi/2025.0/mpi/2021.14/lib" -Xlinker --enable-new-dtags -Xlinker -rpath -Xlinker "/opt/intel/oneapi/2025.0/mpi/2021.14/lib" -Xlinker -rpath -Xlinker "/opt/intel/oneapi/2025.0/mpi/2021.14/lib" -lmpifort -lmpi -lrt -lpthread -Wl,-z,now -Wl,-z,relro -Wl,-z,noexecstack -Xlinker --enable-new-dtags -ldl
+
+```
+
+[https://github.com/lncc-sered/manual-sdumont2nd/wiki/05-%E2%80%90-Compiladores-e-Implementa%C3%A7%C3%B5es-MPI Início]
+----

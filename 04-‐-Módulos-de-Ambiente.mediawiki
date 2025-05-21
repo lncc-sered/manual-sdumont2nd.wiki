@@ -1,0 +1,39 @@
+O objetivo dos módulos é carregar as variáveis de ambiente e a inclusão no path dos programas e bibliotecas de forma modular. Para isso, o aplicativo <tt>module</tt> é utilizado.
+
+
+=Comandos=
+* Listar todos os módulos/aplicações disponíveis
+ module avail
+
+* Obter informações sobre um módulo
+ module whatis NOME-DO-MODULO 
+ou
+ module help NOME-DO-MODULO
+
+* Carregar um módulo
+ module load NOME-DO-MODULO
+
+* Listar todos os módulos carregados
+ module list
+
+* Remover um módulo
+ module unload NOME-DO-MODULO
+
+* Maiores informações sobre o module
+ man module
+
+* Alguns programas e bibliotecas podem não estar configurados para serem carregados via aplicativo <tt>module</tt>. Nesse caso, é necessário carregar as variáveis de ambiente da seguinte forma:
+
+ source /scratch/app/modulos/NOME-DO-MODULO
+ou 
+ . /scratch/app/modulos/NOME-DO-MODULO
+
+Exemplo
+ source /petrobr/app_sequana/modulos2/intel-psxe-2020_sequana.sh
+
+<b>OBS:</b> Caso necessite de alguma aplicação que não estiver listada nos módulos de ambiente, por favor, solicite a instalação através do e-mail: helpdesk-sdumont@lncc.br, seguindo essas [https://github.com/lncc-sered/manual-sdumont2nd/wiki#user-content-Abrindo_um_chamado_para_instalao_de_Software indicações].
+
+<b>ATENÇÃO!</b> Os módulos com <tt>DISABLED</tt> no mome estão desabilitados e não funcionam mais!
+
+[https://github.com/lncc-sered/manual-sdumont2nd/wiki/04-%E2%80%90-M%C3%B3dulos-de-Ambiente Início]
+----

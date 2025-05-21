@@ -1,0 +1,245 @@
+=Informações gerais=
+
+Os principais comandos do SLURM para verificação e acompanhamento são:
+
+* <tt>squeue [parametros]</tt>: Exibe informações sobre os jobs e o escalonamento
+* <tt>squeue --start</tt>: Exibe o tempo esperado de quando um job entrará em execução (coluna START_TIME)
+* <tt>sinfo [parametros]</tt>: Exibe informações sobre as filas/partições e os nós.
+* <tt>scontrol show jobid #NUMERO-DO-JOB -dd</tt>: Exibe informações detalhadas sobre um job.
+
+Para informações detalhadas de cada um, utilizar o <tt>man COMANDO</tt>
+
+[https://github.com/lncc-sered/manual-sdumont2nd/wiki/08-%E2%80%90-Verificando-status-e-utiliza%C3%A7%C3%A3o Início]
+----
+
+=Status/Reason do job=
+
+Ao executar o comando <tt>squeue</tt> ou <tt>sacct</tt>, o job pode estar em um dos seguintes estados (coluna '''"ST"'''):
+
+* <tt>CA - CANCELLED</tt>: O job foi explicitamente cancelado pelo usuário ou pelo administrador.
+* <tt>CD - COMPLETED</tt>: O job foi terminou normalmente, finalizando todos os seus processos em todos os nós.
+* <tt>CG - COMPLETING</tt>: O job está no processo de finalização. Alguns dos processos ainda podem estar em execução em um dos nós.
+* <tt>F - FAILED</tt>: O job terminou com um código de saída diferente de zero, indicando falha na execução/finalização.
+* <tt>NF - NODE_FAIL</tt>: O job terminou devido a uma falha em um ou mais nós.
+* <tt>PD - PENDING</tt>: O job está aguardando em fila pela alocação/liberação de recursos.
+* <tt>R - RUNNING</tt>: O job em execução.
+* <tt>TO - TIMEOUT</tt>: O job foi terminado por ter alcançado o seu limite de tempo.
+
+
+Ao executar o comando squeue, a coluna ''REASON'' (Razão) explica porque um job está aguardando na fila, com o status <tt>PD - PENDING</tt>. As razões mais comuns são:
+
+* <tt>AssociationJobLimit</tt>: Foi atingido o limite máximo do número de jobs.
+* <tt>PartitionNodeLimit</tt>: O número de nós solicitado pelo job está fora do limite da Fila.
+* <tt>AssocMaxNodesPerJobLimit</tt>: O job solicitou um número de nós acima do permitido.
+* <tt>AssocMaxJobsLimit</tt>: Geralmente ocorre quando excedeu o número de jobs em execução da fila.
+* <tt>AssocMaxWallDurationPerJobLimit</tt>: O job solicitou um tempo de execução maior do que o permitido pela fila
+* <tt>BeginTime</tt>: O job possui um horário determinado para iniciar, que ainda não foi atingido.
+* <tt>Dependency</tt>: O job está aguardando a finalização de uma dependência para poder iniciar.
+* <tt>JobHeldAdmin</tt>: O job foi suspenso pelo administrador.
+* <tt>JobHeldUser</tt>: O job foi suspenso pelo usuário.
+* <tt>NodeDown</tt>: Um ou mais nós necessários para o job está "Down".
+* <tt>PartitionDown</tt>: A fila (partição) solicitada pelo job está "Down".
+* <tt>PartitionInactive</tt>: A fila (partição) solicitada pelo job está Inativa.
+* <tt>Priority</tt>: Um ou mais jobs de maior prioridade estão à frente na fila, aguardando a execução.
+* <tt>ReqNodeNotAvail</tt>: Um ou mais nós solicitados pelo job não estão disponíveis.
+* <tt>Resources</tt>: O job está aguardando os recursos solicitados ficarem disponíveis, geralmente relacionado ao número de nós.
+
+[https://github.com/lncc-sered/manual-sdumont2nd/wiki/08-%E2%80%90-Verificando-status-e-utiliza%C3%A7%C3%A3o Início]
+----
+
+=Visualizando o consumo dos recursos compartilhados=
+
+É possível utilizar o comando <tt>sinfo</tt> para exibir uma visualização personalizada das informações das filas.
+
+'''Visualizando os recursos (CPUS) da fila:'''
+
+```
+$ sinfo -p sequana_cpu -o "%P %.5a %.10l %.6D %C"
+PARTITION AVAIL TIMELIMIT NODES CPUS(A/I/O/T)
+sequana_cpu up infinite 80 12/3828/0/3840
+```
+
+No exemplo acima visualizamos que temos 12 cores ocupados (A), 3828 disponíveis (I), nenhum nó offline (O) e um total de 3840 cores disponíveis (T) na fila.
+
+'''Visualizando os recursos de cada nó da fila:'''
+
+Para visualizar o consumo dos cores de cada nó, devemos acrescentar o parâmentro ''-N'' e adicionar o cabeçalho ''%N'' ao comando:
+
+```
+$ sinfo -N -p sequana_cpu -o "%N %.5a %.10l %.6D %C"
+NODELIST AVAIL TIMELIMIT NODES CPUS(A/I/O/T)
+sdumont6085 up infinite 1 12/36/0/48
+sdumont6086 up infinite 1 0/48/0/48
+sdumont6087 up infinite 1 0/48/0/48
+sdumont6088 up infinite 1 0/48/0/48
+sdumont6089 up infinite 1 0/48/0/48
+...
+```
+
+O resultado apresenta que todos os 12 cores foram alocados no nó sdumont6085. Os demais nós da fila estão totalmente livres.
+
+[https://github.com/lncc-sered/manual-sdumont2nd/wiki/08-%E2%80%90-Verificando-status-e-utiliza%C3%A7%C3%A3o Início]
+----
+
+=Remover jobs da fila ou em execução=
+
+ scancel [parametros] #NUMERO-DO-JOB
+
+[https://github.com/lncc-sered/manual-sdumont2nd/wiki/08-%E2%80%90-Verificando-status-e-utiliza%C3%A7%C3%A3o Início]
+----
+
+
+
+=Informações sobre a Utilização do Cluster=
+
+Para obter informações sobre a utilização dos recursos do SDumont por um projeto, é possível utilizar um dos comandos abaixo:
+
+* <tt>sacct -lj #NUMERO-DO-JOB</tt>: Exibe informações de accounting do job.
+* <tt>sacct -S AAAA-MM-DD -E AAAA-MM-DD -X -A PROJETO</tt>: Exibe a lista dos jobs que foram executados pelo projeto em um determinado período.
+* <tt>sreport -t hours job SizesByAccount start=AAAA-MM-DD end=AAAA-MM-DD Users=USUARIO FlatView Grouping=12001</tt>: Exibe o total (em horas) utilizado durante o período, delimitado pelos parâmetros ''start'' e ''end''.
+* <tt>sreport -t hours cluster AccountUtilizationByUser start=AAAA-MM-DD end=AAAA-MM-DD Accounts=PROJETO</tt>: Exibe a quantidade de horas utilizada pelo projeto durante um período, delimitado pelos parâmetros ''start'' e ''end''.
+* <tt>sacctmgr list user $USER -s format=partition%20,MaxJobs,MaxSubmit,MaxNodes,MaxCPUs,MaxWall</tt>: Exibe as filas que você possui acesso, listando o nome das filas (partition), o número máximo de jobs em execução simultânea (MaxJobs), o número máximo de jobs que podem ser submetidos (MaxSubmit), o número máximo de nós e de cores (MaxNodes e MaxCPUs) e o tempo limite de execução (MaxWall). Lembramos que os direitos de acesso às filas são atribuídos conforme o programa de alocação do seu projeto.
+**'''OBS:''' a variável de ambiente <tt>"$USER"</tt> contém o seu login, logo, o comando da forma como está vai listar as informações para o seu usuário.
+
+Essa informação sobre a utilização também está disponível na [https://intranet.sdumont.lncc.br/ intranet do SDumont], acessível apenas para o coordenador de cada projeto.
+
+
+
+[https://github.com/lncc-sered/manual-sdumont2nd/wiki/08-%E2%80%90-Verificando-status-e-utiliza%C3%A7%C3%A3o Início]
+----
+
+=Informações sobre a Utilização do Espaço de Amazenamento=
+
+As quotas de armazenamento para os projetos Standard, Premium, Embaixadores e Educacionais são únicas por projeto, compartilhada por todos os usuários.
+
+==HOMEDIR - Filesystem NFS /prj==
+
+```
+$ df -h /prj/PROJETO
+
+Sist. Arq.                                 Tam. Usado Disp. Uso% Montado em
+isilonsdnfs.sdumont.lncc.br:/ifs/PROJETO    XX   YY   ZZ    PP   /prj
+```
+
+Onde:
+* <i>XX</i>: Representa o tamanho da quota do projeto no Filesystem /prj (<tt>HOMEDIR</tt>).
+* <i>YY</i>: Representa o quanto está sendo utilizado da quota do projeto no Filesystem /prj (<tt>HOMEDIR</tt>).
+* <i>ZZ</i>: Representa o quanto está disponível da quota do projeto no Filesystem /prj (<tt>HOMEDIR</tt>).
+* <i>PP</i>: Representa o quanto está sendo utilizado, em porcentagem, da quota do projeto no Filesystem /prj (<tt>HOMEDIR</tt>).
+
+==SCRATCH - Filesystem Lustre /scratch==
+
+<b>Utilização do projeto</b>
+```
+$ lfs quota -h -g PROJETO /scratch
+
+Disk quotas for grp PROJETO (gid NUMERO-DO-GID-DO-PROJETO):
+     Filesystem    used   quota   limit   grace   files   quota   limit   grace
+       /scratch     YY      0k      XX       -     FF       0       0       -
+```
+Onde:
+* <i>XX</i>: Representa o tamanho da quota do projeto no Filesystem /scratch (<tt>SCRATCH</tt>).
+* <i>YY</i>: Representa o quanto está sendo utilizado da quota do projeto no Filesystem /scratch (<tt>SCRATCH</tt>).
+* <i>FF</i>: Representa a quantidade de arquivos do projeto no Filesystem /scratch (<tt>SCRATCH</tt>).
+
+OBS: A coluna <tt>quota</tt> vai sempre aparecer com <b>0</b>. Essa coluna não rempresenta o espaço de armazenamento designado para o projeto.
+
+
+<b>Utilização do usuario</b>
+
+
+```
+$ lfs quota -h -u USUARIO /scratch
+
+Disk quotas for usr USUARIO (uid NUMERO-DO-UID-DO-USUARIO):
+     Filesystem    used   quota   limit   grace   files   quota   limit   grace
+       /scratch     YY      0k      0k       -     FF       0       0       -
+```
+Onde:
+* <i>YY</i>: Representa a utilização do usuário, em relação à quota quota do projeto, no Filesystem /scratch (<tt>SCRATCH</tt>).
+* <i>FF</i>: Representa a quantidade de arquivos do usuário no Filesystem /scratch (<tt>SCRATCH</tt>).
+
+OBS¹: A coluna <tt>quota</tt> vai sempre aparecer com <b>0</b>. Essa coluna não rempresenta o espaço de armazenamento designado para o projeto.
+
+OBS²: A coluna <tt>limit</tt> vai sempre aparecer com <b>0</b>. Os usuários do SDUmont não possuem quota específica na área do projeto.
+
+[https://github.com/lncc-sered/manual-sdumont2nd/wiki/08-%E2%80%90-Verificando-status-e-utiliza%C3%A7%C3%A3o Início]
+----
+
+=Variáveis de ambiente do Slurm=
+
+O Slurm configura as seguintes variáveis no ambiente do Job (acessíveis dentro do script de submissão):
+
+* <tt>SLURM_ARRAY_TASK_ID</tt>
+**Job array ID (index) number.
+* <tt>SLURM_ARRAY_JOB_ID</tt>
+**Job array's master job ID number.
+* <tt>SLURM_CHECKPOINT_IMAGE_DIR</tt>
+**Directory into which checkpoint images should be written if specified on the execute line.
+* <tt>SLURM_CLUSTER_NAME</tt>
+**Name of the cluster on which the job is executing.
+* <tt>SLURM_CPUS_ON_NODE</tt>
+**Number of CPUS on the allocated node.
+* <tt>SLURM_CPUS_PER_TASK</tt>
+**Number of cpus requested per task. Only set if the --cpus-per-task option is specified.
+* <tt>SLURM_DISTRIBUTION</tt>
+**Same as -m, --distribution
+* <tt>SLURM_GTIDS</tt>
+**Global task IDs running on this node. Zero origin and comma separated.
+* <tt>SLURM_JOB_ID (and SLURM_JOBID for backwards compatibility)</tt>
+**The ID of the job allocation.
+* <tt>SLURM_JOB_CPUS_PER_NODE</tt>
+**Count of processors available to the job on this node. Note the select/linear plugin allocates entire nodes to jobs, so the value indicates the total count of CPUs on the node. The select/cons_res plugin allocates individual processors to jobs, so this number indicates the number of processors on this node allocated to the job.
+* <tt>SLURM_JOB_DEPENDENCY</tt>
+**Set to value of the --dependency option.
+* <tt>SLURM_JOB_NAME</tt>
+**Name of the job.
+* <tt>SLURM_JOB_NODELIST (and SLURM_NODELIST for backwards compatibility)</tt>
+**List of nodes allocated to the job.
+* <tt>SLURM_JOB_NUM_NODES (and SLURM_NNODES for backwards compatibility)</tt>
+**Total number of nodes in the job's resource allocation.
+* <tt>SLURM_JOB_PARTITION</tt>
+**Name of the partition in which the job is running.
+* <tt>SLURM_LOCALID</tt>
+**Node local task ID for the process within a job.
+* <tt>SLURM_MEM_BIND</tt>
+**Set to value of the --mem_bind option.
+* <tt>SLURM_NODE_ALIASES</tt>
+**Sets of node name, communication address and hostname for nodes allocated to the job from the cloud. Each element in the set if colon separated and each set is comma sepa rated. For example: SLURM_NODE_ALIASES=ec0:1.2.3.4:foo,ec1:1.2.3.5:bar
+* <tt>SLURM_NODEID</tt>
+**ID of the nodes allocated.
+* <tt>SLURMD_NODENAME</tt>
+**Names of all the allocated nodes.
+* <tt>SLURM_NTASKS (and SLURM_NPROCS for backwards compatibility)</tt>
+**Same as -n, --ntasks
+* <tt>SLURM_NTASKS_PER_CORE</tt>
+**Number of tasks requested per core. Only set if the --ntasks-per-core option is specified.
+* <tt>SLURM_NTASKS_PER_NODE</tt>
+**Number of tasks requested per node. Only set if the --ntasks-per-node option is specified.
+* <tt>SLURM_NTASKS_PER_SOCKET</tt>
+**Number of tasks requested per socket. Only set if the --ntasks-per-socket option is specified.
+* <tt>SLURM_PRIO_PROCESS</tt>
+**The scheduling priority (nice value) at the time of job submission. This value is propagated to the spawned processes.
+* <tt>SLURM_PROCID</tt>
+**The MPI rank (or relative process ID) of the current process
+* <tt>SLURM_PROFILE</tt>
+**Same as --profile
+* <tt>SLURM_RESTART_COUNT</tt>
+**If the job has been restarted due to system failure or has been explicitly requeued, this will be sent to the number of times the job has been restarted.
+* <tt>SLURM_SUBMIT_DIR</tt>
+**The directory from which sbatch was invoked.
+* <tt>SLURM_SUBMIT_HOST</tt>
+**The hostname of the computer from which sbatch was invoked.
+* <tt>SLURM_TASKS_PER_NODE</tt>
+**Number of tasks to be initiated on each node. Values are comma separated and in the same order as SLURM_NODELIST. If two or more consecutive nodes are to have the same task count, that count is followed by "(x#)" where "#" is the repetition count. For example, "SLURM_TASKS_PER_NODE=2(x3),1" indicates that the first three nodes will each execute three tasks and the fourth node will execute one task.
+* <tt>SLURM_TASK_PID</tt>
+**The process ID of the task being started.
+* <tt>SLURM_TOPOLOGY_ADDR</tt>
+**This is set only if the system has the topology/tree plugin configured. The value will be set to the names network switches which may be involved in the job's communications from the system's top level switch down to the leaf switch and ending with node name. A period is used to separate each hardware component name.
+* <tt>SLURM_TOPOLOGY_ADDR_PATTERN</tt>
+**This is set only if the system has the topology/tree plugin configured. The value will be set component types listed in SLURM_TOPOLOGY_ADDR. Each component will be identified as either "switch" or "node". A period is used to separate each hardware component type.
+
+
+[https://github.com/lncc-sered/manual-sdumont2nd/wiki/08-%E2%80%90-Verificando-status-e-utiliza%C3%A7%C3%A3o Início]
+----
+

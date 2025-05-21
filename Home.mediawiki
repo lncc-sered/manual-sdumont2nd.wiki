@@ -1,0 +1,56 @@
+[[images/sdumont_front_container.jpeg]]
+
+=O que é o SDumont=
+
+O supercomputador Santos Dumont (SDumont), adquirido junto a empresa francesa EVIDEN/ATOS/BULL, está localizado na sede do Laboratório Nacional de Computação Científica [https://www.lncc.br LNCC], em Petrópolis-RJ, atuando como nó central (Tier-0) do Sistema Nacional de Processamento de Alto Desempenho - [https://www.lncc.br/sinapad SINAPAD].
+
+O SDumont possui capacidade instalada de processamento na ordem de 4 Petaflop/s, apresentando uma configuração híbrida de nós computacionais, no que se refere à arquitetura de processamento paralelo disponível.
+
+Maiores informações no [https://sdumont.lncc.br/index.php Site Oficial do SDumont].
+
+=Sobre este Manual de Utilização=
+Este manual apresenta uma descrição do SDumont, com informações sobre como utilizar, submeter jobs e dúvidas frequentes. 
+
+=Obtendo os scripts de template e exemplo=
+Para acessar os scripts citados neste manual, é possível realizar o clone do repositório:
+
+<tt>git clone https://github.com/lncc-sered/manual-sdumont.git</tt>
+
+=Entrando em contato com o Helpdesk e abrindo chamado=
+
+O principal canal de suporte técnico no SDumont é através do e-mail helpdesk-sdumont@lncc.br
+
+O LNCC utiliza um sistema ticket que, quando recebe um e-mail, registra o chamado associando um ID ao atendimento. Após esse registro, todas as mensagens que são respondidas ou encaminhadas ficam associadas ao ticket atribuído inicialmente.
+
+Para cada mensagem nova recebida, o analista responsável é alertado através do sistema, para que ele possa prosseguir com as ações necessárias. Porém, após o fechamento do chamado, esse alerta não acontece mais e a a mensagem não é mais visualizada. 
+
+Sempre que houver a necessidade de abir um novo chamado ou tratar de uma nova requisição, é necessário enviar um novo e-mail. Se a requisição for feitra através de um e-mail associado a um chamado já encerrado (exemplo, respondendo à um e-mail de um chamado já encerrado, mesmo que alterando o título do e-mail), este não será visualizado pelo Helpdesk.
+
+==Abrindo um chamado para instalação de Software==
+
+O próprio usuário pode realizar a instalação do software a sua área de SCRATCH ou solicitar a instalação que precisa através do canal de oficial de comunicação.
+
+Para que o Helpdesk efetue uma instalação, é necessário nos enviar as informações abaixo durante a abertura do chamado:
+
+* Nome do software:
+* Versão desejada:
+* Compilador (Intel ou GCC):
+* Versão de MPI (se for necessário):
+* Funcionalidades e recursos adicionais que devem ser habilitados durante a compilação:
+* URL para download: 
+* Login e projeto ao qual faz parte:
+
+A lista de softwares instalados no SDumont está disponível com o comando "module avail"
+
+'''ATENÇÃO:''' Em caso de software proprietário, fica a cargo do usuário fornecer a Licença de utilização e demais arquivos necessários para a instalação. A instalação de software proprietário será realizada em diretório de acesso exclusivo ao projeto ou ao usuário solicitante.
+
+==Abrindo um chamado sobre erros de execução==
+
+Sempre que houver erro na execução de algum job e desejar auxílio do Helpdesk, é necessário nos enviar as informações abaixo durante a abertura do chamado:
+
+* Nome do software:
+* Caminho do script de submissão:
+* ID do JOB:
+* Módulo utilizado para a compilação/execução:
+* Login e projeto ao qual faz parte:
+
