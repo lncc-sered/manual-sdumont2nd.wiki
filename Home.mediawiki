@@ -16,7 +16,7 @@ Este manual apresenta uma descrição do SDumont, com informações sobre como u
 =Obtendo os scripts de template e exemplo=
 Para acessar os scripts citados neste manual, é possível realizar o clone do repositório:
 
-<tt>git clone https://github.com/lncc-sered/manual-sdumont.git</tt>
+<tt>git clone https://github.com/lncc-sered/manual-sdumont2nd.git</tt>
 
 =Entrando em contato com o Helpdesk e abrindo chamado=
 
