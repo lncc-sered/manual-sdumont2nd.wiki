@@ -55,7 +55,7 @@ Para descarregar o módulo utilize o comando module unload.
  ~$ module unload arch_cpu_amd/current 
  Unloading AMD CPU architecture Software environment
 
-Após essa ação, os módulos da arquitetura ADM não serão mais exibidos.
+Após essa ação, os módulos da arquitetura AMD CPU não serão mais exibidos.
 
 <b>OBS:</b> Caso necessite de alguma aplicação que não estiver listada nos módulos de ambiente, por favor, solicite a instalação através do e-mail: helpdesk-sdumont@lncc.br, seguindo essas [https://github.com/lncc-sered/manual-sdumont2nd/wiki#user-content-Abrindo_um_chamado_para_instalao_de_Software indicações].
 
