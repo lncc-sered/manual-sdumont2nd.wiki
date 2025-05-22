@@ -2,6 +2,7 @@
 * [Características](https://github.com/lncc-sered/manual-sdumont2nd/wiki/02-%E2%80%90-Caracter%C3%ADsticas)
 * [Informações sobre acesso](https://github.com/lncc-sered/manual-sdumont2nd/wiki/03-%E2%80%90-Informa%C3%A7%C3%B5es-sobre-acesso-e-submiss%C3%A3o)
 * [Módulos de Ambiente](https://github.com/lncc-sered/manual-sdumont2nd/wiki/04-%E2%80%90-M%C3%B3dulos-de-Ambiente)
+* [Catálogo de Softwares](https://github.com/lncc-sered/manual-sdumont2nd/wiki/Cat%C3%A1logo-de-Softwares)
 * [Compiladores e MPI](https://github.com/lncc-sered/manual-sdumont2nd/wiki/05-%E2%80%90-Compiladores-e-Implementa%C3%A7%C3%B5es-MPI)
 * [Gerenciador e Política de Filas](https://github.com/lncc-sered/manual-sdumont2nd/wiki/06-%E2%80%90--Gerenciador-de-filas)
 * [Submissão de jobs](https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs)
