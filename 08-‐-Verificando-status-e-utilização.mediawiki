@@ -131,6 +131,7 @@ Onde:
 OBS: A coluna <tt>quota</tt> vai sempre aparecer com <b>0</b>. Essa coluna não rempresenta o espaço de armazenamento designado para o projeto.
 
 
+
 <b>Utilização do usuario</b>
 
 
@@ -167,6 +168,25 @@ Onde:
 * <i>FF</i>: Representa a quantidade de arquivos do projeto no Filesystem /petrobr (<tt>PETROBR</tt>).
 
 OBS: A coluna <tt>quota</tt> vai sempre aparecer com <b>0</b>. Essa coluna não representa o espaço de armazenamento designado para o projeto.
+
+
+<b>Utilização do usuario</b>
+
+
+```
+$ lfs quota -h -u USUARIO /petrobr
+
+Disk quotas for usr USUARIO (uid NUMERO-DO-UID-DO-USUARIO):
+     Filesystem    used   quota   limit   grace   files   quota   limit   grace
+       /scratch     YY      0k      XX       -     FF       0       0       -
+```
+Onde:
+* <i>XX</i>: Representa o tamanho da quota do projeto no Filesystem /petrobr (<tt>PETROBR</tt>).
+* <i>YY</i>: Representa o quanto está sendo utilizado da quota do projeto no Filesystem /petrobr (<tt>PETROBR</tt>).
+* <i>FF</i>: Representa a quantidade de arquivos do usuário no Filesystem /scratch (<tt>SCRATCH</tt>).
+
+OBS¹: A coluna <tt>quota</tt> vai sempre aparecer com <b>0</b>. Essa coluna não rempresenta o espaço de armazenamento designado para o projeto.
+
 ----
 
 
