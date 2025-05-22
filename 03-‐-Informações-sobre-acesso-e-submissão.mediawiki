@@ -13,16 +13,26 @@ Hostname do balanceador de carga para acesso ao SDumont2nd. Os usuários de proj
 
  ssh login.name@login.sdumont2nd.lncc.br
 
-Após concluir a conexão o usuário será direcionado para um dos dois nós de login abaixo. Os nós possuem configurações distintas.
+Após concluir a conexão o usuário será direcionado para um dos dois nós de login abaixo.
 *sdumont2nd4
-*sdumont2nd5
+*sdumont2nd6
 
-O acesso também poderá ser feito diretamente para o nó de login desejado, entretanto, em casos de manutenções programadas o um dos nós de login poderá estar offline sem prévio aviso.
+O acesso também poderá ser feito diretamente para o nó de login desejado, entretanto, em casos de manutenções programadas o um dos nós de login poderá estar offline sem prévio aviso. Recomendamos sempre utilizar o nome login.sdumont2nd.lncc.br.
 
 ==Projetos de Parceiros PETROBRAS e ICTs==
-'''sdumont2nd7.lncc.br'''
+'''sdumont2nd5.lncc.br - 146.134.176.6'''
 
+ ssh login.name@146.134.176.6
+
+Ou acessar o balanceador de carga e depois saltar para o nó sdumont2nd5. O nome sdumont2nd5 está registrado somente no ambiente do SDumont2nd.
+ ssh login.name@login.sdumont2nd.lncc.br
+ ssh login.name@sdumont2nd5
 
 ==Projetos PETROBRAS==
-'''sdumont2nd6.lncc.br'''
+'''sdumont2nd7.lncc.br - 146.134.176.8'''
 
+ ssh login.name@146.134.176.8
+
+Ou acessar o balanceador de carga e depois saltar para o nó sdumont2nd8. O nome sdumont2nd8 está registrado somente no ambiente do SDumont2nd.
+ ssh login.name@login.sdumont2nd.lncc.br
+ ssh login.name@sdumont2nd8
