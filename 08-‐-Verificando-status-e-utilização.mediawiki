@@ -54,29 +54,30 @@ Ao executar o comando squeue, a coluna ''REASON'' (Razão) explica porque um job
 '''Visualizando os recursos (CPUS) da fila:'''
 
 ```
-$ sinfo -p sequana_cpu -o "%P %.5a %.10l %.6D %C"
-PARTITION AVAIL TIMELIMIT NODES CPUS(A/I/O/T)
-sequana_cpu up infinite 80 12/3828/0/3840
+$ sinfo -p lncc-h100 -o "%P %.5a %.10l %.6D %C"
+PARTITION AVAIL  TIMELIMIT  NODES CPUS(A/I/O/T)
+lncc-h100    up   infinite     18 4/1532/192/1728
 ```
 
-No exemplo acima visualizamos que temos 12 cores ocupados (A), 3828 disponíveis (I), nenhum nó offline (O) e um total de 3840 cores disponíveis (T) na fila.
+No exemplo acima visualizamos que temos 4 cores ocupados (A), 1532 disponíveis (I), 192 offline (O) e um total de 1728 cores disponíveis (T) na fila.
 
 '''Visualizando os recursos de cada nó da fila:'''
 
 Para visualizar o consumo dos cores de cada nó, devemos acrescentar o parâmentro ''-N'' e adicionar o cabeçalho ''%N'' ao comando:
 
 ```
-$ sinfo -N -p sequana_cpu -o "%N %.5a %.10l %.6D %C"
+$ sinfo -N -p lncc-h100 -o "%N %.5a %.10l %.6D %C"
 NODELIST AVAIL TIMELIMIT NODES CPUS(A/I/O/T)
-sdumont6085 up infinite 1 12/36/0/48
-sdumont6086 up infinite 1 0/48/0/48
-sdumont6087 up infinite 1 0/48/0/48
-sdumont6088 up infinite 1 0/48/0/48
-sdumont6089 up infinite 1 0/48/0/48
+sdumont2nd2000    up   infinite      1 1/95/0/96
+sdumont2nd2001    up   infinite      1 1/95/0/96
+sdumont2nd2002    up   infinite      1 1/95/0/96
+sdumont2nd2003    up   infinite      1 1/95/0/96
+sdumont2nd2004    up   infinite      1 0/96/0/96
+sdumont2nd2005    up   infinite      1 0/96/0/96
 ...
 ```
 
-O resultado apresenta que todos os 12 cores foram alocados no nó sdumont6085. Os demais nós da fila estão totalmente livres.
+O resultado apresenta que os 4 cores alocados correspondem a 1 core de cada um dos nós sdumont2nd[2000-2003]. Os demais nós da fila estão totalmente livres.
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/08-%E2%80%90-Verificando-status-e-utiliza%C3%A7%C3%A3o Início]
 ----
@@ -112,24 +113,9 @@ Essa informação sobre a utilização também está disponível na [https://int
 
 As quotas de armazenamento para os projetos Standard, Premium, Embaixadores e Educacionais são únicas por projeto, compartilhada por todos os usuários.
 
-==HOMEDIR - Filesystem NFS /prj==
+==Filesystem Lustre - Projetos SINAPAD==
 
-```
-$ df -h /prj/PROJETO
-
-Sist. Arq.                                 Tam. Usado Disp. Uso% Montado em
-isilonsdnfs.sdumont.lncc.br:/ifs/PROJETO    XX   YY   ZZ    PP   /prj
-```
-
-Onde:
-* <i>XX</i>: Representa o tamanho da quota do projeto no Filesystem /prj (<tt>HOMEDIR</tt>).
-* <i>YY</i>: Representa o quanto está sendo utilizado da quota do projeto no Filesystem /prj (<tt>HOMEDIR</tt>).
-* <i>ZZ</i>: Representa o quanto está disponível da quota do projeto no Filesystem /prj (<tt>HOMEDIR</tt>).
-* <i>PP</i>: Representa o quanto está sendo utilizado, em porcentagem, da quota do projeto no Filesystem /prj (<tt>HOMEDIR</tt>).
-
-==SCRATCH - Filesystem Lustre /scratch==
-
-<b>Utilização do projeto</b>
+<b>Utilização do projeto em /scratch</b>
 ```
 $ lfs quota -h -g PROJETO /scratch
 
@@ -165,6 +151,24 @@ OBS²: A coluna <tt>limit</tt> vai sempre aparecer com <b>0</b>. Os usuários do
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/08-%E2%80%90-Verificando-status-e-utiliza%C3%A7%C3%A3o Início]
 ----
+
+==Filesystem Lustre - Projetos PETROBRAS e Parceiros/ICTs==
+<b>Utilização do projeto em /petrobr</b>
+```
+$ lfs quota -h -g PROJETO /petrobr
+
+Disk quotas for grp PROJETO (gid NUMERO-DO-GID-DO-PROJETO):
+     Filesystem    used   quota   limit   grace   files   quota   limit   grace
+       /petrobr     YY      0k      XX       -     FF       0       0       -
+```
+Onde:
+* <i>XX</i>: Representa o tamanho da quota do projeto no Filesystem /petrobr (<tt>PETROBR</tt>).
+* <i>YY</i>: Representa o quanto está sendo utilizado da quota do projeto no Filesystem /petrobr (<tt>PETROBR</tt>).
+* <i>FF</i>: Representa a quantidade de arquivos do projeto no Filesystem /petrobr (<tt>PETROBR</tt>).
+
+OBS: A coluna <tt>quota</tt> vai sempre aparecer com <b>0</b>. Essa coluna não representa o espaço de armazenamento designado para o projeto.
+----
+
 
 =Variáveis de ambiente do Slurm=
 
