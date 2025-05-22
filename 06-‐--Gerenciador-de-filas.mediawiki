@@ -13,34 +13,34 @@ O gerenciador de filas utilizado é o '''Slurm v24.05.3''' (Customizado pela ATO
 | lncc-cpu_amd
 | 24:00:00
 |-
-| lncc-cpu_amd_dev
+| lncc-cpu_amd_dev<sup>1</sup>
 | 00:20:00
 |-
 | lncc-h100
 | 24:00:00
 |-
-| lncc-h100_shared
+| lncc-h100_shared<sup>2</sup>
 | 24:00:00
 |-
-| lncc-h100-dev
+| lncc-h100-dev<sup>1</sup>
 | 00:20:00
 |-
 | lncc-gh200
 | 24:00:00
 |-
-| lncc-gh200_shared
+| lncc-gh200_shared<sup>2</sup>
 | 24:00:00
 |-
-| lncc-gh200_dev
+| lncc-gh200_dev<sup>1</sup>
 | 00:20:00
 |-
 | lncc-mi300a
 | 24:00:00
 |-
-| lncc-mi300a_shared
+| lncc-mi300a_shared<sup>2</sup>
 | 24:00:00
 |-
-| lncc-mi300a_dev
+| lncc-mi300a_dev<sup>1</sup>
 | 00:20:00
 |-
 | lncc-grace
@@ -60,7 +60,7 @@ O gerenciador de filas utilizado é o '''Slurm v24.05.3''' (Customizado pela ATO
 | 24:00:00
 |-
 | ict-h100
-| 00:20:00
+| 24:00:00
 |-
 | ict-gh200
 | 24:00:00
@@ -69,7 +69,7 @@ O gerenciador de filas utilizado é o '''Slurm v24.05.3''' (Customizado pela ATO
 | 24:00:00
 |-
 | petrobr-cpu_amd
-| 00:20:00
+| 24:00:00
 |-
 | petrobr-h100
 | 24:00:00
@@ -78,38 +78,34 @@ O gerenciador de filas utilizado é o '''Slurm v24.05.3''' (Customizado pela ATO
 | 24:00:00
 |-
 | petrobr-mi300a
+| 24:00:00
+|-
+| cpu_adm_dev<sup>1</sup>
 | 00:20:00
 |-
-| cpu_adm_dev
+| h100_dev<sup>1</sup>
 | 00:20:00
 |-
-| h100_dev
+| gh200_dev<sup>1</sup>
 | 00:20:00
 |-
-| gh200_dev
-| 00:20:00
-|-
-| mi300a_dev
+| mi300a_dev<sup>1</sup>
 | 00:20:00
 |-
 |}
 
 ----
+
 * <sup>1</sup>: Filas de desenvolvimento e teste, com limites reduzidos. Essas filas devem ser utilizadas para testar o script de submissão e a correta execução da aplicação, além de possibilitar execuções rápidas, como a preparação de arquivos de entrada. <b>A prioridade dessas filas é maior, para que os testes possam entrar em execução mais rapidamente.</b>
 
-* <sup>2</sup>: Filas especiais para jobs que necessitam de longa duração.
+* <sup>2</sup>: Filas que permitem a alocação compartilhada de recursos. É possível alocar um subconjunto dos recursos computacionais do nó e compartilhar o nó de processamento com jobs de outros usuários.
 
-* <sup>3</sup>: As filas sequana_cpu_bigmem* estão configuradas com nós que possuem 768 GB de memória RAM. O acesso a essas filas é exclusivo para projetos '''Premium'''.
+==Regras de utilização==
 
-* <sup>4</sup>: A fila <b>gdl</b> é destinada a utilizar o nó Bull Sequana focado em Machine Learning/Deep Learning.
+*Com exceção das filas '''*dev''', é '''obrigatório''' informar o tempo estimado de execução dos jobs. Essa configuração é feita através do parâmetro <tt>--time=HH:MM:SS</tt>. Caso o parâmetro <tt>--time</tt> não seja informado, ocorrerá o erro: <tt>error: Job submit/allocate failed: Requested time limit is invalid (missing or exceeds some limit)</tt>
 
-* '''OBS.1''': Além dos limites das filas para cada usuário, ainda há um limite global por projeto, que é compartilhado por todos os usuários do mesmo. Cada projeto está limitado em '''100 jobs (executando [RUNNING] ou em espera [PENDING])''' por vez em todo o cluster. Ao ultrapassar esse limite, os jobs submetidos ficaram com o status '''PENDING''' e o motivo ('''REASON''') '''AssociationJobLimit''' ou '''AssociationResourceLimit'''.
+*
 
-* '''OBS.2''': As filas '''sequana_cpu''' e '''sequana_cpu_long''' permitem o uso compartilhado do nó de execução. O parâmetro <tt>--exclusive</tt> '''NÃO DEVE SER UTILIZADO'''. Quando o usuário não informar a quantidade de cores (parâmetros <tt>-n</tt>, <tt>--ntasks</tt>, <tt>--ntasks-per-node</tt>, <tt>--ntasks-per-socket</tt>, <tt>--tasks-per-node</tt>) desejados, o SLURM reservará um core por nó solicitado. Quando o usuário não especificar a quantidade de memória a ser utilizada (parâmetros <tt>--mem</tt> ou <tt>--mem-per-cpu</tt>), o SLURM reservará '''8GB''' por core solicitado, não sendo elegíveis para iniciar a execução.
-
-* '''OBS.3''': As filas '''sequana_gpu*''' permitem o uso compartilhado do nó de execução. O parâmetro <tt>--exclusive</tt> '''NÃO DEVE SER UTILIZADO'''. Quando o usuário não informar a quantidade de cores (parâmetros <tt>-n</tt>, <tt>--ntasks</tt>, <tt>--ntasks-per-node</tt>, <tt>--ntasks-per-socket</tt>, <tt>--tasks-per-node</tt>) desejados, o SLURM reservará um core por nó solicitado. Quando o usuário não especificar a quantidade de memória a ser utilizada (parâmetros <tt>--mem</tt> ou <tt>--mem-per-cpu</tt>), o SLURM reservará '''8GB''' por core solicitado. Mais informações sobre a submissão/utilização das filas GPU [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs#user-content-Jobs_para_as_filas_GPU aqui].
-
-* '''OBS.4''': Com exceção das filas '''*dev''', é '''obrigatório''' informar o tempo estimado de execução dos jobs. Essa configuração é feita através do parâmetro <tt>--time=HH:MM:SS</tt>. Caso o parâmetro <tt>--time</tt> não seja informado, ocorrerá o erro: <tt>error: Job submit/allocate failed: Requested time limit is invalid (missing or exceeds some limit)</tt>
 
 * '''OBS.5''': Os projetos dos programas de alocação '''Educacional''' e '''Embaixadores''' possuem limites e acessos reduzidos. 
 
