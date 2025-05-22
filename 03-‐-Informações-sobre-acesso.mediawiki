@@ -17,7 +17,7 @@ Após concluir a conexão o usuário será direcionado para um dos dois nós de 
 *sdumont2nd4 - 146.134.176.5
 *sdumont2nd5 - 146.134.176.6
 
-O acesso também poderá ser feito diretamente para o nó de login desejado, entretanto, em casos de manutenções programadas o um dos nós de login poderá estar offline sem prévio aviso. Recomendamos sempre utilizar o nome login.sdumont2nd.lncc.br.
+O acesso também poderá ser feito diretamente para o nó de login desejado, entretanto, em casos de manutenções programadas um dos nós de login poderá estar offline sem prévio aviso. Recomendamos sempre utilizar o nome login.sdumont2nd.lncc.br.
 
 ==Projetos de Parceiros PETROBRAS e ICTs==
 '''sdumont2nd7.lncc.br - 146.134.176.8'''
