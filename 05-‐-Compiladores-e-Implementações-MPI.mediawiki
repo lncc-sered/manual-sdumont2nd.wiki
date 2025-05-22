@@ -115,58 +115,99 @@ As opções de MPI são OpenMPI e o Intel MPI (baseado no MPICH e fornecido pelo
 
 A estrutura de módulos de ambiente está organizada para permitir a identificação da versão do compilador desejado.
 
-*'''openmpi'''/versão -> TODO
-*'''openmpi/adm'''/versão -> Utilizando compiladores AMD
-*'''openmpi/adm/ilp64'''/versão -> Utilizando compiladores AMD com suporte a ILP64
-*'''openmpi/gnu'''/versão -> Utilizando compiladores GNU (gcc, g++, gfortran)
-*'''openmpi/gnu/ilp64'''/versão -> Utilizando compiladores GNU (gcc, g++, gfortran) com suporte a ILP64
-*'''opnempi/intel'''/versão -> TODO
-*'''openmpi/intel1api'''/versão -> Utilizando compiladores Intel oneAPI
-*'''openmpi/intel1api/ilp64'''/versão -> Utilizando compiladores Intel oneAPI com suporte a ILP64
+Recomendamos utilizar '''uma das versões listadas abaixo!''' As outras vesões, listadas através do <tt>module av openmpi</tt> não funcionam corretamente.
+
+*'''openmpi/gnu'''/''versão'' -> Utilizando compiladores GNU (gcc, g++, gfortran)
+** Não é necessário carregar nenhum módulo adicional. Ex:
+```
+$ module load openmpi/gnu/5.0.5.1.0
+$ mpicc --show
+gcc -I/opt/mpi/openmpi/5.0.5.1.0/include -I/opt/mpi/openmpi/5.0.5.1.0/fortran-gnu/include -g -m64 -L/usr/lib64 -L/opt/mpi/openmpi/5.0.5.1.0/lib -L/opt/mpi/openmpi/5.0.5.1.0/fortran-gnu/lib -lmpi
+
+$ mpicc --version
+gcc (GCC) 11.4.1 20231218 (Red Hat 11.4.1-3)
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+```
+
+*'''openmpi/intel1api'''/''versão'' -> Utilizando compiladores Intel oneAPI
+** É necessário carregar, '''anteriormente''', o módulo dos compiladores Intel oneAPI. Ex:
+```
+$ module load intel_oneapi/2025.0
+$ module load openmpi/intel1api/4.1.6.15.1
+
+$ mpicc --show
+icx -I/opt/mpi/openmpi/4.1.6.15.1/include -I/opt/mpi/openmpi/4.1.6.15.1/fortran-intel1api/include -g -m64 -L/usr/lib64 -L/opt/mpi/openmpi/4.1.6.15.1/lib -L/opt/mpi/openmpi/4.1.6.15.1/fortran-intel1api/lib -lmpi
+
+$ mpicc --version
+Intel(R) oneAPI DPC++/C++ Compiler 2025.0.4 (2025.0.4.20241205)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /scratch/app/intel_oneapi/2025/compiler/2025.0/bin/compiler
+Configuration file: /scratch/app/intel_oneapi/2025/compiler/2025.0/bin/compiler/../icx.cfg
+```
 
 
-* Utilizando compiladores GNU (gcc, g++, gfortran):  
-'''<nowiki>*OBS*</nowiki>''': É necessário carregar apenas o módulo da versão do OpenMPI desejada, pois esta já carrega as dependências necessárias
- module load openmpi/gnu/5.0.5.1.0
+*'''openmpi/adm'''/''versão'' -> Utilizando compiladores AMD
+** É necessário carregar, '''anteriormente''', o módulo dos compiladores AMD. Ex:
 
-Para uma lista completa das versões do OpenMPI disponíveis:  
+```
+$ module load amd-compilers/5.0.0
+$ module load openmpi/amd/5.0.5.1.0
 
- module avail openmpi
+$ mpicc --show
+clang -I/opt/mpi/openmpi/5.0.5.1.0/include -I/opt/mpi/openmpi/5.0.5.1.0/fortran-amd/include -g -m64 -L/usr/lib64 -L/opt/mpi/openmpi/5.0.5.1.0/lib -L/opt/mpi/openmpi/5.0.5.1.0/fortran-amd/lib -lmpi
 
+$ mpicc --version
+AMD clang version 17.0.6 (CLANG: AOCC_5.0.0-Build#1377 2024_09_24)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/AMD/aocc-compiler-5.0.0/bin
 
-*Utilizando compiladores Intel OneAPI 2025:
+```
+[https://github.com/lncc-sered/manual-sdumont2nd/wiki/05-%E2%80%90-Compiladores-e-Implementa%C3%A7%C3%B5es-MPI Início]
+----
+
+==MPI Intel OneAPI 2025==
 
 Carregar o módulo
  $ module load intel_oneapi/2025.0
 
-Verificar as versões
- $ icx --version
- Intel(R) oneAPI DPC++/C++ Compiler 2025.0.4 (2025.0.4.20241205)
- Target: x86_64-unknown-linux-gnu
- Thread model: posix
- InstalledDir: /scratch/app/intel_oneapi/2025/compiler/2025.0/bin/compiler
- Configuration file: /scratch/app/intel_oneapi/2025/compiler/2025.0/bin/compiler/../icx.cfg
+Compiladores MPI
+*'''<tt>mpiicx</tt>''', '''<tt>mpiicpx</tt>''' e '''<tt>mpiifx</tt>''': Compiladores Intel
+*'''<tt>mpicc</tt>''', '''<tt>mpicxx</tt>''', '''<tt>mpif90</tt>''', '''<tt>mpifc</tt>''' e '''<tt>mpif77</tt>''': Compiladores GNU/GCC
 
- $ mpiicx --version
- Intel(R) oneAPI DPC++/C++ Compiler 2025.0.4 (2025.0.4.20241205)
- Target: x86_64-unknown-linux-gnu
- Thread model: posix
- InstalledDir: /scratch/app/intel_oneapi/2025/compiler/2025.0/bin/compiler
- Configuration file: /scratch/app/intel_oneapi/2025/compiler/2025.0/bin/compiler/../icx.cfg
+Verificar as versões
 
  $ mpiicx -show
  icx -I"/scratch/app/intel_oneapi/2025/mpi/2021.14/include" -L"/scratch/app/intel_oneapi/2025/mpi/2021.14/lib" -L"/scratch/app/intel_oneapi/2025/mpi/2021.14/lib" -Xlinker --enable-new-dtags -Xlinker -rpath -Xlinker "/scratch/app/intel_oneapi/2025/mpi/2021.14/lib" -Xlinker -rpath -Xlinker "/scratch/app/intel_oneapi/2025/mpi/2021.14/lib" -lmpifort -lmpi -ldl -lrt -lpthread
 
- $ mpicc --version
- gcc (GCC) 11.4.1 20231218 (Red Hat 11.4.1-3)
- Copyright (C) 2021 Free Software Foundation, Inc.
- This is free software; see the source for copying conditions.  There is NO
- warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
  $ mpicc -show
  gcc -I"/scratch/app/intel_oneapi/2025/mpi/2021.14/include" -L"/scratch/app/intel_oneapi/2025/mpi/2021.14/lib" -L"/scratch/app/intel_oneapi/2025/mpi/2021.14/lib" -Xlinker --enable-new-dtags -Xlinker -rpath -Xlinker "/scratch/app/intel_oneapi/2025/mpi/2021.14/lib" -Xlinker -rpath -Xlinker "/scratch/app/intel_oneapi/2025/mpi/2021.14/lib" -lmpifort -lmpi -lrt -lpthread -Wl,-z,now -Wl,-z,relro -Wl,-z,noexecstack -Xlinker --enable-new-dtags -ldl
 
-```
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/05-%E2%80%90-Compiladores-e-Implementa%C3%A7%C3%B5es-MPI Início]
 ----
+
+==MPI NVIDIA HPC SDK==
+
+Carregar o módulo
+ $ module load nvhpc/25.1
+
+Compiladores MPI
+*'''<tt>mpicc</tt>''', '''<tt>mpicxx</tt>''', '''<tt>mpif90</tt>''', '''<tt>mpifort</tt>''' e '''<tt>mpif77</tt>'''
+
+[https://github.com/lncc-sered/manual-sdumont2nd/wiki/05-%E2%80%90-Compiladores-e-Implementa%C3%A7%C3%B5es-MPI Início]
+----
+
+=Bibliotecas Otimizadas=
+
+* Intel MKL: Disponível através do módulo do Intel OneAPI
+** [https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html Mais informações]
+* Cuda Math Libraries: Disponível através do módulo do NVIDIA HPC SDK
+** [https://docs.nvidia.com/hpc-sdk/#math-libraries Mais informações]
+* AMD Optimizing CPU Libraries (AOCL): Disponível através do módulos: <tt>module load amd-libraries/5.0.0</tt>
+** [https://www.amd.com/pt/developer/aocl.htm Mais informações]
