@@ -24,11 +24,11 @@ ou
 =Módulos por arquitetura=
 Os módulos de ambiente estão agrupados por arquitetura. É necessário carregar o módulo da arquitetura desejada para que as aplicações compatíveis sejam visualizadas.
 
-* arch_apu_amd -> habilita os módulos específicos para a arquitetura APU da AMD (MI300A)
-* arch_arm -> habilita os módulos específicos para a arquitetura ARM
-* arch_cpu_amd -> habilita os módulos específicos para a arquitetura CPU AMD
-* arch_gpu -> habilita os módulos específicos para a arquitetura GPU Nvidia (H100)
-* arch_gpu_sc -> habilita os módulos específicos para a arquitetura GPU Nvidia Grace-Hopper SuperChip (GH200)
+* '''arch_apu_amd''' -> habilita os módulos específicos para a arquitetura APU da AMD (MI300A)
+* '''arch_arm''' -> habilita os módulos específicos para a arquitetura ARM
+* '''arch_cpu_amd''' -> habilita os módulos específicos para a arquitetura CPU AMD
+* '''arch_gpu''' -> habilita os módulos específicos para a arquitetura GPU Nvidia (H100)
+* '''arch_gpu_sc''' -> habilita os módulos específicos para a arquitetura GPU Nvidia Grace-Hopper SuperChip (GH200)
 
 Exemplo: Visualizar as aplicações da arquitetura GPU
  ~$ module load arch_gpu/current 
