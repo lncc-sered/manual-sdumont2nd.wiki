@@ -1,12 +1,12 @@
 =Nós SDumont Expansão (BullSequana X)=
 [[images/BullSequanaX1000.jpg]]
 
-Conjunto de equipamentos, adquiridos em 2019, baseados na tecnologia BullSequana. Este ambiente é composto de 2x Células BullSequana X1000 (que atinge um total de 4,0 Pflops RPeak - Theoretical peak) com processadores Intel, GPU NVIDIA, Armazenamento Lustre e conectividade de Alto desempenho (Infiniband EDR de 100Gb/s).
+Conjunto de equipamentos, adquiridos em 2024, baseados na tecnologia BullSequana. Este ambiente é composto de 6x Racks BullSequana XH3000 (que atinge um total de 2,0 Pflops RPeak - Theoretical peak) com processadores Intel, AMD, ARM, GPU NVIDIA, APU AMD, Armazenamento Lustre e conectividade de Alto desempenho (Infiniband NDR de 400Gb/s).
 
-No total, o ambiente conta com 18.048 núcleos de CPU e 376 GPUs, distribuídos em 376 nós computacionais, possuindo a configuração abaixo.
+No total, o ambiente conta com 20.064 núcleos de CPU, 392 GPUs Nvidia e 36 APUs AMD, distribuídos em 180 nós computacionais, possuindo a configuração abaixo.
 
-==BullSequana X3420 - AMD Genoa-X 9684X (CPU)==
-* 60 nós computacionais BullSequana X3420 (CPU)
+==BullSequana X3420 - AMD Genoa-X 9684X==
+* 60 nós computacionais BullSequana X3420
 ** 2 x AMD Genoa-X 9684X 96c (Total de Cores por nó: 192)
 ** 24 x 64 GB DDR5-4800 (Total de memória por nó: 1536 GB)
 ** 1 x 3.8 TB SSD M2 PRO 22110
@@ -15,7 +15,7 @@ No total, o ambiente conta com 18.048 núcleos de CPU e 376 GPUs, distribuídos 
 ----
 
 ==BullSequana X3145-H - Nvidia Hopper HGX H100==
-* 62 nós computacionais BullSequana X3145-H (h100)
+* 62 nós computacionais BullSequana X3145-H
 ** 2x Intel Xeon SHR 48C HBM2,350W M9468 (Total de Cores por nó: 96)
 ** 4 x Nvidia Hopper HGX H100 SXM 80GB HBM3
 ** 16 x 64 GB DDR5-4800 RDIMM (Total de memória por nó: 1024 GB)
@@ -24,8 +24,8 @@ No total, o ambiente conta com 18.048 núcleos de CPU e 376 GPUs, distribuídos 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/02-%E2%80%90-Caracter%C3%ADsticas Início]
 ----
 
-==BullSequana X3515-H - Nvidia Grace-Hopper SuperChip (GH200)==
-*36 nós computacionais BullSequana X3515-H (GH200)
+==BullSequana X3515-H - Nvidia Grace-Hopper SuperChip==
+*36 nós computacionais BullSequana X3515-H
 ** 4x Nvidia GraceHopper SuperChip, contendo:
 *** Processador Grace ARM64 Neoverse V2 72c (Total de Cores por nó: 4 x 72 = 288)
 *** Nvidia Hopper HGX GH200 SXM 96GB HBM3 (Total de GPUs por nó: 4)
@@ -35,7 +35,7 @@ No total, o ambiente conta com 18.048 núcleos de CPU e 376 GPUs, distribuídos 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/02-%E2%80%90-Caracter%C3%ADsticas Início]
 ----
 
-==BullSequana G838-R80 - AMD Instinct MI300A APU (MI300A)==
+==BullSequana G838-R80 - AMD Instinct MI300A APU==
 *18 nós computacionais BullSequana G838-R80
 ** 2 x APU AMD Instinct MI300A APU GPU 128GB HBM3, contendo:
 *** Processador CPU AMD 'Zen 4' x86 CPU 24c (Total de Cores por nó: 2 x 24 = 48)
@@ -58,28 +58,47 @@ No total, o ambiente conta com 18.048 núcleos de CPU e 376 GPUs, distribuídos 
 
 =Filesystem e Armazenamento=
 
-O SDumont conta com um Filesystem Lustre v2.12, utilizado como "Scratch", implementado através do ClusterStor 9000 v3.3 da Cray/HPE. Essa implementação do Lustre é composta por 1 nó MDS (com 1 MDT) e 10 nós OSSs (cada um servindo 1 OST), disponibilizando um espaço total de armazenamento de 1,7 PB (<i>Nota: Esse equipamento, denominado Lustre Base, é da primeira versão do SDumont. Tendo sido instalado em 2015, foi descontinuado em 2025</i>).
+O SDumont2nd  não possui um HOMEDIR em sistema de armazenamento dedicado, nos moldes do SDumont (HOMEDIR -> /prj). Desse forma, tanto a variável $HOME quando a $SCRATCH apontam para a área de armazenamento do Lustre (/scratch ou /petrobr).
 
-Atualmente (a partir de 2025), o principal Filesystem Lustre utilizado no SDumont como "Scratch" é implementado através do ClusterStor L300 da Cray/HPE. Essa implementação do Lustre é composta por 1 nó MDS (com 1 MDT) e 6 nós OSSs (cada um servindo 1 OST), disponibilizando um espaço total de armazenamento de 1,1 PB.
+'''IMPORTANTE: Os dados armazenado no SDumont2nd NÃO POSSUEM BACKUP. Os usuários são responsáveis por manter uma copia dos seus dados.'''
 
-O "Home" dos usuários '''(acessível apenas no nó de login)''', é fornecido através de NFS pelo storage DellEMC ISILON, disponibilizando um espaço total de 650 TB.
+Os arquivos podem ser copiados de e para o SDumont2nd através da Internet utilizando o comando o "scp" do SSH.
 
+Para movimentação dos dados entre o SDumont e o SDumont2nd deverá ser utilizado o DTN (Data Transfer Node). Mais detalhes em [DTN - Data Transfer Node]
+
+O SDumont2nd possui dois sistemas de armazenamento para servir aos usuários. Um dedicado aos usuários de projetos SINAPAD (gerenciados pelo Comitê Gestor do SDumont) e outro dedicado aos projetos de parceria com a PETROBRAS.
+
+==Filesystem para projetos SINAPAD==
+O Filesystem Lustre utilizado como "Scratch" é implementado através do DDN EXAScaler ES400NVX2-S Híbrido NVMe+HDD, disponibilizando um espaço total de armazenamento de 3,0 PB. O sistema é capaz de fornecer mais de 40 GB/s de escrita sequencial e mais de 80 GB/s de leitura, além de 25 GB/s para escrita a partir do pool de HDD.
+
+==Filesystem para projetos PETROBRAS e ICTs==
+O Filesystem Lustre utilizado como "Scratch" é implementado através do DDN EXAScaler ES400NVX2-SE, disponibilizando um espaço total de armazenamento de 2,2 PB. O sistema é capaz de fornecer mais de 56 GB/s de escrita sequencial e mais de 70 GB/s de leitura sequencial.
+
+Com 2 desses sistemas, a solução será capaz de manter mais de 100 GB/s para operações de leitura sequencial e mais de 60 GB/s para operações de escrita sequencial.
+
+==Estrutura do sistema de arquivos==
 Essas áreas de armazenamento devem ser utilizadas da seguinte forma:
 
-*'''Scratch''': Estrutura montada a partir do diretório <tt>/scratch</tt>. Utilizado para armazenar todos os arquivos que serão utilizados durante a execução de um job (scripts de submissão, executáveis, dados de entrada, dados de saída etc).
+'''Projetos SINAPAD PREMIUM'''
+*A área de SCRATCH dos projetos SINAPAD possui a seguinte estrutura: /scratch/SIGLA-DO-PROJETO
+*Essa é a área compartilhada entre todos os usuários do projeto.
+*Possui uma única quota para todo o projeto definida no momento da criação.
+*O HOMEDIR dos usuários de projetos SINAPAD possui a estrutura /scratch/SIGLA-DO-PROJETO/LOGIN.USUARIO
+*Esse é o local onde deverão armazenar os dados utilizados para processamento e as respectivas saídas.
 
-**Cada projeto possui um espaço de armazenamento ('''<tt>/scratch/NOME-DO-PROJETO</tt>'''), cujo tamanho depende do tipo do programa de alocação e da quantidade solicitada, e é compartilhado por todos os usuários do projeto.
+'''Projetos PETROBRAS'''
+*A área de SCRATCH dos projetos PETROBRAS possui a seguinte estrutura: /petrobr/SIGLA-DO-PROJETO
+*Essa é a área de uso comum entre todos os usuários pertencentes á esse projeto e é onde deverão armazenar os dados utilizados para processamento e as respectivas saídas.
+*Possui uma única quota para todo o projeto definida no momento da criação.
+*O HOMEDIR dos usuários de projetos PETROBRAS possuirão a seguinte estrutura: /petrobr/home/LOGIN.USUARIO.
+*Cada usuário possui quota de 100GB. 
 
-**Cada usuário possui um diretório dentro dessa área ('''<tt>/scratch/NOME-DO-PROJETO/USERNAME</tt>'''), que pode ser acessado diretamente através da variável de ambiente '''<tt>$SCRATCH</tt>''' (configurada automaticamente durante o login).
-
-**'''IMPORTANTE''': os arquivos presentes no Scratch são passíveis de remoção automática após 60 dias sem terem sido modificados. Por isso se sugere que, assim que um job termine sua execução, os dados relevantes que resultem do job sejam transferidos para a área de armazenamento do Home.
-
-
-*'''Home''': Estrutura montada a partir do diretório '''<tt>/prj/HOME-DO-PROJETO</tt>'''. Utilizado para armazenar códigos-fonte, binários executáveis, bibliotecas, resultados e demais arquivos que se queira manter durante toda a vigência do projeto.
-
-* Cada projeto possui um espaço de armazenamento, cujo tamanho depende do tipo do programa de alocação e da quantidade solicitada, e que é compartilhado por todos os usuários do projeto.
-
-'''IMPORTANTE: tanto o Scratch como o Home não possuem backup no LNCC. Usuários podem copiar seus arquivos de e para o SDumont usando o "scp" do SSH.'''
+'''Projetos de parceiros PETROBRAS e ICTs'''
+* A área de SCRATCH dos projetos PARCEIROS/ICTs possui a seguinte estrutura: /petrobr/parceirosbr/SIGLA-DO-PROJETO
+* Essa é a área de uso comum entre todos os usuários pertencentes á esse projeto e é onde deverão armazenar os dados utilizados para processamento e as respectivas saídas.
+* Possui uma única quota para todo o projeto definida no momento da criação.
+* O HOMEDIR dos usuários de projetos PARCEIROS/ICTs possuirão a seguinte estrutura: /petrobr/parceirosbr/home/LOGIN.USUARIO
+* Cada usuário possui quota de 100GB.
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/02-%E2%80%90-Caracter%C3%ADsticas Início]
 ----
