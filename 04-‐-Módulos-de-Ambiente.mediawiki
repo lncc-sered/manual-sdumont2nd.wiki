@@ -36,7 +36,7 @@ Exemplo: Visualizar as aplicações da arquitetura GPU
 
 Ao listar o módulos disponíveis, serão exibidas as aplicações compatíveis com a arquitetura GPU
  ~$ module avail
- -------------------------------------------------- /scratch/app/modulefiles_extra/gpu ---------------------------------------------------
+ --------------------------------- /scratch/app/modulefiles_extra/gpu ---------------------------------
    amber/amber24+ambertools25    gromacs/2022.1_nv_container    gromacs/2024.5_openmpi-4.1_gnu (D)
    cuda/12.9                     gromacs/2022.3_nv_container    lammps-gpu-OpenMPI/2024.08.29
    fftw/3.3_nvhpc                gromacs/2023.2_nv_container    namd/3.0.1_multicore_cuda.tcl
