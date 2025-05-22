@@ -5,30 +5,53 @@ Conjunto de equipamentos, adquiridos em 2019, baseados na tecnologia BullSequana
 
 No total, o ambiente conta com 18.048 núcleos de CPU e 376 GPUs, distribuídos em 376 nós computacionais, possuindo a configuração abaixo.
 
-==Bull Sequana X1120 (CPU)==
-* 246 nós computacionais Bull Sequana X1120 (CPU)
-** 2x Intel Xeon Cascade Lake Gold 6252
-** 48 núcleos (24c por CPU)
-** 384 GB de memória RAM
+==BullSequana X3420 - AMD Genoa-X 9684X (CPU)==
+* 60 nós computacionais BullSequana X3420 (CPU)
+** 2 x AMD Genoa-X 9684X 96c (Total de Cores por nó: 192)
+** 24 x 64 GB DDR5-4800 (Total de memória por nó: 1536 GB)
+** 1 x 3.8 TB SSD M2 PRO 22110
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/02-%E2%80%90-Caracter%C3%ADsticas Início]
 ----
 
-==Bull Sequana X1120 (CPU BIGMEM)==
-* 36 nós computacionais Bull Sequana X1120 (CPU)
-** 2x Intel Xeon Cascade Lake Gold 6252
-** 48 núcleos (24c por CPU)
-** 768 GB de memória RAM
+==BullSequana X3145-H - Nvidia Hopper HGX H100==
+* 62 nós computacionais BullSequana X3145-H (h100)
+** 2x Intel Xeon SHR 48C HBM2,350W M9468 (Total de Cores por nó: 96)
+** 4 x Nvidia Hopper HGX H100 SXM 80GB HBM3
+** 16 x 64 GB DDR5-4800 RDIMM (Total de memória por nó: 1024 GB)
+** 1 x 3.8 TB SSD M2 PRO 22110
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/02-%E2%80%90-Caracter%C3%ADsticas Início]
 ----
 
-==Bull Sequana X1120 (GPU)==
-*94 nós computacionais Bull Sequana X1120 (GPU)
-** 2x Intel Xeon Skylake 6252
-** 48 núcleos (24c por CPU)
-** 384 GB de memória RAM
-** 4x NVIDIA Volta V100 GPU
+==BullSequana X3515-H - Nvidia Grace-Hopper SuperChip (GH200)==
+*36 nós computacionais BullSequana X3515-H (GH200)
+** 4x Nvidia GraceHopper SuperChip, contendo:
+*** Processador Grace ARM64 Neoverse V2 72c (Total de Cores por nó: 4 x 72 = 288)
+*** Nvidia Hopper HGX GH200 SXM 96GB HBM3 (Total de GPUs por nó: 4)
+** 4x 128 GB de memória LPDDR5x + 4 x 96GB HBM3 (Total de memória por nó: 896 GB)
+** 1x 3.8 TB SSD M2 PRO 22110
+
+[https://github.com/lncc-sered/manual-sdumont2nd/wiki/02-%E2%80%90-Caracter%C3%ADsticas Início]
+----
+
+==BullSequana G838-R80 - AMD Instinct MI300A APU (MI300A)==
+*18 nós computacionais BullSequana G838-R80
+** 2 x APU AMD Instinct MI300A APU GPU 128GB HBM3, contendo:
+*** Processador CPU AMD 'Zen 4' x86 CPU 24c (Total de Cores por nó: 2 x 24 = 48)
+*** 1 x GPU AMD CDNA3 128GB HBM3
+** 2 x 128GB HBM3 (Total de memória por nó: 256 GB)
+** 1 x 3.84 TB SATA3 SSD 1.5 DWPD
+
+[https://github.com/lncc-sered/manual-sdumont2nd/wiki/02-%E2%80%90-Caracter%C3%ADsticas Início]
+----
+
+==BullSequana H263-V60 - Nvidia Grace-Grace SuperChip==
+*4 nós computacionais BullSequana H263-V60
+** 1 x Nvidia Grace-Grace SuperChip, contendo
+*** 2 x Processador Grace ARM64 Neoverse V2 72c (Total de Cores por nó: 2 x 72 = 144)
+** 960 GB 
+** 1 x 3.84TB M.2_PCIe Gen 4x4_SSD_1DWDP
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/02-%E2%80%90-Caracter%C3%ADsticas Início]
 ----
