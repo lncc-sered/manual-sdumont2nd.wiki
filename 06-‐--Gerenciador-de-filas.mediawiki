@@ -162,27 +162,11 @@ Para ter uma lista dos jobs em relação à prioridade (e seus fatores), é poss
 ou
  squeue -O jobid,username:20,partition:20,PriorityLong" ou "squeue -O jobid,username:20,partition:20,PriorityLong -p fila1,fila2
 
-==Utilização de UA's==
-
-Caso um projeto já tenham utilizado todas as UA's solicitadas, ele não é impedido de utilizar o SDumont, porém a prioridade de seus jobs é reduzida. Através do SLURM é possível saber se um projeto já consumiu todas as UA's utilizando um dos seguintes comandos:
-
-* Listando a QOS associada às filas: <tt>sacctmgr list user $USER -s format=partition%20,qos</tt>
-
-* Listando a QOS associada aos jobs em fila (pendentes ou em execução): <tt>squeue --me -O jobid,partition:20,qos</tt>
-
-As '''QOSs''' usuais são "Normal" e "Low" (atribuída quando um projeto consumiu todas as UAs e que representa uma redução de 5% da prioridade).
-
 ==Prioridade das filas==
 Cada fila possui uma prioridade específica, sendo que as de desenvolvimento (*_dev) possuem uma prioridade maior do que outras, já que são de curta duração e com o intuito de testar jobs pequenos.
 
-==Uso compartilhado dos nós entre as filas==
-Muitas das filas compartilham os nós de computação, o que aumenta o tempo de espera. Por exemplo, a fila '''sequana_cpu''' e '''sequana_cpu_long''' compartilham os mesmos nós. Dessa forma, alguns nós podem ficar alocados na fila '''sequana_cpu_long''' por até '''30 dias''', aumentando o tempo de espera na fila '''sequana_cpu'''. Importante ressaltar que quando um nó está alocado em uma fila, ele não fica disponível para as outras, mesmo que nele esteja sendo utilizado apenas 1 core.
-
-Um fator importante e que influencia no aumento do tempo de espera na fila é o constante crescimento do número de usuários utilizando o SDumont.
-
 ==Previsão do início da execução de um job==
-O comando <tt>--mem-per-cpu</tt> exibe o tempo esperado de quando um job pendente ('''PENDING''') entrará em execução (coluna <tt>START_TIME</tt>). A data prevista informada pelo parâmetro <tt>--start</tt> é constantemente alterada levando em conta os fatores mencionados acima. Dependendo dos recursos solicitados (tempo de execução, número de nós/cores), alguns jobs acabam aguardando na fila por um tempo maior que o previsto.
+O comando <tt>squeue -O JobID,Partition,StartTime -t PD -u $USER</tt> exibe o tempo esperado de quando um job pendente ('''PD = PENDING''') entrará em execução (coluna <tt>START_TIME</tt>). A data prevista informada é constantemente alterada levando em conta os fatores de prioridade que são constantemente recalculados. Dependendo dos recursos solicitados (tempo de execução, número de nós/cores), alguns jobs acabam aguardando na fila por um tempo maior que o previsto.
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/06-%E2%80%90--Gerenciador-de-filas Início]
 ----
-
