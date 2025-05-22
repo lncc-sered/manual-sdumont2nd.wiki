@@ -87,6 +87,26 @@ Compiladores
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/05-%E2%80%90-Compiladores-e-Implementa%C3%A7%C3%B5es-MPI Início]
 ----
 
+==AMD Optimizing Compilers (AOCC)==
+
+O compilador AOCC foi projetado para compilação de alto desempenho em CPUs x86 de linguagens de programação C, C++ e Fortran. Ele oferece otimizações dependentes e independentes de destino, com foco específico em processadores AMD Zen. Essas otimizações proporcionam vantagem de desempenho para aplicações com tempo crítico, especialmente na área de computação de alto desempenho (HPC). O ambiente do compilador AOCC simplifica e acelera o processo de desenvolvimento e ajuste para aplicações x86 escritas em C, C++ e Fortran.
+
+
+'''Disponível através do módulo amd-compilers/5.0.0'''
+
+ module load amd-compilers/5.0.0
+
+Site oficial e documentação: https://www.amd.com/en/developer/aocc.html
+
+Compiladores
+
+*'''<tt>clang</tt>''': Compilador C
+*'''<tt>clang++</tt>''': Compilador C++
+*'''<tt>flang</tt>''': Compilador Fortran
+
+[https://github.com/lncc-sered/manual-sdumont2nd/wiki/05-%E2%80%90-Compiladores-e-Implementa%C3%A7%C3%B5es-MPI Início]
+----
+
 =MPI=
 
 As opções de MPI são OpenMPI e o Intel MPI (baseado no MPICH e fornecido pelo OneAPI). Para colocar os executáveis ( mpicc , mpif77 , etc) no path , execute um dos comandos abaixo.
