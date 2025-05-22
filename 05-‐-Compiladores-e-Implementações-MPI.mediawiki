@@ -31,7 +31,7 @@ https://www.intel.com/content/www/us/en/developer/articles/guide/download-docume
 <u>Exemplo, usando o Intel OneAPI 2025</u>:
 
 ```
-#Carrega o módulo
+Carrega o módulo
 $ module load intel-oneapi/2025.0
 
 $ icx --version
@@ -95,10 +95,10 @@ Para uma lista completa das versões do OpenMPI disponíveis:  
 
 *Utilizando compiladores Intel OneAPI 2025:
 
-#Carrega o módulo
+Carregar o módulo
  $ module load intel_oneapi/2025.0
 
-#Verifica as versões
+Verificar as versões
  $ icx --version
  Intel(R) oneAPI DPC++/C++ Compiler 2025.0.4 (2025.0.4.20241205)
  Target: x86_64-unknown-linux-gnu
