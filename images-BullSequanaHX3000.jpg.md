@@ -1,0 +1,1 @@
+![](https://insidehpc.com/wp-content/uploads/2022/03/BullSequana-XH3000-insideHPC.png)
