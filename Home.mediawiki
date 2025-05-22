@@ -3,15 +3,14 @@
 '''MANUAL EM CONSTRUÇÃO!'''
 
 =O que é o SDumont=
+O supercomputador Santos Dumont (SDumont) está localizado na sede do Laboratório Nacional de Computação Científica (LNCC), em Petrópolis-RJ, atuando como nó central (Tier-0) do Sistema Nacional de Processamento de Alto Desempenho - SINAPAD.
 
-O supercomputador Santos Dumont (SDumont), adquirido junto a empresa francesa EVIDEN/ATOS/BULL, está localizado na sede do Laboratório Nacional de Computação Científica [https://www.lncc.br LNCC], em Petrópolis-RJ, atuando como nó central (Tier-0) do Sistema Nacional de Processamento de Alto Desempenho - [https://www.lncc.br/sinapad SINAPAD].
-
-O SDumont possui capacidade instalada de processamento na ordem de 4 Petaflop/s, apresentando uma configuração híbrida de nós computacionais, no que se refere à arquitetura de processamento paralelo disponível.
+Em 2024 o SDumont sofreu uma atualização significativa aumentando sua capacidade instalada de processamento na ordem de 20 Petaflop/s (20 x 1015 float-point operations per second), apresentando uma configuração híbrida de nós computacionais, no que se refere à arquitetura de processamento paralelo disponível. Essa atualização é refenciada como supercomputador Santos Dumont 2, SDumont2 ou SDumont2nd.
 
 Maiores informações no [https://sdumont.lncc.br/index.php Site Oficial do SDumont].
 
 =Sobre este Manual de Utilização=
-Este manual apresenta uma descrição do SDumont, com informações sobre como utilizar, submeter jobs e dúvidas frequentes. 
+Este manual apresenta uma descrição do SDumont2nd, com informações sobre como utilizar, submeter jobs e dúvidas frequentes. 
 
 =Obtendo os scripts de template e exemplo=
 Para acessar os scripts citados neste manual, é possível realizar o clone do repositório:
@@ -20,7 +19,7 @@ Para acessar os scripts citados neste manual, é possível realizar o clone do r
 
 =Entrando em contato com o Helpdesk e abrindo chamado=
 
-O principal canal de suporte técnico no SDumont é através do e-mail helpdesk-sdumont@lncc.br
+O principal canal de suporte técnico no SDumont2nd é através do e-mail helpdesk-sdumont@lncc.br
 
 O LNCC utiliza um sistema ticket que, quando recebe um e-mail, registra o chamado associando um ID ao atendimento. Após esse registro, todas as mensagens que são respondidas ou encaminhadas ficam associadas ao ticket atribuído inicialmente.
 
