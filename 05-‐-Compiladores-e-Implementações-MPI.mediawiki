@@ -98,6 +98,7 @@ Para uma lista completa das versões do OpenMPI disponíveis:  
 #Carrega o módulo
  $ module load intel_oneapi/2025.0
 
+#Verifica as versões
  $ icx --version
  Intel(R) oneAPI DPC++/C++ Compiler 2025.0.4 (2025.0.4.20241205)
  Target: x86_64-unknown-linux-gnu
