@@ -29,7 +29,7 @@ Sempre que houver a necessidade de abir um novo chamado ou tratar de uma nova re
 
 ==Abrindo um chamado para instalação de Software==
 
-Para o SDumont2nd o LNCC mantém um catálogo de softwares que são customizados e atualizados regularmente visando oferecer o melhor desempenho na plataforma computacional. Para mais detalhes acesse [https://github.com/lncc-sered/manual-sdumont2nd/wiki/04-%E2%80%90-M%C3%B3dulos-de-Ambiente Catálogo de softwares].
+Para o SDumont2nd o LNCC mantém um catálogo de softwares que são customizados e atualizados regularmente visando oferecer o melhor desempenho na plataforma computacional. Para mais detalhes acesse [https://github.com/lncc-sered/manual-sdumont2nd/wiki/Cat%C3%A1logo-de-Softwares Catálogo de softwares].
 
 O próprio usuário pode realizar a instalação do software a sua área de SCRATCH ou solicitar a instalação que precisa através do canal de oficial de comunicação.
 
