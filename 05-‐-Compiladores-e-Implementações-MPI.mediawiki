@@ -1,6 +1,6 @@
-Compiladores disponíveis
+=Compiladores disponíveis=
 
-=GNU GCC=
+==GNU GCC==
 Inclui os compiladores C/C++/GFortran
 
 * Versão 11.4.1 - Compilador padrão do Sistema Operacional. Não é necessário carregar módulo!
@@ -8,7 +8,7 @@ Inclui os compiladores C/C++/GFortran
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/05-%E2%80%90-Compiladores-e-Implementa%C3%A7%C3%B5es-MPI Início]
 ----
 
-=Intel oneAPI=
+==Intel oneAPI==
 
 O Intel oneAPI HPC Toolkit é um conjunto de ferramentas de desenvolvimento incluindo Intel® oneAPI DPC++/C++ Compiler, Intel® C++ Compiler, Intel® Fortran Compiler, Intel® MPI Library, Intel® Inspector, Intel® Trace Analyzer and Collector, Intel® Cluster Checker.
 
@@ -62,6 +62,27 @@ $ ifort --version
 -bash: ifort: comando não encontrado << erro esperado, pois o compilador não está disponível nessa versão!
 
 ```
+
+[https://github.com/lncc-sered/manual-sdumont2nd/wiki/05-%E2%80%90-Compiladores-e-Implementa%C3%A7%C3%B5es-MPI Início]
+----
+
+==NVIDIA HPC SDK==
+
+O NVIDIA HPC SDK é um conjunto abrangente de compiladores, bibliotecas e ferramentas essenciais para maximizar a produtividade do desenvolvedor e o desempenho e a portabilidade de aplicações HPC. Os compiladores NVIDIA HPC SDK C, C++ e Fortran suportam aceleração por GPU de aplicações de modelagem e simulação HPC com C++ e Fortran padrão, diretivas OpenACC e CUDA. Bibliotecas matemáticas aceleradas por GPU maximizam o desempenho em algoritmos HPC comuns, e bibliotecas de comunicação otimizadas permitem programação de sistemas escaláveis ​​e multi-GPU baseada em padrões. 
+
+'''Disponível através do módulo nvhpc/25.1'''
+
+ module load nvhpc/25.1
+
+Site oficial e documentação: https://docs.nvidia.com/hpc-sdk/
+
+Compiladores
+
+*'''<tt>nvc</tt>''': Compilador C
+*'''<tt>nvc++</tt>''': Compilador C++
+*'''<tt>nvfortran</tt>''': Compilador Fortran
+*'''<tt>nvcc</tt>''': Compilador CUDA C and CUDA C++ 
+
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/05-%E2%80%90-Compiladores-e-Implementa%C3%A7%C3%B5es-MPI Início]
 ----
