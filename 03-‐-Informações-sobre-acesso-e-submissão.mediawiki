@@ -1,6 +1,28 @@
-* O Sistema Operacional do SDumont é o '''RedHat Linux'''.
-* O SDumont utiliza o Software Stack Smart Management Center (SMC).
+* O Sistema Operacional do SDumont2nd é o '''RedHat Linux'''.
 * As conexões externas deverão obrigatoriamente ser feitas através da VPN do LNCC.
-* O acesso ao SDumont deve ser feito por meio de SSH, após a conexão VPN ter sido estabelecida.
-** A instalação e configuração do cliente SSH (Linux ou Windows) para acessar o SDumont é de '''responsabilidade do próprio usuário(a)'''.
+* O acesso ao SDumont2dn deve ser feito por meio de SSH, após a conexão VPN ter sido estabelecida.
+** A instalação e configuração do cliente SSH (Linux ou Windows) para acessar o SDumont2nd é de '''responsabilidade do próprio usuário(a)'''.
 * A submissão dos jobs '''deve ser feita''' através do gerenciador de recursos e filas Slurm, podendo ser realizada a partir de qualquer nó de login.
+
+=Acessando o SDumont2nd=
+Existem 4 nós de login disponíveis para acesso ao SDumont2nd, conforme detalhamento abaixo:
+
+==Projetos SINAPAD PREMIUM==
+'''login.sdumont2nd.lncc.br'''
+Hostname do balanceador de carga para acesso ao SDumont2nd. Os usuários de projetos SINAPAD PREMIUM devem utilizar esse nome para acesso ao supercomputador.
+
+ ssh login.name@login.sdumont2nd.lncc.br
+
+Após concluir a conexão o usuário será direcionado para um dos dois nós de login abaixo. Os nós possuem configurações distintas.
+*sdumont2nd4
+*sdumont2nd5
+
+O acesso também poderá ser feito diretamente para o nó de login desejado, entretanto, em casos de manutenções programadas o um dos nós de login poderá estar offline sem prévio aviso.
+
+==Projetos de Parceiros PETROBRAS e ICTs==
+'''sdumont2nd7.lncc.br'''
+
+
+==Projetos PETROBRAS==
+'''sdumont2nd6.lncc.br'''
+
