@@ -20,7 +20,7 @@ Após concluir a conexão o usuário será direcionado para um dos dois nós de 
 O acesso também poderá ser feito diretamente para o nó de login desejado, entretanto, em casos de manutenções programadas um dos nós de login poderá estar offline sem prévio aviso. Recomendamos sempre utilizar o nome login.sdumont2nd.lncc.br.
 
 ==Projetos de Parceiros PETROBRAS e ICTs==
-'''sdumont2nd7.lncc.br - 146.134.176.8'''
+'''146.134.176.8 - sdumont2nd7 - não possui nome FQDN'''
 
  ssh login.name@146.134.176.8
 
@@ -29,7 +29,7 @@ Ou acessar o balanceador de carga e depois saltar para o nó sdumont2nd7. O nome
  ssh login.name@sdumont2nd7
 
 ==Projetos PETROBRAS==
-'''sdumont2nd6.lncc.br - 146.134.176.7'''
+'''146.134.176.7 - sdumont2nd6 - não possui nome FQDN'''
 
  ssh login.name@146.134.176.7
 
