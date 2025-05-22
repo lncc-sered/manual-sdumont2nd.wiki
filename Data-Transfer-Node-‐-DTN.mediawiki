@@ -3,7 +3,7 @@ Hostname: dtn.sdumont2nd.lncc.br
 
 Acesso: disponível através da VPN. 
 
-Finalidade: Servidor para transferência de arquivos entre o filesystem Lustre do SDumont Expansão e o filesystem Lustre do SDumont2nd. O servidor está conectado diretamente às redes infiniband dos dois clusters.
+Finalidade: Servidor para transferência de arquivos entre o filesystem Lustre do SDumont e o filesystem Lustre do SDumont2nd. O servidor está conectado diretamente às redes infiniband dos dois clusters.
 
 =Estrutura de diretórios=
 Definições: 
@@ -44,7 +44,7 @@ O sistema de arquivos Lustre do SDumont2nd está montado no diretório /mnt/sdum
 *Dados do projeto: /mnt/sdumont2/petrobr/PROJETO 
 *Dados do usuário: /mnt/sdumont2/scratch/petrobr/home/LOGIN 
 
-=Transferindo dados do SDumont Expansão para o SDumont2nd=
+=Transferindo dados do SDumont para o SDumont2nd=
 O desempenho para transferência de um único arquivo é muito superior em relação a transferir diretórios com muitos arquivos e subdiretório, podendo ser na ordem de 100x mais rápido. Sempre que possível, crie um arquivo tar do diretório de origem, não é necessário compactar, transfira o arquivo para o SDumont2nd e desempacote no destino. 
 
 Exemplo de criação do arquivo tar:
