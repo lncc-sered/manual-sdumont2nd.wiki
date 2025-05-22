@@ -1,93 +1,99 @@
 =Informações Gerais=
-Não é permitido a execução de aplicações nos nós de login (<tt>sdumont[15-18]</tt>). Os processos em execução contínua, nesses nós, possuem um tempo limite de '''30''' minutos.
+Não é permitido a execução de aplicações nos nós de login (<tt>sdumont[4-7]</tt>). Os processos em execução contínua, nesses nós, possuem um tempo limite de '''30''' minutos.
 
-O gerenciador de filas utilizado é o '''Slurm v23.11.1''' (Customizado pela ATOS/EVIDEN). Todos os jobs devem ser submetidos através do Slurm.
+O gerenciador de filas utilizado é o '''Slurm v24.05.3''' (Customizado pela ATOS/EVIDEN). Todos os jobs devem ser submetidos através do Slurm.
 
-As filas de execução do Slurm são:
-
+==Filas para Projetos SINAPAD==
 
 {| class="wikitable" style="text-align:center; font-size:small;"
 |- style="font-weight:bold; background-color:#c0c0c0;"
 ! Fila
-! Wall-clock máximo (em horas)
-! Número mínimo de nós (núcleos+ dispositivos)
-! Número máximo de nós (núcleos+ dispositivos)
-! Número máximo de tarefas em execução por usuário
-! Número máximo de tarefas em fila por usuário
-! Custo em Unidade de Alocação (UA)
+! Wall-clock máximo (HH:MM:SS)
 |-
-| sequana_cpu
-| 96
-| 1 (48)
-| 50 (2400)
-| 4
-| 24
-| 1,0
+| lncc-cpu_amd
+| 24:00:00
 |-
-| sequana_cpu_dev<sup>1</sup>
-| 0:20
-| 1 (48)
-| 4 (192)
-| 1
-| 1
-| 1,0
+| lncc-cpu_amd_dev
+| 00:20:00
 |-
-| sequana_cpu_long<sup>2</sup>
-| 744 (31 dias)
-| 1 (48)
-| 10 (480)
-| 3
-| 18
-| 1,0
+| lncc-h100
+| 24:00:00
 |-
-| sequana_cpu_bigmem<sup>3</sup>
-| 96
-| 1 (48)
-| 18 (864)
-| 4
-| 24
-| 1,0
+| lncc-h100_shared
+| 24:00:00
 |-
-| sequana_cpu_bigmem_long<sup>3</sup>
-| 744 (31 dias)
-| 1 (48)
-| 5 (240)
-| 3
-| 18
-| 1,0
+| lncc-h100-dev
+| 00:20:00
 |-
-| sequana_gpu
-| 96
-| 1 (48+4)
-| 21 (1008+84)
-| 4
-| 24
-| 1,5
+| lncc-gh200
+| 24:00:00
 |-
-| sequana_gpu_dev<sup>1</sup>
-| 0:20
-| 1 (48+4)
-| 4 (192+16)
-| 1
-| 1
-| 1,5
+| lncc-gh200_shared
+| 24:00:00
 |-
-| sequana_gpu_long<sup>2</sup>
-| 744 (31 dias)
-| 1 (48+4)
-| 10 (480+40)
-| 3
-| 18
-| 1,5
+| lncc-gh200_dev
+| 00:20:00
 |-
-| gdl<sup>4</sup> (Nós Sequana IA)
-| 48
-| 1 (40+8)
-| 1 (40+8)
-| 1
-| 6
-| 2,0
+| lncc-mi300a
+| 24:00:00
+|-
+| lncc-mi300a_shared
+| 24:00:00
+|-
+| lncc-mi300a_dev
+| 00:20:00
+|-
+| lncc-grace
+| 24:00:00
+|-
 |}
+
+
+==Filas para Projetos PETROBRAS e Parceiros/ICTs==
+
+{| class="wikitable" style="text-align:center; font-size:small;"
+|- style="font-weight:bold; background-color:#c0c0c0;"
+! Fila
+! Wall-clock máximo (HH:MM:SS)
+|-
+| ict-cpu_amd
+| 24:00:00
+|-
+| ict-h100
+| 00:20:00
+|-
+| ict-gh200
+| 24:00:00
+|-
+| ict-mi300a
+| 24:00:00
+|-
+| petrobr-cpu_amd
+| 00:20:00
+|-
+| petrobr-h100
+| 24:00:00
+|-
+| petrobr-gh200
+| 24:00:00
+|-
+| petrobr-mi300a
+| 00:20:00
+|-
+| cpu_adm_dev
+| 00:20:00
+|-
+| h100_dev
+| 00:20:00
+|-
+| gh200_dev
+| 00:20:00
+|-
+| mi300a_dev
+| 00:20:00
+|-
+|}
+
 ----
 * <sup>1</sup>: Filas de desenvolvimento e teste, com limites reduzidos. Essas filas devem ser utilizadas para testar o script de submissão e a correta execução da aplicação, além de possibilitar execuções rápidas, como a preparação de arquivos de entrada. <b>A prioridade dessas filas é maior, para que os testes possam entrar em execução mais rapidamente.</b>
 
