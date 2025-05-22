@@ -3,38 +3,24 @@ Compiladores disponíveis
 =GNU GCC=
 Inclui os compiladores C/C++/GFortran
 
-* Versão 8.5.0 - Compilador padrão do Sistema Operacional. Não é necessário carregar módulo!
-* Outras versões (6.X, 7.X, 9.X etc) - Disponíveis através do <tt>module</tt>. 
-** Para listar todas as versões disponíveis, executar o comando <tt>module avail gcc</tt>.
-** Para carregar o módulo, executar o comando <tt>module load gcc/<VERSAO></tt>.
+* Versão 11.4.1 - Compilador padrão do Sistema Operacional. Não é necessário carregar módulo!
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/05-%E2%80%90-Compiladores-e-Implementa%C3%A7%C3%B5es-MPI Início]
 ----
 
-=Intel Parallel Studio XE=
+=Intel oneAPI HPC Toolkit=
 
-Inclui os compiladores C, C++ e Fortran, Integrated Performance Primitives (IPP), Math Kernel Library (MKL), Threading Building Blocks (TBB), Data Analytics Acceleration Library (DAAL), Intel Advisor, Intel VTune Profiler (formerly VTune Amplifier), Intel MPI Library, Intel Trace Analyzer and Collector e Intel Distribution for Python.
+O Intel oneAPI HPC Toolkit é um conjunto de ferramentas de desenvolvimento incluindo Intel® oneAPI DPC++/C++ Compiler, Intel® C++ Compiler, Intel® Fortran Compiler, Intel® MPI Library, Intel® Inspector, Intel® Trace Analyzer and Collector, Intel® Cluster Checker.
 
-Necessário carregar o módulo ou configurar o ambiente!
+'''Disponível através do módulo intel_oneapi/2025.0'''
 
-* Para listar todas as versões disponíveis, executar o comando <tt>module avail intel_psxe</tt>.
-* Para carregar o módulo, executar o comando <tt>module load intel_psxe/<VERSAO></tt>.
-* Outra forma de configurar o Intel PSXE é através do comando <tt>source</tt>. Exemplo: <tt>source /petrobr/app_sequana/modulos2/intel-psxe-<VERSAO>.sh</tt>
+ module load intel_oneapi/2025.0
 
-<b>OBS:</b> Essa já é uma versão antiga dos compiladores Intel. Recomendamos utilizar através do Intel OneAPI (a seguir).
+Site oficial:
+https://www.intel.com/content/www/us/en/docs/oneapi-hpc-toolkit/get-started-guide-linux/2025-1/overview.html
 
-[https://github.com/lncc-sered/manual-sdumont2nd/wiki/05-%E2%80%90-Compiladores-e-Implementa%C3%A7%C3%B5es-MPI Início]
-----
-
-=Intel OneAPI=
-
-Conjunto de softwares da Intel que veio para substituir o Parallel Studio XE após a versão 2020.
-
-Necessário carregar o módulo ou configurar o ambiente!
-
-* Versões disponíveis
-** 2022: <tt>module load intel-oneapi/2022_sequana</tt>
-** 2022: <tt>module load intel-oneapi/2025.0_sequana</tt>
+Documentação:
+https://www.intel.com/content/www/us/en/developer/articles/guide/download-documentation-intel-oneapi-toolkits-components.html
 
 '''ATENÇÃO''': A partir da versão 2025 Intel OneAPI, os compiladores icc, i++, icpc e ifort foram descontinuados e não estão mais disponíveis. Então é necessário utilizar os comandos abaixo:
 
@@ -46,7 +32,7 @@ Necessário carregar o módulo ou configurar o ambiente!
 
 ```
 #Carrega o módulo
-$ module load intel-oneapi/2025.0_sequana
+$ module load intel-oneapi/2025.0
 
 $ icx --version
 Intel(R) oneAPI DPC++/C++ Compiler 2025.0.4 (2025.0.4.20241205)
