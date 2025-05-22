@@ -9,4 +9,4 @@
 * [Jobs para aplicações conhecidas - VALIDAR](https://github.com/lncc-sered/manual-sdumont2nd/wiki/07.01-%E2%80%90-Jobs-para-aplica%C3%A7%C3%B5es-conhecidas)
 * [Data Transfer Node - DTN - OK](https://github.com/lncc-sered/manual-sdumont2nd/wiki/Data-Transfer-Node-%E2%80%90-DTN)
 * [Verificando status e utilização - OK](https://github.com/lncc-sered/manual-sdumont2nd/wiki/08-%E2%80%90-Verificando-status-e-utiliza%C3%A7%C3%A3o)
-* [FAQ](https://github.com/lncc-sered/manual-sdumont2nd/wiki/09-%E2%80%90-FAQ)
+* [FAQ - OK](https://github.com/lncc-sered/manual-sdumont2nd/wiki/09-%E2%80%90-FAQ)
