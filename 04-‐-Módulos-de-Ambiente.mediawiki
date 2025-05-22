@@ -1,6 +1,5 @@
 O objetivo dos módulos é carregar as variáveis de ambiente e a inclusão no path dos programas e bibliotecas de forma modular. Para isso, o aplicativo <tt>module</tt> é utilizado.
 
-
 =Comandos=
 * Listar todos os módulos/aplicações disponíveis
  module avail
@@ -16,24 +15,49 @@ ou
 * Listar todos os módulos carregados
  module list
 
-* Remover um módulo
+* Descarregar um módulo
  module unload NOME-DO-MODULO
 
 * Maiores informações sobre o module
  man module
 
-* Alguns programas e bibliotecas podem não estar configurados para serem carregados via aplicativo <tt>module</tt>. Nesse caso, é necessário carregar as variáveis de ambiente da seguinte forma:
+=Módulos por arquitetura=
+Os módulos de ambiente estão agrupados por arquitetura. É necessário carregar o módulo da arquitetura desejada para que as aplicações compatíveis sejam visualizadas.
 
- source /scratch/app/modulos/NOME-DO-MODULO
-ou 
- . /scratch/app/modulos/NOME-DO-MODULO
+* arch_apu_amd -> habilita os módulos específicos para a arquitetura APU da AMD (MI300A)
+* arch_arm -> habilita os módulos específicos para a arquitetura ARM
+* arch_cpu_amd -> habilita os módulos específicos para a arquitetura CPU AMD
+* arch_gpu -> habilita os módulos específicos para a arquitetura GPU Nvidia (H100)
+* arch_gpu_sc -> habilita os módulos específicos para a arquitetura GPU Nvidia Grace-Hopper SuperChip (GH200)
 
-Exemplo
- source /petrobr/app_sequana/modulos2/intel-psxe-2020_sequana.sh
+Exemplo: Visualizar as aplicações da arquitetura GPU
+ ~$ module load arch_gpu/current 
+ Loading GPU and x86_64 CPU architecture Software environment
+
+Ao listar o módulos disponíveis, serão exibidas as aplicações compatíveis com a arquitetura GPU
+ ~$ module avail
+ -------------------------------------------------- /scratch/app/modulefiles_extra/gpu ---------------------------------------------------
+   amber/amber24+ambertools25    gromacs/2022.1_nv_container    gromacs/2024.5_openmpi-4.1_gnu (D)
+   cuda/12.9                     gromacs/2022.3_nv_container    lammps-gpu-OpenMPI/2024.08.29
+   fftw/3.3_nvhpc                gromacs/2023.2_nv_container    namd/3.0.1_multicore_cuda.tcl
+
+Você poderá carregar tantos módulos de arquitetura quanto desejar.
+ ~$ module load arch_gpu/current
+ Loading GPU and x86_64 CPU architecture Software environment
+ 
+ ~$ module load arch_gpu_sc/current 
+ Loading GPU and ARM64 CPU architecture (NVIDIA SuperChip Grace Hopper GH200) Software environment
+ 
+ ~$ module load arch_cpu_amd/current 
+ Loading AMD CPU architecture Software environment
+
+Para descarregar o módulo utilize o comando module unload.
+ ~$ module unload arch_cpu_amd/current 
+ Unloading AMD CPU architecture Software environment
+
+Após essa ação, os módulos da arquitetura ADM não serão mais exibidos.
 
 <b>OBS:</b> Caso necessite de alguma aplicação que não estiver listada nos módulos de ambiente, por favor, solicite a instalação através do e-mail: helpdesk-sdumont@lncc.br, seguindo essas [https://github.com/lncc-sered/manual-sdumont2nd/wiki#user-content-Abrindo_um_chamado_para_instalao_de_Software indicações].
-
-<b>ATENÇÃO!</b> Os módulos com <tt>DISABLED</tt> no mome estão desabilitados e não funcionam mais!
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/04-%E2%80%90-M%C3%B3dulos-de-Ambiente Início]
 ----
