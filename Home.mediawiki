@@ -30,9 +30,11 @@ Sempre que houver a necessidade de abir um novo chamado ou tratar de uma nova re
 
 ==Abrindo um chamado para instalação de Software==
 
+O LNCC mantém um catálogo de softwares que são customizados e atualizados regularmente para oferecer o melhor desempenho na plataforma computacional. Para mais detalhes acesse Catálogo de software.
+
 O próprio usuário pode realizar a instalação do software a sua área de SCRATCH ou solicitar a instalação que precisa através do canal de oficial de comunicação.
 
-Para que o Helpdesk efetue uma instalação, é necessário nos enviar as informações abaixo durante a abertura do chamado:
+O apoio na instalação de softwares que não fazem parte do catálogo será realizado sem garantias de funcionamento, ficando a cargo do usuário indicar todas as referências, fontes de dados e rotinas de testes para validação. O Helpdesk irá analisar a solicitação para confirmar a compatibilidade com o sistema do SDumont2nd. Para o registro desse tipo de solicitação é necessário nos enviar as informações abaixo durante a abertura do chamado:
 
 * Nome do software:
 * Versão desejada:
@@ -40,11 +42,13 @@ Para que o Helpdesk efetue uma instalação, é necessário nos enviar as inform
 * Versão de MPI (se for necessário):
 * Funcionalidades e recursos adicionais que devem ser habilitados durante a compilação:
 * URL para download: 
+* URL para documentação de instalação: 
+* URL para roteiro de testes e validações: 
 * Login e projeto ao qual faz parte:
 
-A lista de softwares instalados no SDumont está disponível com o comando "module avail"
+A lista de softwares instalados no SDumont2nd está disponível com o comando "module avail"
 
-'''ATENÇÃO:''' Em caso de software proprietário, fica a cargo do usuário fornecer a Licença de utilização e demais arquivos necessários para a instalação. A instalação de software proprietário será realizada em diretório de acesso exclusivo ao projeto ou ao usuário solicitante.
+'''ATENÇÃO:''' Em caso de software proprietário, fica a cargo do usuário fornecer a Licença de utilização e demais arquivos necessários para a instalação. A instalação de software proprietário será realizada em diretório de acesso exclusivo ao projeto ou ao usuário solicitante. O usuário é responsável por fornecer a lincença adequada para utilização no ambiente do SDumont2nd.
 
 ==Abrindo um chamado sobre erros de execução==
 
