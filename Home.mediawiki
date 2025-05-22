@@ -46,8 +46,7 @@ O apoio na instalação de softwares que não fazem parte do catálogo será rea
 * URL para roteiro de testes e validações: 
 * Login e projeto ao qual faz parte:
 
-A lista de softwares instalados no SDumont2nd está disponível com o comando "module avail"
-
+A lista de softwares instalados no SDumont2nd está disponível com o comando "module avail".
 
 '''ATENÇÃO:''' Em caso de software proprietário, fica a cargo do usuário fornecer a Licença de utilização e demais arquivos necessários para a instalação. A instalação de software proprietário será realizada em diretório de acesso exclusivo ao projeto ou ao usuário solicitante. O usuário é responsável por fornecer a lincença adequada para utilização no ambiente do SDumont2nd.
 
