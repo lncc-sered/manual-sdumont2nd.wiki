@@ -2,10 +2,10 @@
 
 '''MANUAL EM CONSTRUÇÃO!'''
 
-=O que é o SDumont=
+=O que é o SDumont II=
 O supercomputador Santos Dumont (SDumont) está localizado na sede do Laboratório Nacional de Computação Científica (LNCC), em Petrópolis-RJ, atuando como nó central (Tier-0) do Sistema Nacional de Processamento de Alto Desempenho - SINAPAD.
 
-Em 2024 o SDumont sofreu uma atualização significativa aumentando sua capacidade instalada de processamento na ordem de 20 Petaflop/s (20 x 1015 float-point operations per second), apresentando uma configuração híbrida de nós computacionais, no que se refere à arquitetura de processamento paralelo disponível. Essa atualização é refenciada como supercomputador Santos Dumont 2, SDumont2 ou SDumont2nd.
+Em 2024 o SDumont sofreu uma atualização significativa aumentando sua capacidade instalada de processamento na ordem de 20 Petaflop/s (20 x 1015 float-point operations per second), apresentando uma configuração híbrida de nós computacionais, no que se refere à arquitetura de processamento paralelo disponível. Essa atualização é referenciada como supercomputador Santos Dumont 2, SDumont2 ou SDumont2nd.
 
 Maiores informações no [https://sdumont.lncc.br/index.php Site Oficial do SDumont].
 
@@ -25,11 +25,11 @@ O LNCC utiliza um sistema ticket que, quando recebe um e-mail, registra o chamad
 
 Para cada mensagem nova recebida, o analista responsável é alertado através do sistema, para que ele possa prosseguir com as ações necessárias. Porém, após o fechamento do chamado, esse alerta não acontece mais e a a mensagem não é mais visualizada. 
 
-Sempre que houver a necessidade de abir um novo chamado ou tratar de uma nova requisição, é necessário enviar um novo e-mail. Se a requisição for feitra através de um e-mail associado a um chamado já encerrado (exemplo, respondendo à um e-mail de um chamado já encerrado, mesmo que alterando o título do e-mail), este não será visualizado pelo Helpdesk.
+Sempre que houver a necessidade de abir um novo chamado ou tratar de uma nova requisição, é necessário enviar um novo e-mail. Se a requisição for feita através de um e-mail associado a um chamado já encerrado (exemplo, respondendo à um e-mail de um chamado já encerrado, mesmo que alterando o título do e-mail), este não será visualizado pelo Helpdesk.
 
 ==Abrindo um chamado para instalação de Software==
 
-O LNCC mantém um catálogo de softwares que são customizados e atualizados regularmente para oferecer o melhor desempenho na plataforma computacional. Para mais detalhes acesse Catálogo de software.
+Para o SDumont2nd o LNCC mantém um catálogo de softwares que são customizados e atualizados regularmente visando oferecer o melhor desempenho na plataforma computacional. Para mais detalhes acesse Catálogo de software.
 
 O próprio usuário pode realizar a instalação do software a sua área de SCRATCH ou solicitar a instalação que precisa através do canal de oficial de comunicação.
 
