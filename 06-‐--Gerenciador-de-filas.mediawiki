@@ -193,7 +193,7 @@ ou
 Cada fila possui uma prioridade específica, sendo que as de desenvolvimento (*_dev) possuem uma prioridade maior do que outras, já que são de curta duração e com o intuito de testar jobs pequenos.
 
 ==Previsão do início da execução de um job==
-O comando <tt>squeue -O JobID,Partition,StartTime -t PD -u $USER</tt> exibe o tempo esperado de quando um job pendente ('''PD = PENDING''') entrará em execução (coluna <tt>START_TIME</tt>). A data prevista informada é constantemente alterada levando em conta os fatores de prioridade que são constantemente recalculados. Dependendo dos recursos solicitados (tempo de execução, número de nós/cores), alguns jobs acabam aguardando na fila por um tempo maior que o previsto.
+O comando <tt>squeue -O JobID,Partition,StartTime -t PD -u $USER</tt> exibe o tempo esperado de quando um job pendente ('''PD = PENDING''') entrará em execução (coluna <tt>START_TIME</tt>). A data prevista informada é alterada levando em conta os fatores de prioridade que são constantemente recalculados. Dependendo dos recursos solicitados (tempo de execução, número de nós/cores), alguns jobs acabam aguardando na fila por um tempo maior que o previsto.
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/06-%E2%80%90--Gerenciador-de-filas Início]
 ----
