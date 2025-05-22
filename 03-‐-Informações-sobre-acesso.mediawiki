@@ -7,6 +7,8 @@
 =Acessando o SDumont2nd=
 Existem 4 nós de login disponíveis para acesso ao SDumont2nd, conforme detalhamento abaixo:
 
+Não é permitido a execução de aplicações nos nós de login (sdumont2nd[4-7]). Os processos em execução contínua, nesses nós, possuem um tempo limite de 30 minutos.
+
 ==Projetos SINAPAD PREMIUM==
 '''login.sdumont2nd.lncc.br'''
 Hostname do balanceador de carga para acesso ao SDumont2nd. Os usuários de projetos SINAPAD PREMIUM devem utilizar esse nome para acesso ao supercomputador.
