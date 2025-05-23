@@ -1,7 +1,7 @@
 =Informações gerais=
 Hostname: dtn.sdumont2nd.lncc.br 
 
-Acesso: disponível através da VPN. 
+Acesso: disponível através da VPN ou através dos nós de login do SDumont2nd. 
 
 Finalidade: Servidor para transferência de arquivos entre o filesystem Lustre do SDumont e o filesystem Lustre do SDumont2nd. O servidor está conectado diretamente às redes infiniband dos dois clusters.
 
