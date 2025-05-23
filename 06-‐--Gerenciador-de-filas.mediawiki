@@ -3,7 +3,7 @@ Não é permitido a execução de aplicações nos nós de login (<tt>sdumont[4-
 
 O gerenciador de filas utilizado é o '''Slurm v24.05.3''' (Customizado pela ATOS/EVIDEN). Todos os jobs devem ser submetidos através do Slurm.
 
-==Limite de recursos em execução==
+=Limite de recursos em execução=
 
 Nós CPU GENOA, GPU H100 e GPU GH200: '''2 nós inteiros'''. Ex: um usuário pode, contanto que haja recursos disponíveis, ter até 8 jobs em execução (cada utilizando 1 GPU, que pode ser em 8 nós diferentes), 2 jobs (cada utilizando 4 GPUs) ou 1 job (utilizando as 8 gpus de dois nós). OBS: o mesmo é válido para a quantidade de CPUs (cores).
 
@@ -13,7 +13,7 @@ Nós ARM: '''1 job''', independente da quantidade de recursos solicitados.
 
 Dessa forma, o limite máximo de jobs em execução fica restrito à quantidade de recursos que um usuário pode utilizar. Após alocar estes recursos (ter jobs em execução), os outros jobs submetidos, solicitando para utilizar recursos além do limite permitido, ficarão presos na fila com o motivo indicando QOS (QOSMaxCpuPerNode, QOSMaxGRESPerUser, etc).
 
-===Cenários de uso===
+==Cenários de uso==
 Abaixo um cenário para exemplificar a alocação de recursos e as possibilidades existentes, usando a arquitetura H100.
 
 Levando em consideração que é permitido o uso em execução de recursos equivalentes a 2 nós inteiros, no total, um usuário de um projeto premium (SINAPAD/LNCC) teria direito a utilizar, como limite global:
@@ -31,7 +31,7 @@ Com a fila de alocação exclusiva (sem gres) lncc-h100 e de alocação comparti
 *8 jobs executando na fila compartilhada, sendo que cada um estaria utilizando 1 GPU.
 
 
-==Filas para Projetos SINAPAD==
+=Filas para Projetos SINAPAD=
 
 {| class="wikitable" style="text-align:center; font-size:small;"
 |- style="font-weight:bold; background-color:#c0c0c0;"
@@ -89,13 +89,13 @@ Com a fila de alocação exclusiva (sem gres) lncc-h100 e de alocação comparti
 |-
 |}
 
-===Filas '''_shared'''===
+==Filas '''_shared'''==
 Filas implementadas para permitir o compartilhamento dos recursos computacionais.
 
 
 
 
-==Filas para Projetos PETROBRAS e Parceiros/ICTs==
+=Filas para Projetos PETROBRAS e Parceiros/ICTs=
 
 {| class="wikitable" style="text-align:center; font-size:small;"
 |- style="font-weight:bold; background-color:#c0c0c0;"
