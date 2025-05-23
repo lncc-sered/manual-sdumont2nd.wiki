@@ -82,6 +82,8 @@ Filas implementadas para permitir o compartilhamento dos recursos computacionais
 
 Para alocar uma ou mais GPUs, é obrigatório especificar a quantidade de aceleradores (parâmetros --gpus, --gpus-per-node, --gpus-per-socket, --gpus-per-task). Caso não seja informada a quantidade de GPU's, o job não entrará em execução e ficará pendente em fila com a REASON QOSMinGRES.
 
+Mais detalhes sobre a alocação de recursos compartilhados estão em [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs Submeter Jobs]
+
 
 =Filas para Projetos PETROBRAS e Parceiros/ICTs=
 
