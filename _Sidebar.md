@@ -1,7 +1,7 @@
 * [Home](https://github.com/lncc-sered/manual-sdumont2nd/wiki)
 * [Características](https://github.com/lncc-sered/manual-sdumont2nd/wiki/02-%E2%80%90-Caracter%C3%ADsticas)
 * [Informações sobre acesso](https://github.com/lncc-sered/manual-sdumont2nd/wiki/03-%E2%80%90-Informa%C3%A7%C3%B5es-sobre-acesso)
-* [Sistema de arquivos](https://github.com/lncc-sered/manual-sdumont2nd/wiki/03-%E2%80%90-Informa%C3%A7%C3%B5es-sobre-acesso)
+* [Sistema de arquivos e armazenamento](https://github.com/lncc-sered/manual-sdumont2nd/wiki/Sistema-de-arquivos-e-armazenamento)
 * [Módulos de Ambiente -- VALIDAR](https://github.com/lncc-sered/manual-sdumont2nd/wiki/04-%E2%80%90-M%C3%B3dulos-de-Ambiente)
 * [Catálogo de Softwares -- TODO](https://github.com/lncc-sered/manual-sdumont2nd/wiki/Cat%C3%A1logo-de-Softwares)
 * [Compiladores e MPI](https://github.com/lncc-sered/manual-sdumont2nd/wiki/05-%E2%80%90-Compiladores-e-Implementa%C3%A7%C3%B5es-MPI)
