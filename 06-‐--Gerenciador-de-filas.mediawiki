@@ -43,10 +43,6 @@ Com a fila de alocação exclusiva (sem gres) lncc-h100 e de alocação comparti
 | 24:00:00
 | 30
 |-
-| lncc-cpu_amd_dev<sup>1</sup>
-| 00:20:00
-| 1
-|-
 | lncc-h100
 | 24:00:00
 | 30
@@ -54,10 +50,6 @@ Com a fila de alocação exclusiva (sem gres) lncc-h100 e de alocação comparti
 | lncc-h100_shared<sup>2</sup>
 | 24:00:00
 | 30
-|-
-| lncc-h100-dev<sup>1</sup>
-| 00:20:00
-| 1
 |-
 | lncc-gh200
 | 24:00:00
@@ -67,21 +59,9 @@ Com a fila de alocação exclusiva (sem gres) lncc-h100 e de alocação comparti
 | 24:00:00
 | 30
 |-
-| lncc-gh200_dev<sup>1</sup>
-| 00:20:00
-| 1
-|-
 | lncc-mi300a
 | 24:00:00
 | 30
-|-
-| lncc-mi300a_shared<sup>2</sup>
-| 24:00:00
-| 2
-|-
-| lncc-mi300a_dev<sup>1</sup>
-| 00:20:00
-| 1
 |-
 | lncc-grace
 | 24:00:00
@@ -117,7 +97,7 @@ Filas implementadas para permitir o compartilhamento dos recursos computacionais
 |-
 | ict-mi300a
 | 24:00:00
-| 30
+| 2
 |-
 | petrobr-cpu_amd
 | 168:00:00
@@ -133,23 +113,36 @@ Filas implementadas para permitir o compartilhamento dos recursos computacionais
 |-
 | petrobr-mi300a
 | 168:00:00
-| 30
-|-
-| cpu_adm_dev<sup>1</sup>
-| 00:20:00
-| 1
-|-
-| h100_dev<sup>1</sup>
-| 00:20:00
-| 1
-|-
-| gh200_dev<sup>1</sup>
-| 00:20:00
-| 1
-|-
-| mi300a_dev<sup>1</sup>
-| 00:20:00
 | 2
+|-
+|}
+
+=Filas de desenvolvimento=
+{| class="wikitable" style="text-align:center; font-size:small;"
+|- style="font-weight:bold; background-color:#c0c0c0;"
+! Fila
+! Wall-clock máximo (HH:MM:SS)
+! Jobs Submetidos
+|-
+| cpu_adm_dev
+| 00:20:00
+| 1
+|-
+| h100_dev
+| 00:20:00
+| 1
+|-
+| gh200_dev
+| 00:20:00
+| 1
+|-
+| lncc-mi300a_dev
+| 00:20:00
+| 1
+|-
+| grace_dev
+| 00:20:00
+| 1
 |-
 |}
 
