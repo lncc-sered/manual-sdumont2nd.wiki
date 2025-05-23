@@ -17,7 +17,7 @@ Nós ARM: '''1 job''' e '''1 nó'''.
 
 Dessa forma, o limite máximo de jobs em execução fica restrito à quantidade de recursos que um usuário pode utilizar. Após alocar estes recursos (ter jobs em execução), os outros jobs submetidos, solicitando para utilizar recursos além do limite permitido, ficarão presos na fila com o motivo indicando QOS (QOSMaxCpuPerNode, QOSMaxGRESPerUser, etc).
 
-==Cenários de uso==
+===Cenários de uso===
 Abaixo um cenário para exemplificar a alocação de recursos e as possibilidades existentes, usando a arquitetura H100.
 
 Levando em consideração que é permitido o uso em execução de recursos equivalentes a 2 nós inteiros, no total, um usuário de um projeto premium (SINAPAD/LNCC) teria direito a utilizar, como limite global:
