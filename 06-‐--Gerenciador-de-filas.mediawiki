@@ -3,6 +3,8 @@ Não é permitido a execução de aplicações nos nós de login (<tt>sdumont[4-
 
 O gerenciador de filas utilizado é o '''Slurm v24.05.3''' (Customizado pela ATOS/EVIDEN). Todos os jobs devem ser submetidos através do Slurm.
 
+Para consultar quais filas você possui acesso (e seus respectivos limites), basta executar o comando: <tt>sacctmgr list user $USER -s format=partition%20,MaxJobs,MaxSubmit,MaxNodes,MaxCPUs,MaxWall</tt>
+
 =Limite de recursos em execução=
 
 Nós CPU GENOA, GPU H100 e GPU GH200: '''2 nós inteiros'''. Ex: um usuário pode, contanto que haja recursos disponíveis, ter até 8 jobs em execução (cada utilizando 1 GPU, que pode ser em 8 nós diferentes), 2 jobs (cada utilizando 4 GPUs) ou 1 job (utilizando as 8 gpus de dois nós). OBS: o mesmo é válido para a quantidade de CPUs (cores).
@@ -151,10 +153,6 @@ Filas implementadas para permitir o compartilhamento dos recursos computacionais
 |}
 
 As filas de desenvolvimento e teste possuem limites reduzidos. Essas filas devem ser utilizadas para testar o script de submissão e a correta execução da aplicação, além de possibilitar execuções rápidas, como a preparação de arquivos de entrada. <b>A prioridade dessas filas é maior, para que os testes possam entrar em execução mais rapidamente.</b>
-
-´´´´
-Para consultar quais filas você possui acesso (e seus respectivos limites), basta executar o comando: <tt>sacctmgr list user $USER -s format=partition%20,MaxJobs,MaxSubmit,MaxNodes,MaxCPUs,MaxWall</tt>
-
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/06-%E2%80%90--Gerenciador-de-filas Início]
 ----
