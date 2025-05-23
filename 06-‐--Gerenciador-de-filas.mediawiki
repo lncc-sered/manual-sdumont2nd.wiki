@@ -125,6 +125,9 @@ Mais detalhes sobre a alocação de recursos compartilhados estão em [https://g
 | 168:00:00
 | 2
 |-
+| lncc-grace
+| 24:00:00
+| 1
 |}
 
 É '''obrigatório''' informar o tempo estimado de execução dos jobs. Essa configuração é feita através do parâmetro <tt>--time=HH:MM:SS</tt>. Caso o parâmetro <tt>--time</tt> não seja informado, ocorrerá o erro: <tt>error: Job submit/allocate failed: Requested time limit is invalid (missing or exceeds some limit)</tt>
