@@ -7,6 +7,7 @@ Para consultar quais filas você possui acesso (e seus respectivos limites), bas
  sacctmgr list user $USER -s format=partition%20,MaxJobs,MaxSubmit,MaxNodes,MaxCPUs,MaxWall
 
 =Limite de recursos em execução=
+==Projetos SINAPAD, Parceiros e ICTs==
 
 Nós CPU GENOA, GPU H100 e GPU GH200: '''2 nós inteiros'''. Ex: um usuário pode, contanto que haja recursos disponíveis, ter até 8 jobs em execução (cada utilizando 1 GPU, que pode ser em 8 nós diferentes), 2 jobs (cada utilizando 4 GPUs) ou 1 job (utilizando as 8 gpus de dois nós). OBS: o mesmo é válido para a quantidade de CPUs (cores).
 
@@ -33,6 +34,8 @@ Com a fila de alocação exclusiva (sem gres) lncc-h100 e de alocação comparti
 *4 jobs executando na fila compartilhada, sendo que cada um estaria utilizando 2 GPUs.
 *8 jobs executando na fila compartilhada, sendo que cada um estaria utilizando 1 GPU.
 
+==Projetos Petrobras==
+Não há restrições de alocação de recursos computacionais, apenas a restrição de número de jobs submetidos.
 
 =Filas para Projetos SINAPAD=
 
