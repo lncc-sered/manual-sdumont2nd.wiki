@@ -97,19 +97,19 @@ Dessa forma, o limite máximo de jobs em execução fica restrito à quantidade 
 | 30
 |-
 | petrobr-cpu_amd
-| 24:00:00
+| 168:00:00
 | 30
 |-
 | petrobr-h100
-| 24:00:00
+| 168:00:00
 | 30
 |-
 | petrobr-gh200
-| 24:00:00
+| 168:00:00
 | 30
 |-
 | petrobr-mi300a
-| 24:00:00
+| 168:00:00
 | 30
 |-
 | cpu_adm_dev<sup>1</sup>
