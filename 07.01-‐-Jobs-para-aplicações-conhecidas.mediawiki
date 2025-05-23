@@ -1,3 +1,9 @@
+'''EM ATUALIZAÇÃO'''
+
+'''EM ATUALIZAÇÃO'''
+
+'''EM ATUALIZAÇÃO'''
+
 =Introdução=
 
 Apresentamos abaixo alguns scripts de submissão para aplicações frequentemente solicitadas e utilizadas no SDumont, com uma versão compilada pela equipe do Helpdesk, assim como algumas alternativas para a execução através de containers via singularity. Os exemplos estão utilizando as filas <tt>gpu</tt>. Para utilizar as versões puramente CPU, basta fazer os ajustes necessários (ex: remover a configuração das gpus, ajustar a fila e o módulo a ser utilizado).
