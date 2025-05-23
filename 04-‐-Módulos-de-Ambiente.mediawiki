@@ -18,6 +18,9 @@ ou
 * Descarregar um módulo
  module unload NOME-DO-MODULO
 
+* Descarregar todos os módulos
+ module purge
+
 * Maiores informações sobre o module
  man module
 
