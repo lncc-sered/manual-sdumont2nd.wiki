@@ -58,7 +58,7 @@ No total, o ambiente conta com 20.064 núcleos de CPU, 392 GPUs Nvidia e 36 APUs
 
 =Filesystem e Armazenamento=
 
-O SDumont2nd possui dois sistemas de armazenamento para servir aos usuários.
+O SDumont2nd possui dois sistemas de armazenamento para servir aos usuários. Ambos implementam o Lustre v.XXX.
 
 ==Projetos SINAPAD==
 '''DDN EXAScaler ES400NVX2-S Híbrido NVMe+HDD'''
