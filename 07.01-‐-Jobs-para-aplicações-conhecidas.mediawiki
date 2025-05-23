@@ -181,26 +181,31 @@ Para esse exemplo, o desempenho obtido em nossos testes foi:
 
 [https://www.lammps.org Página oficial, com documentação]
 
-Teste utilizando o exemplo "HEAT - compute thermal conductivity for LJ and water via fix ehex" (https://docs.lammps.org/Examples.html#uppercase-directories), disponível dentro do pacote do próprio LAMMPS.
+Teste utilizando o exemplo "[https://www.lammps.org/bench.html#lj Lennard Jones] = atomic fluid with Lennard-Jones potential". 
+
+Baixar o arquivo de entrada:
 
  cd $SCRATCH
- cp -r /scratch/app/lammps/examples/HEAT .
+ wget https://www.lammps.org/inputs/in.lj.txt
  cd HEAT
+
+Todos os exemplos abaixo utilizam 1 nó e 1 GPU.
 
 == Compilada ==
 
-Exemplos utilizando 4 nós, 48 tarefas MPI (totalizando 192 tarefas MPI) e 4 GPUs por nó. 
+'''EM ATUALIZAÇÃO'''
+
+<!-- comentado
 
 Script <tt>sub_lammps_compilado.srm</tt>
 ```
-
 #!/bin/bash
-#SBATCH --nodes=4
-#SBATCH --ntasks-per-node=48
-#SBATCH --ntasks=192
-#SBATCH --gpus-per-node=4
-#SBATCH -p sequana_gpu_dev
-#SBATCH -J lammps+HEAT+compilado
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=24
+#SBATCH --ntasks=24
+#SBATCH --gpus-per-node=1
+#SBATCH -p lncc-h100_dev
+#SBATCH -J lammps+LJ+compilado
 
 #Exibe os nos alocados para o Job
 echo $SLURM_JOB_NODELIST
@@ -208,14 +213,17 @@ nodeset -e $SLURM_JOB_NODELIST
 
 cd $SLURM_SUBMIT_DIR
 
-#Carrega o modulo do lammps
-module load lammps/3Nov22_openmpi_cuda_gnu_sequana
+module load arch_gpu
+module load lammps/2024.8_openmpi-5.0.7_gnu
 
 #Configura o executavel
-EXEC=/scratch/app/lammps/3Nov22_openmpi_cuda_gnu/bin/lmp
+EXEC=$(which lmp_mpi)
 
-srun -n $SLURM_NTASKS $EXEC -sf gpu  -in in.spce.ehex
+
+srun -n $SLURM_NTASKS $EXEC -sf gpu  -in  in.lj.txt
 ```
+fim comentado -->
+
 
 ----
 == NVidia Container ==
@@ -224,25 +232,29 @@ Referência: https://catalog.ngc.nvidia.com/orgs/hpc/containers/lammps
 
 Lista de versões (tags) disponíveis em: https://catalog.ngc.nvidia.com/orgs/hpc/containers/lammps/tags
 
-Versão do exemplo: patch_3Nov2022
+Versão do exemplo: 15Jun2023
 
-Primeiro é necessário baixar a imagem do container através de um nó de login (deverá estar dentro do diretório para a submissão do teste):
- singularity pull docker://nvcr.io/hpc/lammps:patch_3Nov2022
+'''ATENÇÃO:''' Os Containers fornecidos pela NVidia implementam apens o [https://docs.lammps.org/Speed_kokkos.html Kokkos] como pacote de aceleração para utilizar GPUs. Na documentação oficial há a seguinte nota:
 
-O comando acima irá gerar a imagem <tt>lammps_patch_3Nov2022.sif</tt>.
+<blockquote>
+When using a GPU, you will achieve the best performance if your input script does not use fix or compute styles which are not yet Kokkos-enabled. This allows data to stay on the GPU for multiple timesteps, without being copied back to the host CPU. Invoking a non-Kokkos fix or compute, or performing I/O for thermo or dump output will cause data to be copied back to the CPU incurring a performance penalty.</blockquote>
 
-Exemplo utilizando 4 nós, 48 tarefas MPI (totalizando 192 tarefas MPI) e 4 GPUs por nó. 
+As imagens dos container disponíveis no catálogo da NVidia e compatíveis com o SDumont2nd já está presentes dentro do sistema de armazenamento, não sendo necessário o Download.
 
-Script <tt>sub_lammps_container_nvidia.srm</tt>:
+Os módulos disponíveis, conforme exemplos abaixo, configuram a variável de ambiente <tt>$LAMMPS_IMAGE</tt> com o caminho correto da imagem, visando facilitar a utilização do script. 
+
+=== Arquitetura GPU H100 ===
+
+Script <tt>sub_lammps_container_nvidia_h100.srm</tt>:
 
 ```
 #!/bin/bash
-#SBATCH --nodes=4
-#SBATCH --ntasks-per-node=48
-#SBATCH --ntasks=192
-#SBATCH --gpus-per-node=4
-#SBATCH -p sequana_gpu_dev
-#SBATCH -J lammps+HEAT+container-nvidia
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=24
+#SBATCH --ntasks=24
+#SBATCH --gpus-per-node=1
+#SBATCH -p lncc-h100_dev
+#SBATCH -J lammps+LJ+container-nvidia
 
 #Exibe os nos alocados para o Job
 echo $SLURM_JOB_NODELIST
@@ -250,33 +262,30 @@ nodeset -e $SLURM_JOB_NODELIST
 
 cd $SLURM_SUBMIT_DIR
 
-export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd lammps_patch_3Nov2022.sif"
-srun --mpi=pmi2 $SINGULARITY lmp -k on g 4 -sf kk -pk kokkos cuda/aware on neigh full comm device binsize 2.8 -in  in.spce.ehex
+#carrega os modulos de ambiente
+module load arch_gpu
+module load lammps/15Jun2023_nv_container
+
+#configura a quantidade de gpus disponiveis
+gpu_count=${1:-$(nvidia-smi --list-gpus | wc -l)}
+
+export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd $LAMMPS_IMAGE"
+srun --mpi=pmi2 $SINGULARITY lmp -k on g 1 -sf kk -pk kokkos cuda/aware on neigh full comm device binsize 2.8 -in  in.lj.txt
 ```
 ----
 
-== DockerHub Container ==
+=== Arquitetura GPU GH200 ===
 
-Lista de versões (tags) disponíveis em: https://hub.docker.com/r/lammps/lammps/tags
-
-Versão do exemplo: patch_7Jan2022
-
-Primeiro é necessário baixar a imagem do container através de um nó de login (deverá estar dentro do diretório para a submissão do teste):
- singularity pull docker://lammps/lammps:patch_7Jan2022_rockylinux8_openmpi_py3
-
-O comando acima irá gerar a imagem <tt>lammps_patch_7Jan2022_rockylinux8_openmpi_py3.sif</tt>.
-
-Exemplo utilizando 4 nós, 48 tarefas MPI (totalizando 192 tarefas MPI). 
-
-Script <tt>sub_lammps_container_dockerhub.srm</tt>:
+Script <tt>sub_lammps_container_nvidia_gh200.srm</tt>:
 
 ```
 #!/bin/bash
-#SBATCH --nodes=4
-#SBATCH --ntasks-per-node=48
-#SBATCH --ntasks=192
-#SBATCH -p sequana_cpu_dev
-#SBATCH -J lammps+HEAT+container-dockerhub
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=72
+#SBATCH --ntasks=72
+#SBATCH --gpus-per-node=1
+#SBATCH -p lncc-gh200_dev
+#SBATCH -J lammps+LJ+container-nvidia
 
 #Exibe os nos alocados para o Job
 echo $SLURM_JOB_NODELIST
@@ -284,36 +293,17 @@ nodeset -e $SLURM_JOB_NODELIST
 
 cd $SLURM_SUBMIT_DIR
 
-export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd lammps_patch_7Jan2022_rockylinux8_openmpi_py3.sif"
-srun --mpi=pmix_v3 $SINGULARITY lmp -in  in.spce.ehex
+#carrega os modulos de ambiente
+module load arch_gpu_sc
+module load lammps/15Jun2023_nv_container
+
+#configura a quantidade de gpus disponiveis
+gpu_count=${1:-$(nvidia-smi --list-gpus | wc -l)}
+
+export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd $LAMMPS_IMAGE"
+srun --mpi=pmi2 $SINGULARITY lmp -k on g 1 -sf kk -pk kokkos cuda/aware on neigh full comm device binsize 2.8 -in  in.lj.txt
 ```
-
-'''*OBSERVAÇÃO*''': Apensar da execução gerar os avisos abaixo no arquivo de log do job, ela transcorre com os cálculos e, em nossos testes, finalizou.
-
-```
-WARNING: Could not find any nv files on this host!
-WARNING: Could not find any nv files on this host!
-...
-[sdumontXXXX] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 165
-[sdumontXXXX] PMIX ERROR: NOT-FOUND in file gds_ds12_lock_pthread.c at line 199
-...
---------------------------------------------------------------------------
-WARNING: There was an error initializing an OpenFabrics device.
-
-  Local host:   sdumontXXXX
-  Local device: mlx5_0
---------------------------------------------------------------------------
---------------------------------------------------------------------------
-Open MPI failed an OFI Libfabric library call (fi_endpoint).  This is highly
-unusual; your job may behave unpredictably (and/or abort) after this.
-
-  Local host: sdumontXXXX
-  Location: mtl_ofi_component.c:513
-  Error: Invalid argument (22)
---------------------------------------------------------------------------
-...
-```
-
+----
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07.01-%E2%80%90-Jobs-para-aplica%C3%A7%C3%B5es-conhecidas Início]
 ----
@@ -322,15 +312,16 @@ unusual; your job may behave unpredictably (and/or abort) after this.
 
 [https://www.ks.uiuc.edu/Research/namd/ Página oficial, com documentação]
 
-Teste utilizando o dataset ApoA1 (92.224 atoms).
+Teste utilizando o dataset [https://www.ks.uiuc.edu/Research/namd/benchmarks/systems/apoa1_gpu.tar.gz ApoA1 (92.224 atoms)] do [https://www.ks.uiuc.edu/Research/namd/benchmarks/ repositório oficial].
 
 Baixar o arquivo de entrada:
 
  cd $SCRATCH
- wget https://www.ks.uiuc.edu/Research/namd/utilities/apoa1.tar.gz
- tar -zxvr apoa1.tar.gz
- cd apoa1
+ wget https://www.ks.uiuc.edu/Research/namd/benchmarks/systems/apoa1_gpu.tar.gz
+ tar -zxvr apoa1_gpu.tar.gz
+ cd apoa1_gpu
 
+Todos os exemplos utilizam 1 nó e 1 GPU por nó.
 
 == Compilada ==
 
@@ -344,26 +335,23 @@ Referência: https://catalog.ngc.nvidia.com/orgs/hpc/containers/namd
 
 Lista de versões (tags) disponíveis em: https://catalog.ngc.nvidia.com/orgs/hpc/containers/namd/tags
 
-Versão do exemplo: 3.0-beta5
+Versão do exemplo: 3.0.1
 
-Primeiro é necessário baixar a imagem do container através de um nó de login (deverá estar dentro do diretório para a submissão do teste):
- singularity pull docker://nvcr.io/hpc/namd:3.0-beta5
+As imagens dos container disponíveis no catálogo da NVidia e compatíveis com o SDumont2nd já está presentes dentro do sistema de armazenamento, não sendo necessário o Download.
 
-O comando acima irá gerar a imagem <tt>namd_3.0-beta5.sif</tt>
+Os módulos disponíveis, conforme exemplos abaixo, configuram a variável de ambiente <tt>$NAMD_IMAGE</tt> com o caminho correto da imagem, visando facilitar a utilização do script. 
 
-'''ATENÇÃO''': O Container fornecido pela NVidia não suporta múltiplos nós! Ele só funcionará corretamente utilizando um único nó!
+=== Arquitetura GPU H100 ===
 
-Exemplo utilizando 1 nó, 4 tarefas MPI e 4 GPUs por nó.
-
-Script <tt>sub_namd_container_nvidia.srm</tt>:
+Script <tt>sub_namd_container_nvidia_h100.srm</tt>:
 
 ```
 #!/bin/bash
 #SBATCH --nodes=1
-#SBATCH --ntasks-per-node=4
-#SBATCH --ntasks=4
-#SBATCH --gpus-per-node=4
-#SBATCH -p sequana_gpu_dev
+#SBATCH --ntasks=24
+#SBATCH --ntasks-per-node=24
+#SBATCH --gpus-per-node=1
+#SBATCH -p lncc-h100_dev
 #SBATCH -J namd+apoa1+container-nvidia
 
 #Exibe os nos alocados para o Job
@@ -372,13 +360,64 @@ nodeset -e $SLURM_JOB_NODELIST
 
 cd $SLURM_SUBMIT_DIR
 
+#Carrega o ambiente
+module load arch_gpu
+module load namd/3.0_nv_container
+
 export NAMD_EXE=namd3
-export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd namd_3.0-beta5.sif"
-$SINGULARITY $NAMD_EXE  +p${SLURM_NTASKS} +devices 0,1,2,3 +setcpuaffinity apoa1_nve_cuda_soa.namd
+export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd $NAMD_IMAGE"
+$SINGULARITY $NAMD_EXE  +p${SLURM_NTASKS} +devices $CUDA_VISIBLE_DEVICES apoa1_gpures_nve.namd
+
 ```
 
+O desempenho obtido para esse teste foi de: 
+ PERFORMANCE: 295000  averaging 283.237 ns/day, 0.00061009 sec/step with standard deviation 6.39566e-06
+
+
+
 # OBS: O argumento <tt>+p</tt> é usado para especificar o número de núcleos (cores ou tarefas) a serem usados, devendo ser configurado de acordo com o número de tarefas do job (<tt>--ntasks</tt>), bastando utilizar a variável de ambiente <tt>${SLURM_NTASKS}</tt> conforme o exemplo.
-# OBS: O argumento <tt>+devices</tt> especifica as GPUs usadas, devendo ser ajustada de acordo com o parâmetro <tt>--gpus-per-node</tt>. Para utilizar 2 GPUs, configurar o <tt>--gpus-per-node=2</tt> e <tt>+devices 0,1</tt>.
+# OBS: O argumento <tt>+devices</tt> especifica as GPUs usadas, devendo ser ajustada utilizando a variável de ambiente <tt>$CUDA_VISIBLE_DEVICES</tt>.
+
+----
+
+
+=== Arquitetura GPU GH200 ===
+<em construção>
+Script <tt>sub_namd_container_nvidia_gh200.srm</tt>:
+
+```
+#!/bin/bash
+#SBATCH --nodes=1
+#SBATCH --ntasks=24
+#SBATCH --ntasks-per-node=24
+#SBATCH --gpus-per-node=1
+#SBATCH -p lncc-gh200_dev
+#SBATCH -J namd+apoa1+container-nvidia_gh200
+
+#Exibe os nos alocados para o Job
+echo $SLURM_JOB_NODELIST
+nodeset -e $SLURM_JOB_NODELIST
+
+cd $SLURM_SUBMIT_DIR
+
+#Carrega o ambiente
+module load arch_gpu_sc
+module load namd/3.0_nv_container
+
+export NAMD_EXE=namd3
+export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd $NAMD_IMAGE"
+$SINGULARITY $NAMD_EXE  +p${SLURM_NTASKS} +devices $CUDA_VISIBLE_DEVICES apoa1_gpures_nve.namd
+
+```
+
+O desempenho obtido para esse teste foi de: 
+ PERFORMANCE: 295000  averaging 283.237 ns/day, 0.00061009 sec/step with standard deviation 6.39566e-06
+
+
+
+# OBS: O argumento <tt>+p</tt> é usado para especificar o número de núcleos (cores ou tarefas) a serem usados, devendo ser configurado de acordo com o número de tarefas do job (<tt>--ntasks</tt>), bastando utilizar a variável de ambiente <tt>${SLURM_NTASKS}</tt> conforme o exemplo.
+# OBS: O argumento <tt>+devices</tt> especifica as GPUs usadas, devendo ser ajustada utilizando a variável de ambiente <tt>$CUDA_VISIBLE_DEVICES</tt>.
+
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07.01-%E2%80%90-Jobs-para-aplica%C3%A7%C3%B5es-conhecidas Início]
 ----
