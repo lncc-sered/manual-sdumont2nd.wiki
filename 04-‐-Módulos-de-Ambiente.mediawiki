@@ -63,11 +63,16 @@ Após essa ação, os módulos da arquitetura AMD CPU não serão mais exibidos.
 ----
 =Exemplo de configuração de ambiente=
 ==Ambiente para aplicações CPU AMD==
+TODO
 
 ==Ambiente para aplicações CPU Intel Xeon SHR 48C e GPU NVIDIA Hopper HGX H100==
+TODO
 
 ==NVIDIA SuperChip Grace Hopper GH200==
+TODO
 
 ==APU AMD MI300A==
+TODO
 
 ==CPU ARM NVIDIA Grace-Grace==
+TODO
