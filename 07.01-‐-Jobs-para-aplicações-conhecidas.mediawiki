@@ -88,19 +88,20 @@ As imagens dos container disponíveis no catálogo da NVidia e compatíveis com 
 Os módulos disponíveis, conforme exemplos abaixo, configuram a variável de ambiente <tt>$GMX_IMAGE</tt> com o caminho correto da imagem, visando facilitar a utilização do script.
 
 === Arquitetura GPU H100 ===
-aqui
 
-Script <tt>sub_gromacs_container_nvidia.srm</tt>
+Script <tt>sub_gromacs_container_nvidia_h100.srm</tt>
 
 ```
 #!/bin/bash
 #SBATCH --nodes=1 
-#SBATCH --ntasks-per-node=8
-#SBATCH --ntasks=8
-#SBATCH --cpus-per-task=6
-#SBATCH --gpus-per-node=4
-#SBATCH -p sequana_gpu_dev
+#SBATCH --ntasks-per-node=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=24
+#SBATCH -p lncc-h100_dev
 #SBATCH -J gromacs+stmv+container_nvidia
+#SBATCH --gpus-per-node=1
+#SBATCH --time=00:20:00
+
 
 #Exibe os nos alocados para o Job
 echo $SLURM_JOB_NODELIST
@@ -108,58 +109,70 @@ nodeset -e $SLURM_JOB_NODELIST
 
 cd $SLURM_SUBMIT_DIR
 
+module load arch_gpu
+module load gromacs/2023.2_nv_container
+
 #configura o numero de threads, de acordo com o parametro definido no Slurm
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 
 export GMX_ENABLE_DIRECT_GPU_COMM=1
 
-export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd gromacs_2020.2.sif"
-${SINGULARITY} gmx mdrun -ntmpi $SLURM_NTASKS -ntomp $SLURM_CPUS_PER_TASK  -v -s topol.tpr -deffnm stmv  -nsteps 100000 -resetstep 90000 -noconfout -dlb no -nstlist 300
+export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd $GMX_IMAGE"
+${SINGULARITY} gmx mdrun -ntmpi $SLURM_NTASKS -ntomp $SLURM_CPUS_PER_TASK -pin on -pinoffset 0 -gpu_id $SLURM_JOB_GPUS  -v -s topol.tpr -deffnm stmv  -nsteps 100000 -resetstep 90000 -noconfout -dlb no -nstlist 300
 ```
+
+Para esse exemplo, o desempenho obtido em nossos testes foi:
+
+                Core t (s)   Wall t (s)        (%)
+        Time:      980.407       40.858     2399.5
+                  (ns/day)    (hour/ns)
+ Performance:       42.297        0.567
 
 ----
 
-== DockerHub Container ==
+=== Arquitetura GPU GH200 ===
 
-Lista de versões (tags) disponíveis em: https://hub.docker.com/r/gromacs/gromacs/tags
-
-Versão do exemplo: 2020.6
-
-Exemplos utilizando 4 nós, 8 tarefas MPI, 4 GPUs por nó, e 6 threads OpenMP por tarefa MPI. 
-
-Primeiro é necessário baixar a imagem do container através de um nó de login (deverá estar dentro do diretório para a submissão do teste):
- singularity pull docker://gromacs/gromacs:2020.6
-
-O comando acima irá gerar a imagem <tt>gromacs_2020.6.sif</tt>
-
-Script <tt>sub_gromacs_container_dockerhub.srm</tt>
+Script <tt>sub_gromacs_container_nvidia_gh200.srm</tt>
 
 ```
 #!/bin/bash
-#SBATCH --nodes=4
-#SBATCH --ntasks-per-node=8
-#SBATCH --ntasks=32
-#SBATCH --cpus-per-task=6
-#SBATCH --gpus-per-node=4
-#SBATCH -p sequana_gpu_dev
-#SBATCH -J gromacs+stmv+container_dockehub
+#SBATCH --nodes=1 
+#SBATCH --ntasks-per-node=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=72
+#SBATCH -p lncc-gh200_dev
+#SBATCH -J gromacs+stmv+container_nvidia
+#SBATCH --gpus-per-node=1
+#SBATCH --time=00:20:00
+
 
 #Exibe os nos alocados para o Job
 echo $SLURM_JOB_NODELIST
 nodeset -e $SLURM_JOB_NODELIST
 
-module load  mathlibs/fftw/3.3.10_openmpi-4.1.4_gnu_sequana   cuda/11.2_sequana
-
 cd $SLURM_SUBMIT_DIR
+
+module load arch_gpu_sc
+module load gromacs/2023.2_nv_container
 
 #configura o numero de threads, de acordo com o parametro definido no Slurm
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 
 export GMX_ENABLE_DIRECT_GPU_COMM=1
 
-export SINGULARITY="singularity run --nv gromacs_2020.6.sif"
-mpirun ${SINGULARITY} gmx mdrun -ntomp $SLURM_CPUS_PER_TASK  -v -s topol.tpr -deffnm stmv  -nsteps 100000 -resetstep 90000 -noconfout -dlb no -nstlist 300
+export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd $GMX_IMAGE"
+${SINGULARITY} gmx mdrun -ntmpi $SLURM_NTASKS -ntomp $SLURM_CPUS_PER_TASK -pin on -pinoffset 0 -gpu_id $SLURM_JOB_GPUS  -v -s topol.tpr -deffnm stmv  -nsteps 100000 -resetstep 90000 -noconfout -dlb no -nstlist 300
 ```
+Para esse exemplo, o desempenho obtido em nossos testes foi:
+
+                Core t (s)   Wall t (s)        (%)
+        Time:     2816.370       39.125     7198.4
+                  (ns/day)    (hour/ns)
+ Performance:       44.171        0.543
+
+
+----
+
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07.01-%E2%80%90-Jobs-para-aplica%C3%A7%C3%B5es-conhecidas Início]
 ----
