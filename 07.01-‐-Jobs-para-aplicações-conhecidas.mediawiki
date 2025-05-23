@@ -6,7 +6,7 @@
 
 =Introdução=
 
-Apresentamos abaixo alguns scripts de submissão para aplicações frequentemente solicitadas e utilizadas no SDumont, com uma versão compilada pela equipe do Helpdesk, assim como algumas alternativas para a execução através de containers via singularity. Os exemplos estão utilizando as filas <tt>gpu</tt>. Para utilizar as versões puramente CPU, basta fazer os ajustes necessários (ex: remover a configuração das gpus, ajustar a fila e o módulo a ser utilizado).
+Apresentamos abaixo alguns scripts de submissão para aplicações frequentemente solicitadas e utilizadas no SDumont, com uma versão compilada pela equipe do Helpdesk (se disponível), assim como algumas alternativas para a execução através de containers via singularity.
 
 
 =GROMACS=
@@ -20,25 +20,24 @@ Realizando o download dos arquivos:
 
  cd $SCRATCH
  wget https://zenodo.org/record/3893789/files/GROMACS_heterogeneous_parallelization_benchmark_info_and_systems_JCP.tar.gz 
- tar xf GROMACS_heterogeneous_parallelization_benchmark_info_and_systems_JCP.tar.gz 
+ tar -zxf GROMACS_heterogeneous_parallelization_benchmark_info_and_systems_JCP.tar.gz 
  cd GROMACS_heterogeneous_parallelization_benchmark_info_and_systems_JCP/stmv
 
-== Compiladas ==
+'''ATENÇÃO:''' A configuração de 1 nó, 1 GPU e todos os processos em ''threads'' apresentou o melhor desempenho em todos os testes realizados pela equipe do Helpdesk. Configurações diferentes das listadas abaixo ficam a cargo do próprio usuário.
 
-Exemplo utilizando 4 nós, 8 tarefas MPI (totalizando 32 tarefas MPI), 4 GPUs por nó, e 6 threads OpenMP por tarefa MPI. 
+== Compiladas ==
 
 Script <tt>sub_gromacs_compilado.srm</tt>
 
 ```
 #!/bin/bash
-#SBATCH --nodes=4 
-#SBATCH --ntasks-per-node=8
-#SBATCH --ntasks=32
-#SBATCH --cpus-per-task=6
-#SBATCH --gpus-per-node=4
-#SBATCH -p sequana_gpu_dev
+#SBATCH --nodes=1 
+#SBATCH --ntasks-per-node=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=24
+#SBATCH --gpus-per-node=1
+#SBATCH -p lncc-h100_dev
 #SBATCH -J gromacs+stmv+compilado
-
 
 #Exibe os nos alocados para o Job
 echo $SLURM_JOB_NODELIST
@@ -46,17 +45,17 @@ nodeset -e $SLURM_JOB_NODELIST
 
 cd $SLURM_SUBMIT_DIR
 
-#Configura os compiladores utilizando o OpenMPI com GNU
-module load gromacs/2020.5_openmpi_gnu+cuda_sequana
+#Carrega o módulo do GROMACS
+module load arch_gpu
+module load gromacs/2024.5_openmpi-4.1_gnu
 
 #Configura o executavel
-EXEC=/scratch/app_sequana/gromacs/2020.5_openmpi_gnu+cuda/bin/gmx_mpi
+EXEC=$(which gmx_mpi)
 
 which $EXEC
 
 #exibe informacoes sobre o executavel
 /usr/bin/ldd $EXEC
-
 
 #configura o numero de threads, de acordo com o parametro definido no Slurm
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
@@ -65,6 +64,12 @@ export GMX_ENABLE_DIRECT_GPU_COMM=1
 
 srun $EXEC mdrun -ntomp $SLURM_CPUS_PER_TASK  -v -s topol.tpr -deffnm stmv  -nsteps 100000 -resetstep 90000 -noconfout -dlb no -nstlist 300
 ```
+Para esse exemplo, o desempenho obtido em nossos testes foi:
+ 
+                Core t (s)   Wall t (s)        (%)
+        Time:     1004.566       42.647     2355.5
+                  (ns/day)    (hour/ns)
+ Performance:       40.523        0.592
 
 ----
 
@@ -74,16 +79,16 @@ Referência: https://catalog.ngc.nvidia.com/orgs/hpc/containers/gromacs
 
 Lista de versões (tags) disponíveis em: https://catalog.ngc.nvidia.com/orgs/hpc/containers/gromacs/tags
 
-Versão do exemplo: 2020.2
+Versão do exemplo: 2023.2
 
 '''ATENÇÃO''': O Container fornecido pela NVidia não suporta múltiplos nós! Ele só funcionará corretamente utilizando um único nó!
 
-Exemplo utilizando 1 nó, 8 tarefas MPI, 4 GPUs por nó, e 6 threads OpenMP por tarefa MPI. 
+As imagens dos container disponíveis no catálogo da NVidia e compatíveis com o SDumont2nd já está presentes dentro do sistema de armazenamento, não sendo necessário o Download. 
 
-Primeiro é necessário baixar a imagem do container através de um nó de login (deverá estar dentro do diretório para a submissão do teste):
- singularity pull docker://nvcr.io/hpc/gromacs:2020.2
+Os módulos disponíveis, conforme exemplos abaixo, configuram a variável de ambiente <tt>$GMX_IMAGE</tt> com o caminho correto da imagem, visando facilitar a utilização do script.
 
-O comando acima irá gerar a imagem <tt>gromacs_2020.2.sif</tt>
+=== Arquitetura GPU H100 ===
+aqui
 
 Script <tt>sub_gromacs_container_nvidia.srm</tt>
 
