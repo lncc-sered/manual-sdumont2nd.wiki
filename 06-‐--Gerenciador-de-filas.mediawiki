@@ -89,6 +89,11 @@ Com a fila de alocação exclusiva (sem gres) lncc-h100 e de alocação comparti
 |-
 |}
 
+===Filas '''_shared'''===
+Filas implementadas para permitir o compartilhamento dos recursos computacionais.
+
+
+
 
 ==Filas para Projetos PETROBRAS e Parceiros/ICTs==
 
