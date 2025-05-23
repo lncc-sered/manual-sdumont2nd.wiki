@@ -1,5 +1,5 @@
 =Informações Gerais=
-Não é permitido a execução de aplicações nos nós de login (<tt>sdumont[4-7]</tt>). Os processos em execução contínua, nesses nós, possuem um tempo limite de '''30''' minutos.
+Não é permitido a execução de aplicações nos nós de login ('''sdumont[4-7]'''). Os processos em execução contínua, nesses nós, possuem um tempo limite de '''30''' minutos.
 
 O gerenciador de filas utilizado é o '''Slurm v24.05.3''' (Customizado pela ATOS/EVIDEN). Todos os jobs devem ser submetidos através do Slurm.
 
