@@ -68,7 +68,7 @@ Com a fila de alocação exclusiva (sem gres) lncc-h100 e de alocação comparti
 |-
 | lncc-grace
 | 24:00:00
-| 30
+| 1
 |-
 |}
 
