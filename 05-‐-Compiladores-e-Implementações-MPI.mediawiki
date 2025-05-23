@@ -150,7 +150,7 @@ Configuration file: /scratch/app/intel_oneapi/2025/compiler/2025.0/bin/compiler/
 ```
 
 
-*'''openmpi/adm'''/''versão'' -> Utilizando compiladores AMD
+*'''openmpi/amd'''/''versão'' -> Utilizando compiladores AMD
 ** É necessário carregar, '''anteriormente''', o módulo dos compiladores AMD. Ex:
 
 ```
