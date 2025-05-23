@@ -8,11 +8,14 @@
 
 
 =Informações gerais=
+O SDumont2nd não possui um HOMEDIR em sistema de armazenamento dedicado, nos moldes do SDumont (HOMEDIR -> /prj). Desse forma, tanto a variável $HOME quando a $SCRATCH apontam para a área de armazenamento do Lustre (/scratch ou /petrobr).
+
+IMPORTANTE: Os dados armazenado no SDumont2nd NÃO POSSUEM BACKUP. Os usuários são responsáveis por manter uma copia dos seus dados.
+
 O procedimento usual para a submissão de jobs no SDumont compreende:
 
-#Compilar a aplicação dentro do HOMEDIR, utilizando os compiladores desejados
-#Criar um script de submissão, configurando os parâmetros necessários para a execução do Job
-#Copiar os arquivos necessários (script, executável, bibliotecas, dados de entrada, etc) para dentro da área de '''SCRATCH''', pois a área de '''HOMEDIR''' não é acessível pelos nós computacionais
+#Compilar a aplicação utilizando os compiladores desejados;
+#Criar um script de submissão, configurando os parâmetros necessários para a execução do Job;
 #Submeter o script com o comando <tt>sbatch</tt>
 #Verificar os arquivos de saída
 
@@ -20,7 +23,7 @@ O procedimento usual para a submissão de jobs no SDumont compreende:
 
 *Nos scripts (jobs em batch) os parâmetros do SLURM devem ser precedidos por <tt>#SBATCH</tt> como será visto mais adiante.
 
-*Os scripts não precisam ser executáveis e nem precisam possuir uma extensão (<tt>.sh</tt>, <tt>.bash</tt>, etc), mas precisam iniciar com a linha <tt>#!/bin/bash</tt>.
+*Os scripts não precisam ser executáveis e nem precisam possuir uma extensão (<tt>.sh</tt>, <tt>.bash</tt>, <tt>.srm</tt>, etc), mas precisam iniciar com a linha <tt>#!/bin/bash</tt>.
 
 * Ressubmissão automática de Jobs: O comportamento padrão do Slurm é de reiniciar/ressubmeter um job quando ocorre uma falha em um dos nós alocados. Para desabilitar essa funcionalidade, basta incluir o parâmetro abaixo no script:
  #SBATCH --no-requeue
@@ -70,13 +73,14 @@ srun $EXEC
 OBS: Para aplicações seriais, não é necessário utilizar o comando <tt>srun</tt> para iniciar a aplicação, podendo executá-la diretamente na última linha do script de submissão (basta apenas remover o comando <tt>srun</tt> da última linha do script acima, deixando apenas o nome do binário a ser executado: <tt>$EXEC</tt>).
 
 ===Exemplo de script===
+TODO:
 
 ```
 #!/bin/bash
-#SBATCH --nodes=1            #Numero de Nós
-#SBATCH --ntasks=1           #Numero de tarefas
-#SBATCH -p sequana_cpu       #Fila (partition) a ser utilizada
-#SBATCH -J exemplo_1_serial  #Nome job
+#SBATCH --nodes=1             #Numero de Nós
+#SBATCH --ntasks=1            #Numero de tarefas
+#SBATCH -p lncc-cpu_amd       #Fila (partition) a ser utilizada
+#SBATCH -J exemplo_1_serial   #Nome job
 
 #Exibe os nós alocados para o Job
 echo $SLURM_JOB_NODELIST
