@@ -13,6 +13,24 @@ Nós ARM: '''1 job''', independente da quantidade de recursos solicitados.
 
 Dessa forma, o limite máximo de jobs em execução fica restrito à quantidade de recursos que um usuário pode utilizar. Após alocar estes recursos (ter jobs em execução), os outros jobs submetidos, solicitando para utilizar recursos além do limite permitido, ficarão presos na fila com o motivo indicando QOS (QOSMaxCpuPerNode, QOSMaxGRESPerUser, etc).
 
+===Cenários de uso===
+Abaixo um cenário para exemplificar a alocação de recursos e as possibilidades existentes, usando a arquitetura H100.
+
+Levando em consideração que é permitido o uso em execução de recursos equivalentes a 2 nós inteiros, no total, um usuário de um projeto premium (SINAPAD/LNCC) teria direito a utilizar, como limite global:
+
+*2 nós
+*8 gpus
+*192 cpus(cores)
+*2048GB mem
+
+Com a fila de alocação exclusiva (sem gres) lncc-h100 e de alocação compartilhada (com gres) lncc-h100_shared, esse usuário poderia ter apenas um dos cenários abaixo em execução:
+
+*1 job usando 2 nós, executando na fila exclusiva e alocando todos os recursos.
+*1 job usando 1 nó, executando na fila exclusiva (utilizando 4 GPUs), e 2 jobs (podendo ser em 2 nós diferentes), executando na fila compartilhada - cada job utilizando 2 GPUs
+*4 jobs executando na fila compartilhada, sendo que cada um estaria utilizando 2 GPUs.
+*8 jobs executando na fila compartilhada, sendo que cada um estaria utilizando 1 GPU.
+
+
 ==Filas para Projetos SINAPAD==
 
 {| class="wikitable" style="text-align:center; font-size:small;"
