@@ -61,3 +61,13 @@ Após essa ação, os módulos da arquitetura AMD CPU não serão mais exibidos.
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/04-%E2%80%90-M%C3%B3dulos-de-Ambiente Início]
 ----
+=Exemplo de configuração de ambiente=
+==Ambiente para aplicações CPU AMD==
+
+==Ambiente para aplicações CPU Intel Xeon SHR 48C e GPU NVIDIA Hopper HGX H100==
+
+==NVIDIA SuperChip Grace Hopper GH200==
+
+==APU AMD MI300A==
+
+==CPU ARM NVIDIA Grace-Grace==
