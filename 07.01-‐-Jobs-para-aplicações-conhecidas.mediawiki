@@ -382,14 +382,16 @@ O desempenho obtido para esse teste foi de:
 
 
 === Arquitetura GPU GH200 ===
-<em construção>
+
+'''ATENÇÃO:''' O container disponibilizado pela NVidia para essa arquitetura não funcionou corretamente com o benchmark descrito acima (ApoA1 para GPU), devido a algumas diretivas do arquivo de configuração não suportadas. O benchmark [https://www.ks.uiuc.edu/Research/namd/2.13/benchmarks/stmv_nve_cuda.namd stmv_nve_cuda.namd] descrito [https://www.ks.uiuc.edu/Research/namd/benchmarks/previous_benchmarks.htm aqui] transcorreu sem erros. Abaixo o script utilizado em nossos testes.
+
 Script <tt>sub_namd_container_nvidia_gh200.srm</tt>:
 
 ```
 #!/bin/bash
 #SBATCH --nodes=1
-#SBATCH --ntasks=24
-#SBATCH --ntasks-per-node=24
+#SBATCH --ntasks=72
+#SBATCH --ntasks-per-node=72
 #SBATCH --gpus-per-node=1
 #SBATCH -p lncc-gh200_dev
 #SBATCH -J namd+apoa1+container-nvidia_gh200
@@ -406,14 +408,8 @@ module load namd/3.0_nv_container
 
 export NAMD_EXE=namd3
 export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd $NAMD_IMAGE"
-$SINGULARITY $NAMD_EXE  +p${SLURM_NTASKS} +devices $CUDA_VISIBLE_DEVICES apoa1_gpures_nve.namd
-
+$SINGULARITY $NAMD_EXE  +p${SLURM_NTASKS} +devices $CUDA_VISIBLE_DEVICES stmv_nve_cuda.namd
 ```
-
-O desempenho obtido para esse teste foi de: 
- PERFORMANCE: 295000  averaging 283.237 ns/day, 0.00061009 sec/step with standard deviation 6.39566e-06
-
-
 
 # OBS: O argumento <tt>+p</tt> é usado para especificar o número de núcleos (cores ou tarefas) a serem usados, devendo ser configurado de acordo com o número de tarefas do job (<tt>--ntasks</tt>), bastando utilizar a variável de ambiente <tt>${SLURM_NTASKS}</tt> conforme o exemplo.
 # OBS: O argumento <tt>+devices</tt> especifica as GPUs usadas, devendo ser ajustada utilizando a variável de ambiente <tt>$CUDA_VISIBLE_DEVICES</tt>.
