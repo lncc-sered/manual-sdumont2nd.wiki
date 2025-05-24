@@ -429,10 +429,12 @@ Baixar o arquivo de entrada:
  cd $SCRATCH 
  wget https://raw.githubusercontent.com/cp2k/cp2k/refs/heads/master/benchmarks/QS_DM_LS/H2O-dft-ls.NREP2.inp
 
-Todos os exemplos abaixo usam 4 nós, 48 tarefas MPI (totalizando 192 tarefas MPI) e 4 GPUs por nó. 
+Todos os exemplos abaixo usam 1 nó e 1 GPU por nó. 
 
 == Compilada ==
 
+'''EM CONSTRUÇÃO'''
+<!--
 Script <tt>sub_cp2k_compilado.srm</tt>
 
 ```
@@ -458,6 +460,8 @@ EXEC=/scratch/app_sequana/cp2k/9.1_openmpi_gnu/bin/cp2k.popt_cuda
 
 srun $EXEC -i H2O-dft-ls.NREP2.inp
 ```
+
+-->
 ----
 
 == NVidia Container ==
@@ -466,35 +470,87 @@ Referência: https://catalog.ngc.nvidia.com/orgs/hpc/containers/cp2k
 
 Lista de versões (tags) disponíveis em: https://catalog.ngc.nvidia.com/orgs/hpc/containers/cp2k/tags
 
-Versão do exemplo: v9.1.0
+As imagens dos container disponíveis no catálogo da NVidia e compatíveis com o SDumont2nd já está presentes dentro do sistema de armazenamento, não sendo necessário o Download.
 
-Primeiro é necessário baixar a imagem do container através de um nó de login (deverá estar dentro do diretório para a submissão do teste):
- singularity pull docker://nvcr.io/hpc/cp2k:v9.1.0
+Os módulos disponíveis, conforme exemplos abaixo, configuram a variável de ambiente <tt>$CP2K_IMAGE</tt> com o caminho correto da imagem, visando facilitar a utilização do script. 
 
-O comando acima irá gerar a imagem <tt>cp2k_v9.1.0.sif</tt>
+
+
+=== Arquitetura GPU H100 ===
+
+'''Versão do exemplo: v2023.2'''
 
 Script <tt>sub_cp2k_container_nvidia.srm</tt>:
 
 ```
 #!/bin/bash
-#SBATCH --nodes=4
-#SBATCH --ntasks-per-node=48
-#SBATCH --ntasks=192
-#SBATCH --gpus-per-node=4
-#SBATCH -p sequana_gpu_dev
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=24
+#SBATCH --gpus-per-node=1
+#SBATCH -p lncc-h100_dev
 #SBATCH -J cp2k+H2O-dft-ls+container-nvidia
-
-#Exibe os nos alocados para o Job
-echo $SLURM_JOB_NODELIST
-nodeset -e $SLURM_JOB_NODELIST
 
 cd $SLURM_SUBMIT_DIR
 
-export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd cp2k_v9.1.0.sif"
+#Carrega o módulo do GROMACS
+module load arch_gpu
+module load cp2k/2023.2_nv_container
+
+
+#configura o numero de threads, de acordo com o parametro definido no Slurm
+export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
+
+
+cd $SLURM_SUBMIT_DIR
+
+export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd $CP2K_IMAGE"
 srun --mpi=pmi2  $SINGULARITY cp2k.psmp -i H2O-dft-ls.NREP2.inp
 ```
+
+'''Versão do exemplo: v9.1'''
+
+Script <tt>sub_cp2k_container_nvidia.srm</tt>:
+
+```
+#!/bin/bash
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=24
+#SBATCH --ntasks=24
+#SBATCH --gpus-per-node=1
+#SBATCH -p lncc-h100_dev
+#SBATCH -J cp2k+H2O-dft-ls+container-nvidia
+
+cd $SLURM_SUBMIT_DIR
+
+#Carrega o módulo do GROMACS
+module load arch_gpu
+module load cp2k/9.1_nv_container
+
+
+#configura o numero de threads, de acordo com o parametro definido no Slurm
+export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
+
+
+cd $SLURM_SUBMIT_DIR
+
+export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd $CP2K_IMAGE"
+srun --mpi=pmi2  $SINGULARITY cp2k.psmp -i H2O-dft-ls.NREP2.inp
+```
+
 ----
 
+
+
+
+=== Arquitetura GPU GH200 ===
+
+
+
+
+----
+<!--
 == DockerHub Container ==
 
 Referência: https://hub.docker.com/r/cp2k/cp2k/
@@ -528,12 +584,17 @@ export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd cp2
 srun --mpi=pmi2  $SINGULARITY cp2k.psmp -i H2O-dft-ls.NREP2.inp
 ```
 
+-->
+
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07.01-%E2%80%90-Jobs-para-aplica%C3%A7%C3%B5es-conhecidas Início]
 ----
 
 = ORCA =
 
+'''EM CONSTRUÇÃP'''
+
+<!-- 
 [https://www.faccts.de/orca/ Página oficial, com documentação]
 
 == Versão 5.0.4 ==
@@ -642,6 +703,7 @@ EXEC=$(which orca)
 $EXEC QM_XTB.inp
 ```
 
+--> 
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07.01-%E2%80%90-Jobs-para-aplica%C3%A7%C3%B5es-conhecidas Início]
 ----
