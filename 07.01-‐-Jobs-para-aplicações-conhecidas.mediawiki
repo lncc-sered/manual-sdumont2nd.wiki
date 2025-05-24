@@ -498,10 +498,8 @@ cd $SLURM_SUBMIT_DIR
 module load arch_gpu
 module load cp2k/2023.2_nv_container
 
-
 #configura o numero de threads, de acordo com o parametro definido no Slurm
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
-
 
 cd $SLURM_SUBMIT_DIR
 
@@ -528,10 +526,8 @@ cd $SLURM_SUBMIT_DIR
 module load arch_gpu
 module load cp2k/9.1_nv_container
 
-
 #configura o numero de threads, de acordo com o parametro definido no Slurm
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
-
 
 cd $SLURM_SUBMIT_DIR
 
@@ -547,7 +543,56 @@ srun --mpi=pmi2  $SINGULARITY cp2k.psmp -i H2O-dft-ls.NREP2.inp
 === Arquitetura GPU GH200 ===
 
 
+'''Versão do exemplo: v2023.2'''
 
+Script <tt>sub_cp2k_container_nvidia_gh200.srm</tt>:
+
+```
+#!/bin/bash
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=72
+#SBATCH --ntasks=72
+#SBATCH --gpus-per-node=1
+#SBATCH -p lncc-gh200_dev
+#SBATCH -J cp2k+H2O-dft-ls+container-nvidia
+
+cd $SLURM_SUBMIT_DIR
+
+#Carrega o módulo do GROMACS
+module load arch_gpu_sc
+module load cp2k/2023.2_nv_container
+
+
+cd $SLURM_SUBMIT_DIR
+
+export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd $CP2K_IMAGE"
+srun --mpi=pmi2  $SINGULARITY cp2k.psmp -i H2O-dft-ls.NREP2.inp
+```
+
+'''Versão do exemplo: v9.1'''
+
+Script <tt>sub_cp2k_container_nvidia_gh200.srm</tt>:
+
+```
+#!/bin/bash
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=72
+#SBATCH --ntasks=72
+#SBATCH --gpus-per-node=1
+#SBATCH -p lncc-gh200_dev
+#SBATCH -J cp2k+H2O-dft-ls+container-nvidia
+
+cd $SLURM_SUBMIT_DIR
+
+#Carrega o módulo do GROMACS
+module load arch_gpu_sc
+module load cp2k/9.1_nv_container
+
+cd $SLURM_SUBMIT_DIR
+
+export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd $CP2K_IMAGE"
+srun --mpi=pmi2  $SINGULARITY cp2k.psmp -i H2O-dft-ls.NREP2.inp
+```
 
 ----
 <!--
@@ -592,7 +637,7 @@ srun --mpi=pmi2  $SINGULARITY cp2k.psmp -i H2O-dft-ls.NREP2.inp
 
 = ORCA =
 
-'''EM CONSTRUÇÃP'''
+'''EM CONSTRUÇÃO'''
 
 <!-- 
 [https://www.faccts.de/orca/ Página oficial, com documentação]
@@ -710,6 +755,10 @@ $EXEC QM_XTB.inp
 
 = SIESTA =
 
+'''EM CONSTRUÇÃO'''
+
+<!-- 
+
 [https://siesta-project.org/siesta/ Página oficial, com documentação]
 
 Teste utilizando o exemplo <tt>carbon_nanoscroll</tt>, disponível no diretório de instalação do SIESTA no SDumont.
@@ -754,13 +803,17 @@ EXEC=$(which siesta)
 
 srun $EXEC < carbon_nanoscroll.fdf
 ```
-
+-->
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07.01-%E2%80%90-Jobs-para-aplica%C3%A7%C3%B5es-conhecidas Início]
 ----
 
 
 = Quantum ESPRESSO =
+
+'''EM CONSTRUÇÃO'''
+
+<!-- 
 
 [https://www.quantum-espresso.org/ Página oficial, com documentação]
 
@@ -843,6 +896,7 @@ cd $SLURM_SUBMIT_DIR
 export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd quantum_espresso_qe-7.3.1.sif"
 srun --mpi=pmix_v3  $SINGULARITY pw.x -input ausurf.in
 ```
+--> 
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07.01-%E2%80%90-Jobs-para-aplica%C3%A7%C3%B5es-conhecidas Início]
 ----
