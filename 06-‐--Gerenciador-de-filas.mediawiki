@@ -7,6 +7,7 @@ Para consultar quais filas você possui acesso (e seus respectivos limites), bas
  sacctmgr list user $USER -s format=partition%20,MaxJobs,MaxSubmit,MaxNodes,MaxCPUs,MaxWall
 
 =Limite de recursos em execução=
+
 ==Projetos SINAPAD, Parceiros e ICTs==
 
 Nós CPU GENOA, GPU H100 e GPU GH200: '''2 nós inteiros'''. Ex: um usuário pode, contanto que haja recursos disponíveis, ter até 8 jobs em execução (cada utilizando 1 GPU, que pode ser em 8 nós diferentes), 2 jobs (cada utilizando 4 GPUs) ou 1 job (utilizando as 8 gpus de dois nós). OBS: o mesmo é válido para a quantidade de CPUs (cores).
@@ -49,7 +50,7 @@ Não há restrições de alocação de recursos computacionais, apenas a restri�
 | 24:00:00
 | 30
 |-
-| lncc-h100
+| lncc-h100<sup>1</sup>
 | 24:00:00
 | 30
 |-
@@ -57,7 +58,7 @@ Não há restrições de alocação de recursos computacionais, apenas a restri�
 | 24:00:00
 | 30
 |-
-| lncc-gh200
+| lncc-gh200<sup>1</sup>
 | 24:00:00
 | 30
 |-
@@ -65,7 +66,11 @@ Não há restrições de alocação de recursos computacionais, apenas a restri�
 | 24:00:00
 | 30
 |-
-| lncc-mi300a
+| lncc-mi300a<sup>1</sup>
+| 24:00:00
+| 30
+|-
+| lncc-mi300a_shared<sup>2</sup>
 | 24:00:00
 | 30
 |-
@@ -77,10 +82,14 @@ Não há restrições de alocação de recursos computacionais, apenas a restri�
 
 É '''obrigatório''' informar o tempo estimado de execução dos jobs. Essa configuração é feita através do parâmetro <tt>--time=HH:MM:SS</tt>. Caso o parâmetro <tt>--time</tt> não seja informado, ocorrerá o erro: <tt>error: Job submit/allocate failed: Requested time limit is invalid (missing or exceeds some limit)</tt>
 
-==Filas _shared==
+*<sup>1</sup>: Filas que possuem alocação exclusiva dos recursos. Nessa fila, o job aloca o nó inteiro e não permite o compartilhamento. Devem ser utilizadas apenas para aplicações que conseguem tirar o máximo de desmpenho utilizando todos os recuros (GPUs) ou por jobs configurados para utilizar 4 execuções simultâneas dentro de um único script, conforme descrito [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs#user-content-Mltiplas_execues_simultneas_em_um_nico_job aqui].
+
+==Filas *_shared==
 Filas implementadas para permitir o compartilhamento dos recursos computacionais. É possível alocar um subconjunto dos recursos computacionais do nó (CPU, Memória e Aceleradores) e compartilhar o nó de processamento com jobs de outros usuários.
 
 Para alocar uma ou mais GPUs, é obrigatório especificar a quantidade de aceleradores (parâmetros --gpus, --gpus-per-node, --gpus-per-socket, --gpus-per-task). Caso não seja informada a quantidade de GPU's, o job não entrará em execução e ficará pendente em fila com a REASON QOSMinGRES.
+
+Essas filas são configuradas para permitir alocar, no máximo, a metade do recurso do nó por job. Nessas filas, não é permitido o uso do parâmetro <tt>--exclusive</tt>. Caso esse parâmetro seja utilizado ou tente alocar mais recursos que o permitido, o job ficará preso com o estado <tt>QOSMaxGRESPerUser</tt>.
 
 Mais detalhes sobre a alocação de recursos compartilhados estão em [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs Submeter Jobs]
 
@@ -135,31 +144,58 @@ Mais detalhes sobre a alocação de recursos compartilhados estão em [https://g
 É '''obrigatório''' informar o account (sigla do projeto) na hora da submissão dos jobs. Essa configuração é feita através do parâmetro <tt>--account=sigla-do-projeto</tt>. Caso o parâmetro <tt>--account</tt> não seja informado, ocorrerá o erro: <tt>Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)</tt>
 
 =Filas de desenvolvimento=
+
 {| class="wikitable" style="text-align:center; font-size:small;"
 |- style="font-weight:bold; background-color:#c0c0c0;"
 ! Fila
 ! Wall-clock máximo (HH:MM:SS)
 ! Jobs Submetidos
+! Projetos
 |-
-| cpu_adm_dev
+| cpu_amd_dev
 | 00:20:00
 | 1
+| PETROBRAS e Parceiros/ICTs
 |-
 | h100_dev
 | 00:20:00
 | 1
+| PETROBRAS e Parceiros/ICTs
 |-
 | gh200_dev
 | 00:20:00
 | 1
+| PETROBRAS e Parceiros/ICTs
+|-
+| mi300a_dev
+| 00:20:00
+| 1
+| PETROBRAS e Parceiros/ICTs
+|-
+| lncc-cpu_amd_dev
+| 00:20:00
+| 1
+| SINAPAD/LNCC
+|-
+| lncc-h100_dev
+| 00:20:00
+| 1
+| SINAPAD/LNCC
+|-
+| lncc-gh200_dev
+| 00:20:00
+| 1
+| SINAPAD/LNCC
 |-
 | lncc-mi300a_dev
 | 00:20:00
 | 1
+| SINAPAD/LNCC
 |-
 | grace_dev
 | 00:20:00
 | 1
+| Todos os tipos de projetos
 |-
 |}
 
