@@ -811,9 +811,6 @@ srun $EXEC < carbon_nanoscroll.fdf
 
 = Quantum ESPRESSO =
 
-'''EM CONSTRUÇÃO'''
-
-<!-- 
 
 [https://www.quantum-espresso.org/ Página oficial, com documentação]
 
@@ -828,6 +825,10 @@ Copiar o arquivo de entrada:
  wget https://repository.prace-ri.eu/git/UEABS/ueabs/-/raw/master/quantum_espresso/test_cases/small/ausurf.in
 
 == Compilada ==
+
+'''EM CONSTRUÇÃO'''
+
+<!-- 
 
 Exemplos utilizando 2 nós e 48 tarefas MPI (totalizando 96 tarefas MPI), '''versão 7.3.1 para CPU'''.
 
@@ -860,6 +861,7 @@ EXEC=$(which pw.x)
 
 srun $EXEC -input ausurf.in
 ```
+-->
 
 ----
 
@@ -871,20 +873,23 @@ Lista de versões (tags) disponíveis em: https://catalog.ngc.nvidia.com/orgs/hp
 
 Versão do exemplo: qe-7.3.1
 
-Primeiro é necessário baixar a imagem do container através de um nó de login (deverá estar dentro do diretório para a submissão do teste):
- singularity pull docker://nvcr.io/hpc/quantum_espresso:qe-7.3.1
+As imagens dos container disponíveis no catálogo da NVidia e compatíveis com o SDumont2nd já está presentes dentro do sistema de armazenamento, não sendo necessário o Download.
 
-O comando acima irá gerar a imagem <tt>quantum_espresso_qe-7.3.1.sif</tt>
+Os módulos disponíveis, conforme exemplos abaixo, configuram a variável de ambiente <tt>$QE_IMAGE</tt> com o caminho correto da imagem, visando facilitar a utilização do script. 
+
+O container da NVidia funcionou com '''apenas 1 nó''' no SDumont2nd. Porém, é possível utilizar mais de uma GPU.
+
+=== Arquitetura GPU H100 ===
 
 Script <tt>sub_qe_container_nvidia.srm</tt>:
 
 ```
 #!/bin/bash
-#SBATCH --nodes=2
-#SBATCH --ntasks-per-node=48
-#SBATCH --ntasks=96
-#SBATCH --gpus-per-node=4
-#SBATCH -p sequana_gpu_dev
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=24
+#SBATCH --ntasks=24
+#SBATCH --gpus-per-node=1
+#SBATCH -p lncc-h100_dev
 #SBATCH -J qe+ausurf+container-nvidia
 
 #Exibe os nos alocados para o Job
@@ -893,10 +898,40 @@ nodeset -e $SLURM_JOB_NODELIST
 
 cd $SLURM_SUBMIT_DIR
 
-export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd quantum_espresso_qe-7.3.1.sif"
-srun --mpi=pmix_v3  $SINGULARITY pw.x -input ausurf.in
+module load arch_gpu
+module load quantum-espresso/7.3_nv_container
+
+export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd $QE_IMAGE"
+$SINGULARITY mpirun -np $SLURM_NTASKS pw.x -input ausurf.in
 ```
---> 
+
+----
+
+=== Arquitetura GPU GH200 ===
+
+Script <tt>sub_qe_container_nvidia_gh200.srm</tt>:
+
+```
+#!/bin/bash
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=72
+#SBATCH --ntasks=72
+#SBATCH --gpus-per-node=1
+#SBATCH -p lncc-gh200_dev
+#SBATCH -J qe+ausurf+container-nvidia_gh200
+
+#Exibe os nos alocados para o Job
+echo $SLURM_JOB_NODELIST
+nodeset -e $SLURM_JOB_NODELIST
+
+cd $SLURM_SUBMIT_DIR
+
+module load arch_gpu_sc
+module load quantum-espresso/7.3_nv_container
+
+export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd $QE_IMAGE"
+$SINGULARITY mpirun -np $SLURM_NTASKS pw.x -input ausurf.in
+```
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07.01-%E2%80%90-Jobs-para-aplica%C3%A7%C3%B5es-conhecidas Início]
 ----
