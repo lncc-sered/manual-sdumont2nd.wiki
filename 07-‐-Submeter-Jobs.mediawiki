@@ -155,7 +155,7 @@ Script <tt>rodarmpi.srm</tt>
 #SBATCH --nodes=4                      #Numero de Nós
 #SBATCH --ntasks-per-node=24           #Numero de tarefas por Nó
 #SBATCH --ntasks=96                    #Numero total de tarefas MPI
-#SBATCH -p sequana_cpu                 #Fila (partition) a ser utilizada
+#SBATCH -p lncc-cpu_amd                #Fila (partition) a ser utilizada
 #SBATCH -J NPB-MZ-sp-intelmpi-24       #Nome job
 #SBATCH --time=01:00:00		       #Altera o tempo limite para 1 hora
 
@@ -202,7 +202,7 @@ Script <tt>rodaropenmp.srm</tt>
 #SBATCH --ntasks-per-node=1            #Numero de tarefas por Nó deve ser igual a 1
 #SBATCH --ntasks=1                     #Numero total de tarefas deve ser igual a 1
 #SBATCH --cpus-per-task=48             #Numero de threads
-#SBATCH -p sequana_cpu_dev             #Fila (partition) a ser utilizada
+#SBATCH -p lncc-cpu_amd_dev            #Fila (partition) a ser utilizada
 #SBATCH -J NPB-MZ-sp-openmp-intel      #Nome job
 
 #Exibe os nós alocados para o Job
@@ -258,7 +258,7 @@ Script <tt>rodarmpi+openmp.srm</tt>
 #SBATCH --ntasks-per-node=1           #Numero de tarefas por Nó
 #SBATCH --ntasks=4                    #Numero total de tarefas MPI
 #SBATCH --cpus-per-task=48            #Numero de threads por tarefa MPI
-#SBATCH -p sequana_cpu_dev            #Fila (partition) a ser utilizada
+#SBATCH -p lncc-cpu_amd_dev           #Fila (partition) a ser utilizada
 #SBATCH -J NPB-MZ-sp-intel-hybrid-4 #Nome job
 
 #Exibe os nos alocados para o Job
@@ -318,7 +318,7 @@ Script <tt>rodar.srm</tt>
 #SBATCH --nodes=4                   #Numero de Nós
 #SBATCH --ntasks-per-node=48        #Numero de tarefas por Nó
 #SBATCH --ntasks=192                #Numero total de tarefas MPI
-#SBATCH -p sequana_cpu_dev          #Fila (partition) a ser utilizada
+#SBATCH -p lncc-cpu_amd_dev         #Fila (partition) a ser utilizada
 #SBATCH -J NPB-MZ-bt-Multi          #Nome job
 
 #Exibe os nos alocados para o Job
@@ -375,7 +375,7 @@ Quando a aplicação iniciar a execução, a saída será mostrada no <tt>STDOUT
 Submetendo um job interativo, utilizando o Intel MPI.
 
 ```
-salloc --nodes=2 --ntasks-per-node=12 --ntasks=24 -p sequana_cpu_dev -J NPB-MZ-interativo
+salloc --nodes=2 --ntasks-per-node=12 --ntasks=24 -p lncc-cpu_amd_dev -J NPB-MZ-interativo
 
 #SLURM exibirá informações sobre a alocação dos recursos
 salloc: Pending job allocation NNNNNNNNN
@@ -407,7 +407,7 @@ Submetendo um job interativo, alocando 4 nós e acessando diretamente o nó. Ser
 Nesse exemplo, vamos supor que o Slurm alocou para o job os nós sdumont6000, sdumont6001, sdumont6002 e sdumont6003.
 
 ```
-salloc --nodes=4 --ntasks-per-node=6   --ntasks=24  -p sequana_cpu_dev   -J Interativo
+salloc --nodes=4 --ntasks-per-node=6   --ntasks=24  -p lncc-cpu_amd_dev   -J Interativo
 #SLURM exibirá informações sobre a alocação dos recursos
 salloc: Pending job allocation NNNNNNNNN
 salloc: job NNNNNNNNN queued and waiting for resources
@@ -486,23 +486,20 @@ Se não informado, por padrão são alocadas 12 CPUs para cada GPU solicitada e 
 
 '''IMPORTANTE:''' O número total de GPUs não é necessariamente dividido em partes iguais entre os nós alocados. Das quatro GPUs solicitadas, o escalonador pode alocar uma GPU em um nó e 3 GPUs em outro nó. Basta ter recurso disponível na fila. Para definir quantas GPUs devem ser alocadas por nó, utilize o parâmetro <tt>--gpus-per-node</tt>.
 
-Esse script utiliza um exemplo cuda, compilado com o <tt>cuda/11.2_sequana</tt>.
+Esse script utiliza um exemplo CUDA.
 
 ```
 #!/bin/bash
 #SBATCH --nodes=2         #Numero de Nos
-#SBATCH -p sequana_gpu_dev    #Fila (partition) a ser utilizada
+#SBATCH -p lncc-h100_dev    #Fila (partition) a ser utilizada
 #SBATCH -J simpleMultiGPU #Nome job
-#SBATCH --gpus=4          #Numero total de GPUS
+#SBATCH --gpus=2          #Numero total de GPUS
 
 #Exibe os nós alocados para o Job
 echo $SLURM_JOB_NODELIST
 nodeset -e $SLURM_JOB_NODELIST
 
 cd $SLURM_SUBMIT_DIR
-
-#Configura os Módulos
-module load cuda/11.2_sequana
 
 #Exibe as GPUs disponiveis 
 nvidia-smi
@@ -528,7 +525,7 @@ Esse script utiliza um exemplo cuda, compilado com <tt>openmpi/gnu/4.1.2+cuda-11
 ```
 #!/bin/bash
 #SBATCH --nodes=2            #Numero de Nos
-#SBATCH -p sequana_gpu       #Fila (partition) a ser utilizada
+#SBATCH -p lncc-h100_dev     #Fila (partition) a ser utilizada
 #SBATCH -J cudaOpenMP        #Nome job
 #SBATCH --gpus=2             #Numero total de GPUS
 #SBATCH --gpus-per-node=1    #Numero de GPUS por no
@@ -541,12 +538,8 @@ nodeset -e $SLURM_JOB_NODELIST
 
 cd $SLURM_SUBMIT_DIR
 
-#Configura os Módulos
-module load openmpi/gnu/4.1.2+cuda-11.2_sequana
-
 #Exibe as GPUs disponiveis 
 nvidia-smi
-
 
 #Configura o executavel
 EXEC=/scratch/app/cuda-samples/cuda-11.2-samples/bin/x86_64/linux/release/cudaOpenMP
@@ -557,136 +550,5 @@ EXEC=/scratch/app/cuda-samples/cuda-11.2-samples/bin/x86_64/linux/release/cudaOp
 srun $EXEC
 ```
 
-
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs Início]
 ----
-
-===Jobs para a fila de IA (gdl)===
-
-A fila '''gdl''' utiliza um nó com uma arquitetura especialmente projetada para processamento em Aprendizagem Profunda (''Deep Learning''), contendo 8 GPUs NVIDIA Tesla V100-16GB com NVLink (total de 40.960 CUDA-core e 5.120 Tensor-core), além de 2 CPUs Intel Xeon Skylake Gold 6148 (20 CPU-core cada) e um total de 384GB de memória RAM (DDR4).
-
-A utilização da fila <tt>gdl</tt> segue o mesmo padrão das outras filas GPU, podendo ser através de jobs interativos ou através de scripts de submissão, sendo necessário especificar o número de GPU a ser utilizado.
-
-====Exemplo com TensorFlow via Conda====
-
-1) Primeiro, é necessário criar um ambiente virtual do conda, conforme descrito  [https://github.com/lncc-sered/manual-sdumont2nd/wiki/09-%E2%80%90-FAQ#user-content-Pacotes_PythonR_e_Ambientes_Virtuais aqui].
-
- module load anaconda3/2024.02_sequana
- conda create --prefix $SCRATCH/conda-env/test-tf python=3.11
-
-2) Ativar o virtual env:
- source activate $SCRATCH/conda-env/test-tf
-
-3) Instalar o TensorFlow
- pip install tensorflow[and-cuda]
-
-Testando a execução do TensorFlow através de um script de exemplo (<tt>teste-tf.py</tt>):
-
-```
-import tensorflow as tf
-
-print("Num GPUs Available: ", len(tf.config.list_physical_devices('GPU')))
-
-print(tf.config.list_physical_devices('GPU'))
-
-print(tf.reduce_sum(tf.random.normal([1000, 1000])))
-```
-
-Script de submissão (<tt>sub_tf_conda_gdl.srm</tt>):
-
-```
-#!/bin/bash
-#SBATCH --nodes=1            #Numero de Nos
-#SBATCH -p gdl               #Fila (partition) a ser utilizada
-#SBATCH -J tensorflow_conda  #Nome job
-#SBATCH --gpus=8             #Numero total de GPUS
-
-#Exibe os nós alocados para o Job
-echo $SLURM_JOB_NODELIST
-nodeset -e $SLURM_JOB_NODELIST
-
-cd $SLURM_SUBMIT_DIR
-
-#Configura os Módulos
-module load anaconda3/2024.02_sequana
-
-#Ativa o ambiente conda
-source activate $SCRATCH/conda-env/test-tf
-
-#Exibe as GPUs disponiveis 
-nvidia-smi
-
-#Verificando se está utilizando o python do local correto (ambiente conda)
-which python3
-
-#Executa o Tensorflow
-python3 ./teste-tf.py
-```
-
-OBS: Como o exemplo acima solicou 8 GPUs (número total de GPUs disponíveis na máquina GDL), a saída deverá ser algo parecido com:
-
- [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:2', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:3', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:4', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:5', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:6', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:7', device_type='GPU')]
- Num GPUs Available:  8
- I0000 00:00:1738167050.977641   53834 gpu_device.cc:2022] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 14784 MB memory:  -> device: 0, name: Tesla V100-SXM2-16GB, pci bus id: 0000:1a:00.0, compute capability: 7.0
- I0000 00:00:1738167050.979240   53834 gpu_device.cc:2022] Created device /job:localhost/replica:0/task:0/device:GPU:1 with 14784 MB memory:  -> device: 1, name: Tesla V100-SXM2-16GB, pci bus id: 0000:1b:00.0, compute capability: 7.0
- I0000 00:00:1738167050.980674   53834 gpu_device.cc:2022] Created device /job:localhost/replica:0/task:0/device:GPU:2 with 14784 MB memory:  -> device: 2, name: Tesla V100-SXM2-16GB, pci bus id: 0000:3d:00.0, compute capability: 7.0
- I0000 00:00:1738167050.981563   53834 gpu_device.cc:2022] Created device /job:localhost/replica:0/task:0/device:GPU:3 with 14784 MB memory:  -> device: 3, name: Tesla V100-SXM2-16GB, pci bus id: 0000:3e:00.0, compute capability: 7.0
- I0000 00:00:1738167050.982958   53834 gpu_device.cc:2022] Created device /job:localhost/replica:0/task:0/device:GPU:4 with 14784 MB memory:  -> device: 4, name: Tesla V100-SXM2-16GB, pci bus id: 0000:88:00.0, compute capability: 7.0
- I0000 00:00:1738167050.983864   53834 gpu_device.cc:2022] Created device /job:localhost/replica:0/task:0/device:GPU:5 with 14784 MB memory:  -> device: 5, name: Tesla V100-SXM2-16GB, pci bus id: 0000:89:00.0, compute capability: 7.0
- I0000 00:00:1738167050.984730   53834 gpu_device.cc:2022] Created device /job:localhost/replica:0/task:0/device:GPU:6 with 14784 MB memory:  -> device: 6, name: Tesla V100-SXM2-16GB, pci bus id: 0000:b2:00.0, compute capability: 7.0
- I0000 00:00:1738167050.986027   53834 gpu_device.cc:2022] Created device /job:localhost/replica:0/task:0/device:GPU:7 with 14784 MB memory:  -> device: 7, name: Tesla V100-SXM2-16GB, pci bus id: 0000:b3:00.0, compute capability: 7.0
- tf.Tensor(209.55502, shape=(), dtype=float32)
-
-
-
-====Exemplo com TensorFlow container Nvidia====
-
-Referência: https://catalog.ngc.nvidia.com/orgs/nvidia/containers/tensorflow
-
-Lista das verões (tags): https://catalog.ngc.nvidia.com/orgs/nvidia/containers/tensorflow/tags
-
-Versão do exemplo: 24.12-tf2-py3
-
-Primeiro é necessário baixar a imagem do container através de um nó de login (deverá estar dentro do diretório para a submissão do teste):
-
- singularity pull docker://nvcr.io/nvidia/tensorflow:24.12-tf2-py3
-O comando acima irá gerar a imagem <tt>tensorflow_24.12-tf2-py3.sif</tt>
-
-OBS: Caso ocorra o erro abaixo, ao tentar executar o <tt>singularity pull</tt>, entre em contato com o Helpdesk-SDumont e solicite auxílio:
- FATAL:   While making image from oci registry: error fetching image: while building SIF from layers: while creating squashfs: create command failed: signal: killed: 
-
-Exemplo utilizando 1 nó e 4 GPUs por nó, com o mesmo script <tt>teste-tf.py</tt> utilizado acima.
-
-Script <tt>sub_tf_container_gdl.srm</tt>
-
-```
-#!/bin/bash
-#SBATCH --nodes=1            #Numero de Nos
-#SBATCH -p gdl               #Fila (partition) a ser utilizada
-#SBATCH -J tensorflow_conda  #Nome job
-#SBATCH --gpus=4             #Numero total de GPUS
-
-#Exibe os nós alocados para o Job
-echo $SLURM_JOB_NODELIST
-nodeset -e $SLURM_JOB_NODELIST
-
-cd $SLURM_SUBMIT_DIR
-
-export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd tensorflow_24.12-tf2-py3.sif"
-${SINGULARITY} python ./teste-tf.py
-```
-
-OBS: Como o exemplo acima solicou 4 GPUs, a saída deverá ser algo parecido com:
-
- I tensorflow/core/common_runtime/gpu/gpu_device.cc:2021] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 14770 MB memory:  -> device: 0, name: Tesla V100-SXM2-16GB, pci bus id: 0000:1a:00.0, compute capability: 7.0
- I tensorflow/core/common_runtime/gpu/gpu_device.cc:2021] Created device /job:localhost/replica:0/task:0/device:GPU:1 with 14770 MB memory:  -> device: 1, name: Tesla V100-SXM2-16GB, pci bus id: 0000:1b:00.0, compute capability: 7.0
- I tensorflow/core/common_runtime/gpu/gpu_device.cc:2021] Created device /job:localhost/replica:0/task:0/device:GPU:2 with 14770 MB memory:  -> device: 2, name: Tesla V100-SXM2-16GB, pci bus id: 0000:3d:00.0, compute capability: 7.0
- I tensorflow/core/common_runtime/gpu/gpu_device.cc:2021] Created device /job:localhost/replica:0/task:0/device:GPU:3 with 14770 MB memory:  -> device: 3, name: Tesla V100-SXM2-16GB, pci bus id: 0000:3e:00.0, compute capability: 7.0
- Num GPUs Available:  4
- [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:2', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:3', device_type='GPU')]
- tf.Tensor(-625.36646, shape=(), dtype=float32)
-
-
-[https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs Início]
-----
-
