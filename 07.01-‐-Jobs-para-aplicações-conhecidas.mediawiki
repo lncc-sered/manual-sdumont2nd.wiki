@@ -1,9 +1,3 @@
-'''EM ATUALIZAÇÃO'''
-
-'''EM ATUALIZAÇÃO'''
-
-'''EM ATUALIZAÇÃO'''
-
 =Introdução=
 
 Apresentamos abaixo alguns scripts de submissão para aplicações frequentemente solicitadas e utilizadas no SDumont, com uma versão compilada pela equipe do Helpdesk (se disponível), assim como algumas alternativas para a execução através de containers via singularity.
