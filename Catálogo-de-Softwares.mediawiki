@@ -12,11 +12,6 @@ Versão: 1.0
 !Arquitetura
 !Exemplos de uso
 |-
-|ADF - Amsterdan Density Functional
-|
-|
-|
-|-
 |AMBER/AMBERTOOLS
 |
 |
@@ -68,11 +63,6 @@ Versão: 1.0
 |
 |-
 |SIESTA
-|
-|
-|
-|-
-|VASP
 |
 |
 |
