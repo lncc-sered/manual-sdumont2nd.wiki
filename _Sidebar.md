@@ -5,7 +5,7 @@
 * [Módulos de Ambiente -- VALIDAR](https://github.com/lncc-sered/manual-sdumont2nd/wiki/04-%E2%80%90-M%C3%B3dulos-de-Ambiente)
 * [Compiladores e MPI](https://github.com/lncc-sered/manual-sdumont2nd/wiki/05-%E2%80%90-Compiladores-e-Implementa%C3%A7%C3%B5es-MPI)
 * [Gerenciador e Política de Filas](https://github.com/lncc-sered/manual-sdumont2nd/wiki/06-%E2%80%90--Gerenciador-de-filas)
-* [Submissão de jobs - TODO](https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs)
+* [Submissão de jobs](https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs)
 * [Catálogo de Softwares](https://github.com/lncc-sered/manual-sdumont2nd/wiki/Cat%C3%A1logo-de-Softwares)
 * [Data Transfer Node - DTN](https://github.com/lncc-sered/manual-sdumont2nd/wiki/Data-Transfer-Node-%E2%80%90-DTN)
 * [Verificando status e utilização](https://github.com/lncc-sered/manual-sdumont2nd/wiki/08-%E2%80%90-Verificando-status-e-utiliza%C3%A7%C3%A3o)
