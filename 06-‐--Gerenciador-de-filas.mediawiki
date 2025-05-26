@@ -79,6 +79,7 @@ Não há restrições de alocação de recursos computacionais, apenas a restri�
 | 1
 |-
 |}
+
 '''O conjunto de hardware da fila lncc-cpu_amd está em validação, diante disso a fila está temporariamente desabilitada para os usuários.'''
 
 É '''obrigatório''' informar o tempo estimado de execução dos jobs. Essa configuração é feita através do parâmetro <tt>--time=HH:MM:SS</tt>. Caso o parâmetro <tt>--time</tt> não seja informado, ocorrerá o erro: <tt>error: Job submit/allocate failed: Requested time limit is invalid (missing or exceeds some limit)</tt>
