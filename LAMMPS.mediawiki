@@ -15,10 +15,7 @@ Todos os exemplos abaixo utilizam 1 nó e 1 GPU.
 == Compilada ==
 
 '''EM ATUALIZAÇÃO'''
-<!-- comentado
 
-Script <tt>sub_lammps_compilado.srm</tt>
-```
 #!/bin/bash
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=24
@@ -43,7 +40,6 @@ EXEC=lmp
 srun -n $SLURM_NTASKS $EXEC -sf gpu -in in.lj.txt
 
 
-fim comentado -->
 
 <!-- comentado
 
