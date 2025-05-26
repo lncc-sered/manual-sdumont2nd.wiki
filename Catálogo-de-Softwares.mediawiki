@@ -16,7 +16,7 @@ Versão: 1.0
 |EM CONSTRUÇÃO
 |-
 |CP2K
-|
+|GPU H100 2 GPU GH200
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/CP2K Exemplos]
 |-
 |G16W - Gaussian
@@ -24,7 +24,7 @@ Versão: 1.0
 |EM CONSTRUÇÃO
 |-
 |GROMACS
-|
+|GPU H100 2 GPU GH200
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/GROMACS Exemplo]
 |-
 |Hide & Seek
@@ -32,11 +32,11 @@ Versão: 1.0
 |EM CONSTRUÇÃO
 |-
 |LAMMPS
-|
+|GPU H100 2 GPU GH200
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/LAMMPS Exemplos]
 |-
 |NAMD (NAnoscale Molecular Dynamics)
-|
+|GPU H100 2 GPU GH200
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/NAMD Exemplos]
 |-
 |ORCA
@@ -44,7 +44,7 @@ Versão: 1.0
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/ORCA Exemplos]
 |-
 |Quantum Espresso
-|
+|GPU H100 2 GPU GH200
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/Quantum-Espresso Exemplos]
 |-
 |Roseta
@@ -52,7 +52,7 @@ Versão: 1.0
 |EM CONSTRUÇÃO
 |-
 | TENSORFLOW
-|
+|GPU H100 2 GPU GH200
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/TensorFlow Exemplos]
 |-
 |SIESTA
