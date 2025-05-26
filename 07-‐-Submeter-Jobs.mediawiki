@@ -28,6 +28,29 @@ O procedimento usual para a submissão de jobs no SDumont compreende:
 * Ressubmissão automática de Jobs: O comportamento padrão do Slurm é de reiniciar/ressubmeter um job quando ocorre uma falha em um dos nós alocados. Para desabilitar essa funcionalidade, basta incluir o parâmetro abaixo no script:
  #SBATCH --no-requeue
 
+----
+
+
+==Projetos PETROBRAS e Parceiros/ICTs==
+
+Os usuários de projetos PETROBRAS e Parceiros/ICTs podem fazer parte de vários projetos com apenas uma conta/login. Dessa forma, é '''obrigatório''' informar o account (projeto) no momento da submissão de um job ou quando for alocar um só.
+
+Para obter a lista de projetos (coluna '''Account''') e filas (coluna '''Partition''') em que um usuário está associado:
+
+  sacctmgr list user $USER -s format=User,Partition%20,Account
+
+Na hora de submeter o job, informar o ''account'' a ser utilizado:
+
+ srun -N 1 -n 1 -p <NOME-DA-FILA> --account=<NOME-DO-ACCOUNT> 
+ou
+ Inserindo a linha '#SBATCH --account=<NOME-DO-ACCOUNT>' dentrdo do script de submissão
+
+Do contrário, ocorrerá o erro descrito abaixo:
+
+ sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+
+
+
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs Início]
 ----
 
