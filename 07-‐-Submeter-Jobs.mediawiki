@@ -1,12 +1,3 @@
-'''EM ATUALIZAÇÃO'''
-
-'''EM ATUALIZAÇÃO'''
-
-'''EM ATUALIZAÇÃO'''
-
-=*** EM ATUALIZAÇÃO ***=
-
-
 =Informações gerais=
 O SDumont2nd não possui um HOMEDIR em sistema de armazenamento dedicado, nos moldes do SDumont (HOMEDIR -> /prj). Desse forma, tanto a variável $HOME quando a $SCRATCH apontam para a área de armazenamento do Lustre (/scratch ou /petrobr).
 
