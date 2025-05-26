@@ -85,9 +85,10 @@ Após essa ação, os módulos da arquitetura AMD CPU não serão mais exibidos.
 <b>OBS¹:</b> Caso necessite de alguma aplicação que não estiver listada nos módulos de ambiente, por favor, solicite a instalação através do e-mail: helpdesk-sdumont@lncc.br, seguindo essas [https://github.com/lncc-sered/manual-sdumont2nd/wiki#user-content-Abrindo_um_chamado_para_instalao_de_Software indicações].
 
 <b>OBS²:</b> Aplicações de uso geral, que não possuem especificidades para arquiteturas, possuem módulos disponíveis diretamente, sem a necessidade de carregar algum módulo extra.
- 
+
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/04-%E2%80%90-M%C3%B3dulos-de-Ambiente Início]
 ----
+<!--
 =Exemplo de configuração de ambiente=
 ==Ambiente para aplicações CPU AMD==
 TODO
@@ -103,3 +104,4 @@ TODO
 
 ==CPU ARM NVIDIA Grace-Grace==
 TODO
+-->
