@@ -27,7 +27,7 @@ Para cada mensagem nova recebida, o analista responsável é alertado através d
 
 Sempre que houver a necessidade de abir um novo chamado ou tratar de uma nova requisição, é necessário enviar um novo e-mail. Se a requisição for feita através de um e-mail associado a um chamado já encerrado (exemplo, respondendo à um e-mail de um chamado já encerrado, mesmo que alterando o título do e-mail), este não será visualizado pelo Helpdesk.
 
-Aquando necessitar de atendimento para o ambiente do SDumont2nd, solicitamos que inclua no título/assunto do e-mail uma referência para “SDumont2nd”, visando facilitar o atendimento pelo Helpdesk. 
+Aquando necessitar de atendimento para o ambiente do SDumont2nd, solicitamos que inclua no título/assunto do e-mail uma referência para “'''SDumont2nd'''”, visando facilitar o atendimento pelo Helpdesk. 
 
 ==Abrindo um chamado para instalação de Software==
 
@@ -39,7 +39,7 @@ O apoio na instalação de softwares que não fazem parte do catálogo será rea
 
 * Nome do software:
 * Versão desejada:
-* Compilador (Intel ou GCC):
+* Compilador:
 * Versão de MPI (se for necessário):
 * Funcionalidades e recursos adicionais que devem ser habilitados durante a compilação:
 * URL para download: 
