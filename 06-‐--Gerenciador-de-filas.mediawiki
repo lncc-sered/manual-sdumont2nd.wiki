@@ -147,6 +147,10 @@ Mais detalhes sobre a alocação de recursos compartilhados estão em [https://g
 
 É '''obrigatório''' informar o account (sigla do projeto) na hora da submissão dos jobs. Essa configuração é feita através do parâmetro <tt>--account=sigla-do-projeto</tt>. Caso o parâmetro <tt>--account</tt> não seja informado, ocorrerá o erro: <tt>Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)</tt>
 
+Para alocar uma ou mais GPUs, é obrigatório especificar a quantidade de aceleradores (parâmetros --gpus, --gpus-per-node, --gpus-per-socket, --gpus-per-task). Caso não seja informada a quantidade de GPU's, o job não entrará em execução e ficará pendente em fila com a REASON QOSMinGRES.
+
+Essas filas são configuradas para permitir alocar, no máximo, a metade do recurso do nó por job. Nessas filas, '''não é permitido''' o uso do parâmetro --exclusive. Caso esse parâmetro seja utilizado ou tente alocar mais recursos que o permitido, o job ficará preso com o estado QOSMaxGRESPerUser.
+
 =Filas de desenvolvimento=
 
 {| class="wikitable" style="text-align:center; font-size:small;"
