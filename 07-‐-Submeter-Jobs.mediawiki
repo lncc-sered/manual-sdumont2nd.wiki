@@ -502,16 +502,15 @@ exit
 
 ==Jobs para as filas GPU==
 
-Conforme descrito na seção "06 ‐ Gerenciador de filas", as filas sequana_gpu* permitem o compartilhamento do nó por múltiplos jobs (até 4). Para submeter jobs para essas filas, é necessário fazer utilização do [https://slurm.schedmd.com/gres.html GRES do SLURM]. 
+Conforme descrito na seção [https://github.com/lncc-sered/manual-sdumont2nd/wiki/06-%E2%80%90--Gerenciador-de-filas "06 ‐ Gerenciador de filas"], as filas das arquiteturas H100, GH200 e MI300A permitem o compartilhamento do nó por múltiplos jobs (até 4). Para submeter jobs para essas filas, é '''necessário''' fazer utilização do [https://slurm.schedmd.com/gres.html GRES do SLURM]. 
 
-* Para garantir o melhor uso dos recursos, o parâmetro <tt>--exclusive</tt> '''não deve ser utilizado'''!
+* Para garantir o melhor uso dos recursos, o parâmetro <tt>--exclusive</tt> '''não deve ser utilizado'''! Caso seja utilizado, o job ficará pendente, com o ''REASON'' <tt>QOSMaxGRESPerUser</tt>.
 * Embora os nós sejam de uso compartilhado, os recursos alocados para o job são de uso exclusivo ('''processadores, memória e GPU''')
-* Cada nó computacional do SDumont expansão (Sequana X1120) possui 4 aceleradores NVIDIA V100, 48 núcleos CPU e 384GB de memória RAM. Em cada nó, é possível executar até 4 jobs simultaneamente, cada um usando os recursos solicitados de forma independente.
+* A configuração (recursos disponíveis) de cada nó computacional do SDumont2nd está descrito [https://github.com/lncc-sered/manual-sdumont2nd/wiki/02-%E2%80%90-Caracter%C3%ADsticas aqui].
 * Para alocar uma ou mais GPUs, é obrigatório especificar a quantidade de aceleradores (parâmetros <tt>--gpus</tt>, <tt>--gpus-per-node</tt>, <tt>--gpus-per-socket</tt>, <tt>--gpus-per-task</tt>).
 ** Caso não seja informada a quantidade de GPU's, o job não entrará em execução e ficará pendente em fila com a ''REASON'' <tt>QOSMinGRES</tt>.
-* Quando não for informado a quantidade de cores desejados (parâmetros <tt>--cpus-per-gpu</tt>, <tt>-n</tt>, <tt>--ntasks</tt>, <tt>--ntasks-per-node</tt>, <tt>--ntasks-per-socket</tt>, <tt>--tasks-per-node</tt>), o SLURM reservará '''12 cores por GPU''' solicitada.
-* Quando o usuário não especificar a quantidade de memória a ser utilizada (parâmetros <tt>--mem-per-gpu</tt>, <tt>--mem</tt>, <tt>--mem-per-cpu</tt>), o SLURM reservará '''8GB''' por core solicitado.
-* Por padrão, se não for especificada a quantidade de cores e memória, para cada GPU solicitada serão alocados '''12 cores''' e '''96GB''' de memória RAM.
+* Quando não for informado a quantidade de cores desejados (parâmetros <tt>--cpus-per-gpu</tt>, <tt>-n</tt>, <tt>--ntasks</tt>, <tt>--ntasks-per-node</tt>, <tt>--ntasks-per-socket</tt>, <tt>--tasks-per-node</tt>), o SLURM reservará '''1/4 cores do nó por GPU''' solicitada.
+* Quando o usuário não especificar a quantidade de memória a ser utilizada (parâmetros <tt>--mem-per-gpu</tt>, <tt>--mem</tt>, <tt>--mem-per-cpu</tt>), o SLURM reservará '''1/4 da RAM do nó por GPU''' solicitada.
 * A GPU (unidade) não é compartilhável, portanto ao ser alocada para um job, nenhum outro job conseguirá utilizá-la.
 *Parâmetros do slurm para alocações referentes a GPU
 **<tt>--gpus=n</tt>:                Número total de GPUs solicitadas para o job
@@ -519,17 +518,17 @@ Conforme descrito na seção "06 ‐ Gerenciador de filas", as filas sequana_gpu
 **<tt>--gres=gpu:n</tt>:            Número de GPUs solicitadas por nó (o mesmo que a combinação de <tt>--gpus=n --gpus-per-node=n</tt>)
 **<tt>--gpus-per-socket=n</tt>:     Número de GPUs solicitadas para cada socket alocada
 **<tt>--gpus-per-task=n</tt>:       Número de GPUs solicitadas para cada tarefa alocada
-**<tt>--cpus-per-gpu=n</tt>:        Número de CPUs solicitadas para cada GPU alocada ('''Valor padrão: 12 CPUs para cada GPU alocada''')
-**<tt>--mem-per-gpu=n</tt>:         Memória RAM solicitada para cada GPU alocada ('''Valor padrão: 8GB para cada CPU alocada''')
+**<tt>--cpus-per-gpu=n</tt>:        Número de CPUs solicitadas para cada GPU alocada ('''Valor padrão: 1/4 das CPUs para cada GPU alocada''')
+**<tt>--mem-per-gpu=n</tt>:         Memória RAM solicitada para cada GPU alocada ('''Valor padrão: 1/4 da RAM para cada CPU alocada''')
 * O número total de GPUs não é necessariamente dividido em partes iguais entre os nós alocados. Por exemplo, 8 GPUs solicitadas. O SLURM pode alocar 4 GPUs em um nó, 3 GPUs em outro nó e 1 GPU em um terceiro nó, a depender dos recursos e nós disponíveis. Para definir quantas GPUs devem ser alocadas por nó, deve-se utilizar o parâmetro <tt>--gpus-per-node=n</tt> ou <tt>--gres=gpu:n</tt>.
 * '''ATENÇÃO''': Ao utilizar os parâmetros para solicitar os recursos, observar se os valores solicitados estão em conformidade com os recursos disponíveis no(s) nó(s), para não ocorrer incompatibilidade e erro de submissão. Por exemplo, para os parâmetros abaixo:
-** <tt>--gpus-per-node</tt>: Os nós do SDumont expansão possuem 4 GPUs. Ao configurar este parâmetro, se for especificado um número que seja maior do que o disponível nos nós solicitados, ocorrerá o erro '''“Invalid generic resource (gres) specification”''' ou '''“Requested node configuration is not available”''' ao tentar realizar a submissão.
-** <tt>--cpus-per-gpu</tt>: Os nós do SDumont expansão possuem 48 cores. Ao configurar este parâmetro, deve-se atentar para a quantidade solicitada vs quantidade disponível. Se for especificado um número que seja maior do que o disponível no nó (ex: <tt>--gpus-per-node=2</tt> e <tt>--cpus-per-gpu=48</tt> totalizando 96 cores), ocorrerá o erro '''“Invalid generic resource (gres) specification”''' ou '''“Requested node configuration is not available”''' ao tentar realizar a submissão.
-** <tt>--mem-per-gpu</tt>: Os nós do SDumont expansão possuem 384 GB de RAM. Ao configurar este parâmetro, deve-se atentar para a quantidade solicitada vs quantidade disponível. Se for especificado um número que seja maior do que o disponível no nó (ex: <tt>--gpus-per-node=4</tt> e <tt>--mem-per-gpu=99000</tt>, totalizando 396 GB), ocorrerá o erro '''“Invalid generic resource (gres) specification”''' ou '''“Requested node configuration is not available”''' ao tentar realizar a submissão.
+** <tt>--gpus-per-node</tt>: Os nós H100 do SDumont2nd possuem 4 GPUs. Ao configurar este parâmetro, se for especificado um número que seja maior do que o disponível nos nós solicitados, ocorrerá o erro '''“Invalid generic resource (gres) specification”''' ou '''“Requested node configuration is not available”''' ao tentar realizar a submissão.
+** <tt>--cpus-per-gpu</tt>: Os nós H100 do SDumont2nd possuem 96 cores. Ao configurar este parâmetro, deve-se atentar para a quantidade solicitada vs quantidade disponível. Se for especificado um número que seja maior do que o disponível no nó (ex: <tt>--gpus-per-node=2</tt> e <tt>--cpus-per-gpu=96</tt> totalizando 192 cores), ocorrerá o erro '''“Invalid generic resource (gres) specification”''' ou '''“Requested node configuration is not available”''' ao tentar realizar a submissão.
+** <tt>--mem-per-gpu</tt>: Os nós H100 do SDumont2nd possuem 1024 GB de RAM. Ao configurar este parâmetro, deve-se atentar para a quantidade solicitada vs quantidade disponível. Se for especificado um número que seja maior do que o disponível no nó (ex: <tt>--gpus-per-node=4</tt> e <tt>--mem-per-gpu=500G</tt>, totalizando 2000 GB), ocorrerá o erro '''“Invalid generic resource (gres) specification”''' ou '''“Requested node configuration is not available”''' ao tentar realizar a submissão.
 
 
 ===Exemplo 1===
-
+<aqui>
 Submetendo um job para fila, alocando 2 nós e 4 GPUs.
 
 Se não informado, por padrão são alocadas 12 CPUs para cada GPU solicitada e 8GB me memória para cada CPU alocada. Neste exemplo, serão alocados 2 nós, 4 GPUs, 48 CPUs e 384GB de memória.
