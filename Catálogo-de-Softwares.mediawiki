@@ -30,7 +30,7 @@ Versão: 1.0
 |GROMACS
 |
 |
-|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/07.01-%E2%80%90-Jobs-para-aplica%C3%A7%C3%B5es-conhecidas#user-content-GROMACS Exemplo de uso]
+|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/GROMACS Exemplo de uso]
 |-
 |Hide & Seek
 |
