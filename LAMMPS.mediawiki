@@ -18,7 +18,8 @@ Todos os exemplos abaixo utilizam 1 nó e 1 GPU.
 Referência, lista de versões e documentação para LAMMPS GPU disponíveis para em: https://docs.lammps.org/Speed_gpu.html
 
 Versão do exemplo: 29Ago2024
-Utilize os comando abaixo 
+
+Os principais comandos, que exemplificam alguns senários prováveis está listados abaixo:
 
 ```
 # 1 tarefa MPI usa 1 GPU
@@ -30,6 +31,7 @@ mpirun -np 12 lmp -sf gpu -pk gpu 2 -in in.script
 # Ou a mesma tarefa acima utilizando 4 nós 
 mpirun -np 48 -ppn 12 lmp -sf gpu -pk gpu 2 -in in.script
 ```
+
 Foram adicionadas informações de ajuda ao modulo acessível com o comando abaixo, onde é possível também verificar os alias criados para execução simplificada do lammps e Kokkos em somente uma gpu. 
 Para acessar o modo ajuda do modulo digite o comando abaixo: ou somente o comando "module help lammps/2024.8_openmpi-5.0_gnu" caso os módulos anteriores já estejam carregados: 
 
@@ -60,7 +62,6 @@ OBS: A variavel de ambiente OMP_NUM_THREADS nao esta definida por padrao.
      Isso significa que o LAMMPS usara apenas 1 thread OpenMP por processo MPI.
 ### FINAL DO RESULTADO DO COMANDO ###
 ```
- 
 
 Para sua comodidade tambémo exemplo de script SLURM abaixo possui a variável "EXEC=lmp", sendo necessário somente a modificação das flag do LAMMPS e arquivos de input.
 Caso seja de sua preferência utilize seu comando personalizado ao final deste script SLURM, substituindo a linha "srun -n $SLURM_NTASKS $EXEC -sf gpu -in in.lj.txt" por "srun SEU-COMANDO"
