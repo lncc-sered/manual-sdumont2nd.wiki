@@ -70,16 +70,17 @@ EXEC=/scratch/CAMINHO/PARA/O/EXECUTAVEL
 srun $EXEC
 ```
 
-OBS: Para aplicações seriais, não é necessário utilizar o comando <tt>srun</tt> para iniciar a aplicação, podendo executá-la diretamente na última linha do script de submissão (basta apenas remover o comando <tt>srun</tt> da última linha do script acima, deixando apenas o nome do binário a ser executado: <tt>$EXEC</tt>).
+OBS: Para aplicações seriais, não é obrigatório utilizar o comando <tt>srun</tt> para iniciar a aplicação, podendo executá-la diretamente na última linha do script de submissão (basta apenas remover o comando <tt>srun</tt> da última linha do script acima, deixando apenas o nome do binário a ser executado: <tt>$EXEC</tt>).
 
 ===Exemplo de script===
-TODO:
+
+Usando o benchmark BT, compilado com o GNU/GCC (sem a necessidade de carregar módulo adicional).
 
 ```
 #!/bin/bash
 #SBATCH --nodes=1             #Numero de Nós
 #SBATCH --ntasks=1            #Numero de tarefas
-#SBATCH -p lncc-cpu_amd       #Fila (partition) a ser utilizada
+#SBATCH -p lncc-cpu_amd_dev   #Fila (partition) a ser utilizada
 #SBATCH -J exemplo_1_serial   #Nome job
 
 #Exibe os nós alocados para o Job
@@ -87,8 +88,6 @@ echo $SLURM_JOB_NODELIST
 nodeset -e $SLURM_JOB_NODELIST
 cd $SLURM_SUBMIT_DIR
 
-#Configura os compiladores GNU, versão 9.11
-module load gcc/4.9.3_sequana
 
 #Configura o executavel
 EXEC=/scratch/app/NPB3.3.1-MZ/bin/cg.C.x
@@ -144,20 +143,18 @@ srun $EXEC
 ===Exemplo 1 de script MPI===
 
 
-Utilizando o OpenMPI 4.1.4, alocando 4 nós, utilizando 24 tarefas MPI por nó, totalizando 96 tarefas, e alterando o limite de tempo.
-
-<nowiki>*OBS</nowiki>: Por padrão, quando não especificado, o Slurm configura o WallCLock do job como a metade do limite da fila. Para alterar esse valor, basta utilizar o parâmetro <tt>--time=HH:MM:SS</tt>
+Usando o benchmark BT, utilizando o OpenMPI 4.1.6 com compiladores AMD, alocando 2 nós, utilizando 32 tarefas MPI por nó, totalizando 64 tarefas, e alterando o limite de tempo.
 
 Script <tt>rodarmpi.srm</tt>
 
 ```
 #!/bin/bash
-#SBATCH --nodes=4                      #Numero de Nós
-#SBATCH --ntasks-per-node=24           #Numero de tarefas por Nó
-#SBATCH --ntasks=96                    #Numero total de tarefas MPI
-#SBATCH -p lncc-cpu_amd                #Fila (partition) a ser utilizada
-#SBATCH -J NPB-MZ-sp-intelmpi-24       #Nome job
-#SBATCH --time=01:00:00		       #Altera o tempo limite para 1 hora
+#SBATCH --nodes=2                      #Numero de Nós
+#SBATCH --ntasks-per-node=32           #Numero de tarefas por Nó
+#SBATCH --ntasks=64                    #Numero total de tarefas MPI
+#SBATCH -p lncc-cpu_amd_dev            #Fila (partition) a ser utilizada
+#SBATCH -J NPB-bt                      #Nome job
+#SBATCH --time=00:10:00		       #Altera o tempo limite para 1 hora
 
 #Exibe os nós alocados para o Job
 echo $SLURM_JOB_NODELIST
@@ -166,10 +163,11 @@ nodeset -e $SLURM_JOB_NODELIST
 cd $SLURM_SUBMIT_DIR
 
 #Configura os compiladores
-module load openmpi/gnu/4.1.4_sequana
+module load amd-compilers
+module load openmpi/amd/4.1.6.15.1 
 
 #Configura o executavel
-EXEC=/scratch/app/NPB3.3.1-MZ/bin/bt-mz.C.x
+EXEC=/scratch/app/npb/MPI/bt.C.64_ompi4_amd
 
 #exibe informações sobre o executável
 /usr/bin/ldd $EXEC
@@ -181,6 +179,63 @@ srun $EXEC
 Submeter o job através do comando:
  sbatch rodarmpi.srm
 
+===Exemplo 2 de script MPI===
+
+
+Usando o benchmark BT, utilizando o OpenMPI 5.0.5 com compiladores GNU/GCC, alocando 4 nós, utilizando 16 tarefas MPI por nó, totalizando 64 tarefas.
+
+Script <tt>rodarmpi.srm</tt>
+
+```
+#!/bin/bash
+#SBATCH --nodes=4                      #Numero de Nós
+#SBATCH --ntasks-per-node=16           #Numero de tarefas por Nó
+#SBATCH --ntasks=64                    #Numero total de tarefas MPI
+#SBATCH -p lncc-cpu_amd_dev            #Fila (partition) a ser utilizada
+#SBATCH -J NPB-bt                      #Nome job
+#SBATCH --time=00:10:00		       #Altera o tempo limite para 1 hora
+
+#Exibe os nós alocados para o Job
+echo $SLURM_JOB_NODELIST
+nodeset -e $SLURM_JOB_NODELIST
+
+cd $SLURM_SUBMIT_DIR
+
+#Configura os compiladores
+module load openmpi/gnu/5.0.5.1.0
+
+#EVITAR AVISO SOBRE O COMPOMENTE PSEC/MUNGE DO PMIX
+export PMIX_MCA_psec=^munge
+
+#Configura o executavel
+EXEC=/scratch/app/npb/MPI/bt.C.64_ompi5_gcc
+
+#exibe informações sobre o executável
+/usr/bin/ldd $EXEC
+
+srun $EXEC
+```
+
+
+Submeter o job através do comando:
+ sbatch rodarmpi.srm
+
+'''OBS:''' A configuração da variável de ambiente <tt>PMIX_MCA_psec=^munge</tt> é necessária para evitar a exibição do aviso abaixo:
+
+```
+A requested component was not found, or was unable to be opened.  This
+means that this component is either not installed or is unable to be
+used on your system (e.g., sometimes this means that shared libraries
+that the component requires are unable to be found/loaded).  Note that
+PMIx stopped checking at the first component that it did not find.
+
+Host:      sdumont2ndXXXX
+Framework: psec
+Component: munge
+```
+
+Apesar desse aviso, o teste descrito acima funcionou corretamente.
+
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs Início]
 ----
 
@@ -190,7 +245,7 @@ Exemplos de script para aplicações que possuem paralelismo apenas através de 
 
 ===Exemplo 1 de script OpenMP===
 
-Utilizando os compiladores Intel e executando 48 threads. Para configurar o número de threads, é necessário configurar o parâmetro <tt>--cpus-per-task</tt> do SLURM no script de submissão. 
+Usando o benchmark SP-MZ, utilizando os compiladores GNU/CC e executando 96 threads. Para configurar o número de threads, é necessário configurar o parâmetro <tt>--cpus-per-task</tt> do SLURM no script de submissão. 
 
 O número nós e o número total de tarefas '''deve ser''' igual a 1.
 
@@ -201,9 +256,9 @@ Script <tt>rodaropenmp.srm</tt>
 #SBATCH --nodes=1                      #Numero de Nós deve ser igual a 1
 #SBATCH --ntasks-per-node=1            #Numero de tarefas por Nó deve ser igual a 1
 #SBATCH --ntasks=1                     #Numero total de tarefas deve ser igual a 1
-#SBATCH --cpus-per-task=48             #Numero de threads
+#SBATCH --cpus-per-task=96             #Numero de threads
 #SBATCH -p lncc-cpu_amd_dev            #Fila (partition) a ser utilizada
-#SBATCH -J NPB-MZ-sp-openmp-intel      #Nome job
+#SBATCH -J NPB-MZ-sp-openmp            #Nome job
 
 #Exibe os nós alocados para o Job
 echo $SLURM_JOB_NODELIST
@@ -211,11 +266,8 @@ nodeset -e $SLURM_JOB_NODELIST
 
 cd $SLURM_SUBMIT_DIR
 
-#Configura os compiladores
-module load intel_psxe/2020_sequana
-
 #exibe informações sobre o executável
-EXEC=/scratch/app/NPB3.3.1-MZ/bin/sp-mz.C.openmp-intel.x
+EXEC=/scratch/app/npb/THREADS/sp-mz.C.x
 /usr/bin/ldd  $EXEC
 
 #Configura o numero de threads OpenMP com o valor passado para a variavel --cpus-per-task
@@ -241,14 +293,14 @@ Scripts para aplicações que utilizam dois níveis de paralelismo: MPI + OpenMP
 
 ===Exemplo 1 de script===
 
-Utilizando os compiladores e MPI Intel, alocando 4 nós, distribuindo 1 processo MPI por nó, que abrirá 48 threads cada um.
+Usando o benchmark SP-MZ, utilizando os compiladores OpenMPI 4.1.6 e GNU/GCC, alocando 4 nós, distribuindo 1 processo MPI por nó, que abrirá 48 threads cada um.
 
 * Número de máquinas = 4 -> configurado através do parâmetro <tt>--nodes</tt>.
 * Número de tarefas MPI por Nó = 1 -> configurado através do parâmetro <tt>--ntasks-per-node</tt>.
 * Número total de tarefas MPI = 4 -> configurado através do parâmetro <tt>--ntasks</tt>, representando <tt>nodes</tt> * <tt>ntasks-per-node</tt>.
 * Número de threads que cada mpi abrirá = 48 -> configurado através do parâmetro <tt>--cpus-per-task</tt>.
 
-No total, a aplicação executará com 192 processos (ou 192 threads), representando <tt>ntasks</tt> * <tt>cpus-per-task</tt>..
+No total, a aplicação executará com 192 processos (ou 192 threads), representando <tt>ntasks</tt> * <tt>cpus-per-task</tt>.
 
 Script <tt>rodarmpi+openmp.srm</tt>
 
@@ -259,7 +311,7 @@ Script <tt>rodarmpi+openmp.srm</tt>
 #SBATCH --ntasks=4                    #Numero total de tarefas MPI
 #SBATCH --cpus-per-task=48            #Numero de threads por tarefa MPI
 #SBATCH -p lncc-cpu_amd_dev           #Fila (partition) a ser utilizada
-#SBATCH -J NPB-MZ-sp-intel-hybrid-4 #Nome job
+#SBATCH -J NPB-MZ-sp-hybrid-4         #Nome job
 
 #Exibe os nos alocados para o Job
 echo $SLURM_JOB_NODELIST
@@ -268,10 +320,10 @@ nodeset -e $SLURM_JOB_NODELIST
 cd $SLURM_SUBMIT_DIR
 
 #Configura os compiladores
-module load intel_psxe/2020_sequana
+module load openmpi/gnu/4.1.6.15.1
 
 #exibe informaçoes sobre o executavel
-EXEC=/scratch/app/NPB3.3.1-MZ/bin/sp-mz.C.intelmpi-hybrid.4
+EXEC=/scratch/app/npb/MPI+THREADS/sp-mz.D.x_ompi4_gcc
 /usr/bin/ldd  $EXEC
 
 #configura o numero de threads, de acordo com o parametro definido no SLURM
@@ -315,33 +367,32 @@ Script <tt>rodar.srm</tt>
 
 ```
 #!/bin/bash
-#SBATCH --nodes=4                   #Numero de Nós
-#SBATCH --ntasks-per-node=48        #Numero de tarefas por Nó
-#SBATCH --ntasks=192                #Numero total de tarefas MPI
-#SBATCH -p lncc-cpu_amd_dev         #Fila (partition) a ser utilizada
-#SBATCH -J NPB-MZ-bt-Multi          #Nome job
+#SBATCH --nodes=4                      #Numero de Nós
+#SBATCH --ntasks-per-node=32           #Numero de tarefas por Nó
+#SBATCH --ntasks=128                   #Numero total de tarefas MPI
+#SBATCH -p lncc-cpu_amd_dev            #Fila (partition) a ser utilizada
+#SBATCH -J NPB-bt                      #Nome job
+#SBATCH --time=00:10:00		       #Altera o tempo limite para 1 hora
 
-#Exibe os nos alocados para o Job
+#Exibe os nós alocados para o Job
 echo $SLURM_JOB_NODELIST
 nodeset -e $SLURM_JOB_NODELIST
 
 cd $SLURM_SUBMIT_DIR
 
 #Configura os compiladores
-module load openmpi/gnu/4.1.4_sequana
+module load amd-compilers
+module load openmpi/amd/4.1.6.15.1 
 
 #Configura o executavel
-EXEC=/scratch/app/NPB3.3.1-MZ/bin/bt-mz.C.x
+EXEC=/scratch/app/npb/MPI/bt.C.64_ompi4_amd
 
-/usr/bin/ldd  $EXEC
+#exibe informações sobre o executável
+/usr/bin/ldd $EXEC
 
-#configura o numero de threads como 1
-export OMP_NUM_THREADS=1
-
-srun --nodes=2 --ntasks=96 $EXEC > out.exec.1.txt 2>&1 &
-srun --nodes=2 --ntasks=96 $EXEC > out.exec.2.txt 2>&1 &
+srun --nodes=2 --ntasks=64 $EXEC > out.exec.1.txt 2>&1 &
+srun --nodes=2 --ntasks=64 $EXEC > out.exec.2.txt 2>&1 &
 wait
-
 ```
 
 Submeter o job através do comando:
@@ -356,14 +407,12 @@ Submeter o job através do comando:
 
 
 
-
-
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs Início]
 ----
 
 ==Jobs Interativos (salloc)==
 
-Para submeter jobs interativos no SDumont, é necessário utilizar o comando <tt>salloc</tt>, solicitando os recursos a serem utilizados. Quando o salloc consegue alocar os recursos solicitados para o job, ele inicia uma nova sessão, que permite ao usuário executar a aplicação diretamente (através do <tt>srun</tt>), ou acessar o nó via <tt>ssh</tt>, realizar as suas tarefas localmente e executar a aplicação (através do <tt>mpirun/mpiexec</tt>).
+Para submeter jobs interativos no SDumont2nd, é necessário utilizar o comando <tt>salloc</tt>, solicitando os recursos a serem utilizados. Quando o <tt>salloc</tt> consegue alocar os recursos solicitados para o job, ele inicia uma nova sessão, que permite ao usuário executar a aplicação diretamente (através do <tt>srun</tt>), ou acessar o nó via <tt>ssh</tt>, realizar as suas tarefas localmente e executar a aplicação (através do <tt>mpirun/mpiexec</tt>).
 
 Quando a aplicação iniciar a execução, a saída será mostrada no <tt>STDOUT</tt>, que geralmente é a tela/terminal.
 
@@ -372,7 +421,7 @@ Quando a aplicação iniciar a execução, a saída será mostrada no <tt>STDOUT
 
 ===Exemplo 1===
 
-Submetendo um job interativo, utilizando o Intel MPI.
+Submetendo um job interativo, utilizando o OpenMPI 4.1.6.
 
 ```
 salloc --nodes=2 --ntasks-per-node=12 --ntasks=24 -p lncc-cpu_amd_dev -J NPB-MZ-interativo
@@ -383,17 +432,17 @@ salloc: job NNNNNNNNN queued and waiting for resources
 salloc: job NNNNNNNNN has been allocated resources
 salloc: Granted job allocation NNNNNNNNN
 salloc: Waiting for resource configuration
-salloc: Nodes sdumont[YYYYY-ZZZZZ] are ready for job
+salloc: Nodes sdumont2nd[YYYYY-ZZZZZ] are ready for job
 
 #verificar quais nós foram alocados para o job
 echo $SLURM_JOB_NODELIST
 nodeset -e $SLURM_JOB_NODELIST
 
 #carregar as bibliotecas
-module load intel_psxe/2016
+module load openmpi/gnu/4.1.6.15.1 
 
 #executa a aplicação
-srun -n 24 /scratch/app/NPB3.3.1-MZ/bin/sp-mz.C.intelmpi.24 
+srun -n 24 /scratch/app/npb/MPI+THREADS/sp-mz.D.x_ompi4_gcc
 
 #encerra a sessão interativa e termina o job
 exit
@@ -402,45 +451,44 @@ exit
 
 ===Exemplo 2===
 
-Submetendo um job interativo, alocando 4 nós e acessando diretamente o nó. Será utilizado o OpenMPI 2.0.
+Submetendo um job interativo, alocando 1 nó e acessando diretamente o nó.
 
-Nesse exemplo, vamos supor que o Slurm alocou para o job os nós sdumont6000, sdumont6001, sdumont6002 e sdumont6003.
+Nesse exemplo, vamos supor que o Slurm alocou para o job os nós sdumont2nd1000 e sdumont2nd1001.
 
 ```
-salloc --nodes=4 --ntasks-per-node=6   --ntasks=24  -p lncc-cpu_amd_dev   -J Interativo
+salloc --nodes=2 --ntasks-per-node=48   --ntasks=96 -p lncc-cpu_amd_dev -J Interativo
 #SLURM exibirá informações sobre a alocação dos recursos
 salloc: Pending job allocation NNNNNNNNN
 salloc: job NNNNNNNNN queued and waiting for resources
 salloc: job NNNNNNNNN has been allocated resources
 salloc: Granted job allocation NNNNNNNNN
 salloc: Waiting for resource configuration
-salloc: Nodes sdumont[6000-6003] are ready for job
+salloc: Nodes sdumont2nd[1000-1001] are ready for job
 
 #verificar quais nós foram alocados para o job
 echo $SLURM_JOB_NODELIST
-#retornará algo como sdumont[6000-6003]
+#retornará algo como sdumont2nd[1000-1001]
 
 nodeset -e $SLURM_JOB_NODELIST
-#retornará algo como sdumont6000 sdumont6001 sdumont6002 sdumont6003
+#retornará algo como sdumont2nd1000 sdumont2nd1001
+
                   
 
-#acessar o primeiro nó alocado
-ssh sdumont6000
+#acessar o nó alocado
+ssh sdumont2nd1000
 
 #carregar as bibliotecas
-[usuario@sdumont6000 ~]$ module load openmpi/2.0.4.2
-[usuario@sdumont6000 ~]$ module load gcc/6.5
+[usuario@sdumont2nd1000 ~]$ module load openmpi/gnu/4.1.6.15.1 
 
 #pode realizar a compilação da aplicação
-[usuario@sdumont6000 ~]$ cd $SCRATCH/CODIGO
-[usuario@sdumont6000 CODIGO]$ make ....
+[usuario@sdumont2nd1000 ~]$ cd /DIRETORIO/DO/CODIGO
+[usuario@sdumont2nd1000 CODIGO]$ make ....
 
 #executa a aplicação, utilizando o mpiexec
-[usuario@sdumont6000 CODIGO]$ mpiexec -x LD_LIBRARY_PATH \
- --host sdumont6000,sdumont6001,sdumont6002,sdumont6003 -np 24 -npernode 6  ${PWD}/executavel
+[usuario@sdumont2nd1000 CODIGO]$ run -N 2 -n 96 --ntasks-per-node=48 ${PWD}/executavel
 
-#encerra a sessão no nó sdumont6000
-[usuario@sdumont6000 ~]$ exit
+#encerra a sessão no nó sdumont2nd1000
+[usuario@sdumont2nd1000 ~]$ exit
 
 #encerra a sessão interativa e termina o job
 exit
@@ -449,6 +497,8 @@ exit
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs Início]
 ----
+
+
 
 ==Jobs para as filas GPU==
 
@@ -549,6 +599,11 @@ EXEC=/scratch/app/cuda-samples/cuda-11.2-samples/bin/x86_64/linux/release/cudaOp
 
 srun $EXEC
 ```
+
+----
+
+===Exemplo 3 de script - múltiplas execuções===
+
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs Início]
 ----
