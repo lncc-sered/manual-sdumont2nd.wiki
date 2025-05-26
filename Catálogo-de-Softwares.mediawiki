@@ -7,7 +7,7 @@
 Versão: 1.0
 {| class="wikitable" style="text-align:center; font-size:small;"
 |- style="font-weight:bold; background-color:#c0c0c0;"
-!Software/Biblioteca
+!Softwares
 !Versão
 !Arquitetura
 !Exemplos de uso
@@ -63,6 +63,26 @@ Versão: 1.0
 |
 |-
 |SIESTA
+|
+|
+|
+|-
+|}
+
+Versão: 1.0
+{| class="wikitable" style="text-align:center; font-size:small;"
+|- style="font-weight:bold; background-color:#c0c0c0;"
+!Bibliotecas
+!Versão
+!Arquitetura
+!Exemplos de uso
+|-
+|HDF5
+|
+|
+|
+|-
+|FFTW
 |
 |
 |
