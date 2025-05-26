@@ -207,8 +207,6 @@ Essas filas são configuradas para permitir alocar, no máximo, a metade do recu
 |-
 |}
 
-'''Disponível para todos os usuários do SDumont2nd.'''
-
 As filas de desenvolvimento e teste possuem limites reduzidos. Essas filas devem ser utilizadas para testar o script de submissão e a correta execução da aplicação, além de possibilitar execuções rápidas, como a preparação de arquivos de entrada. <b>A prioridade dessas filas é maior, para que os testes possam entrar em execução mais rapidamente.</b>
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/06-%E2%80%90--Gerenciador-de-filas Início]
