@@ -13,7 +13,7 @@ Versão: 1.0
 |-
 |AMBER/AMBERTOOLS
 |
-|
+|EM CONSTRUÇÃO
 |-
 |CP2K
 |
@@ -21,7 +21,7 @@ Versão: 1.0
 |-
 |G16W - Gaussian
 |
-|
+|EM CONSTRUÇÃO
 |-
 |GROMACS
 |
@@ -29,7 +29,7 @@ Versão: 1.0
 |-
 |Hide & Seek
 |
-|
+|EM CONSTRUÇÃO
 |-
 |LAMMPS
 |
@@ -41,7 +41,7 @@ Versão: 1.0
 |-
 |ORCA
 |
-|
+|EM CONSTRUÇÃO
 |-
 |Quantum Espresso
 |
@@ -49,15 +49,15 @@ Versão: 1.0
 |-
 |Roseta
 |
-|
+|EM CONSTRUÇÃO
 |-
 | TENSORFLOW
 |
-|[]
+|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/TensorFlow Exemplos]
 |-
 |SIESTA
 |
-|
+|EM CONSTRUÇÃO
 |-
 |}
 
