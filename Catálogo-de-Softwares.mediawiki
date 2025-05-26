@@ -20,7 +20,7 @@ Versão: 1.0
 |CP2K
 |
 |
-|
+|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/CP2K Exemplos de uso]
 |-
 |G16W - Gaussian
 |
