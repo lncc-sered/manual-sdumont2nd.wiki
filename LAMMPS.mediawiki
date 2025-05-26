@@ -13,16 +13,64 @@ Baixar o arquivo de entrada:
 Todos os exemplos abaixo utilizam 1 nó e 1 GPU.
 
 == Compilada ==
-
 '''EM ATUALIZAÇÃO'''
 
+Referência, lista de versões e documentação para LAMMPS GPU disponíveis para em: https://docs.lammps.org/Speed_gpu.html
+
+Versão do exemplo: 29Ago2024
+Utilize os comando abaixo 
+
+```
+# 1 tarefa MPI usa 1 GPU
+lmp -sf gpu -pk gpu 1 -in in.script
+
+# 12 tarefas MPI compartilham 2 GPUs em um único 
+mpirun -np 12 lmp -sf gpu -pk gpu 2 -in in.script
+
+# Ou a mesma tarefa acima utilizando 4 nós 
+mpirun -np 48 -ppn 12 lmp -sf gpu -pk gpu 2 -in in.script
+```
+Foram adicionadas informações de ajuda ao modulo acessível com o comando abaixo, onde é possível também verificar os alias criados para execução simplificada do lammps e Kokkos em somente uma gpu. 
+Para acessar o modo ajuda do modulo digite o comando abaixo: ou somente module help lammps/2024.8_openmpi-5.0_gnu caso os módulos anteriores já estejam carregados: 
+```
+module load arch_gpu/current && lammps/2024.8_openmpi-5.0_gnu && module help lammps/2024.8_openmpi-5.0_gnu
+###RESULTADO DO COMANDO###
+----------------- Module Specific Help for "lammps/2024.8_openmpi-5.0_gnu" -----------------
+
+LAMMPS (Large-scale Atomic/Molecular Massively Parallel Simulator)
+Versao: 29Ago2024 compilada com suporte a GPU e OpenMPI 5.0.5.1.0
+
+Funcionalidades:
+  - Executavel principal: lmp
+  - Potenciais instalados em: $LAMMPS_POTENTIALS_PATH
+  - Scripts de benchmark em: $LAMMPS_BENCH_PATH
+
+Exemplos de uso com GPU:
+  mpirun -np 4 lmp -sf gpu -pk gpu 1 < in.lj
+  lmp -k on g 1 -sf kk < in.lj
+
+Foram criados alias para execucao simplificada do lammps e Kokkos em uma gpu
+Alias para facilitar execucao do LAMMPS com GPU via MPI: O alias lmp-one-gpu executa o comand
+o -> lmp -sf gpu -pk gpu 1
+Alias para facilitar a execucao usando o pacote Kokkos (opcao alternativa de GPU). O alias lm
+p-one-kokkos executa o comando -> lmp -k on g 1 -sf kk
+ 
+OBS: A variavel de ambiente OMP_NUM_THREADS nao esta definida por padrao.
+     Isso significa que o LAMMPS usara apenas 1 thread OpenMP por processo MPI.
+```
+ 
+
+Para sua comodidade tambémo exemplo de script SLURM abaixo possui a variável "EXEC=lmp", sendo necessário somente a modificação das flag do LAMMPS e arquivos de input.
+Caso seja de sua preferência utilize seu comando personalizado ao final deste script SLURM, substituindo a linha "srun -n $SLURM_NTASKS $EXEC -sf gpu -in in.lj.txt" por "srun SEU-COMANDO"
+
+```
 #!/bin/bash
 #SBATCH --nodes=1
-#SBATCH --ntasks-per-node=24
-#SBATCH --ntasks=24
+#SBATCH --ntasks-per-node=12
+#SBATCH --ntasks=12
 #SBATCH --gpus-per-node=1
 #SBATCH -p lncc-h100_dev
-#SBATCH -J lammps+LJ+compilado
+#SBATCH -J lammps+LJ+compilado+GPU
 
 # Exibe os nós alocados para o Job
 echo $SLURM_JOB_NODELIST
@@ -38,7 +86,7 @@ EXEC=lmp
 
 # Executa o exemplo com aceleração GPU
 srun -n $SLURM_NTASKS $EXEC -sf gpu -in in.lj.txt
-
+```
 
 
 <!-- comentado
