@@ -16,7 +16,7 @@ Versão: 1.0
 |EM CONSTRUÇÃO
 |-
 |CP2K
-|GPU H100 e GPU GH200
+|GPU H100, GPU GH200 e APU MI300A
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/CP2K Exemplos]
 |-
 |G16W - Gaussian
