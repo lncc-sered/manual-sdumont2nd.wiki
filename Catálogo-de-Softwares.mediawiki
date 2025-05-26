@@ -17,7 +17,7 @@ Versão: 1.0
 |-
 |CP2K
 |
-|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/CP2K Exemplos de uso]
+|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/CP2K Exemplos]
 |-
 |G16W - Gaussian
 |
@@ -25,7 +25,7 @@ Versão: 1.0
 |-
 |GROMACS
 |
-|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/GROMACS Exemplo de uso]
+|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/GROMACS Exemplo]
 |-
 |Hide & Seek
 |
@@ -33,11 +33,11 @@ Versão: 1.0
 |-
 |LAMMPS
 |
-|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/LAMMPS Exemplos de uso]
+|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/LAMMPS Exemplos]
 |-
 |NAMD (NAnoscale Molecular Dynamics)
 |
-|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/NAMD Exemplos de uso]
+|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/NAMD Exemplos]
 |-
 |ORCA
 |
@@ -45,7 +45,7 @@ Versão: 1.0
 |-
 |Quantum Espresso
 |
-|
+|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/Quantum-Espresso Exemplos]
 |-
 |Roseta
 |
