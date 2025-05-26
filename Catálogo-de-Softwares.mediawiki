@@ -45,7 +45,7 @@ Versão: 1.0
 |NAMD (NAnoscale Molecular Dynamics)
 |
 |
-|
+|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/NAMD Exemplos de uso]
 |-
 |ORCA
 |
