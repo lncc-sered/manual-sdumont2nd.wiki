@@ -8,62 +8,50 @@ Versão: 1.0
 {| class="wikitable" style="text-align:center; font-size:small;"
 |- style="font-weight:bold; background-color:#c0c0c0;"
 !Softwares
-!Versão
 !Arquitetura
 !Exemplos de uso
 |-
 |AMBER/AMBERTOOLS
 |
 |
-|
 |-
 |CP2K
-|
 |
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/CP2K Exemplos de uso]
 |-
 |G16W - Gaussian
 |
 |
-|
 |-
 |GROMACS
-|
 |
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/GROMACS Exemplo de uso]
 |-
 |Hide & Seek
 |
 |
-|
 |-
 |LAMMPS
-|
 |
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/LAMMPS Exemplos de uso]
 |-
 |NAMD (NAnoscale Molecular Dynamics)
-|
 |
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/NAMD Exemplos de uso]
 |-
 |ORCA
 |
 |
-|
 |-
 |Quantum Espresso
-|
 |
 |
 |-
 |Roseta
 |
 |
-|
 |-
 |SIESTA
-|
 |
 |
 |-
