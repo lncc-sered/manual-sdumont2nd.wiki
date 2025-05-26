@@ -2,6 +2,75 @@
 
 '''EM CONSTRUÇÃO'''
 
+[https://siesta-project.org Página oficial do SIESTA]
+Documentação da versão 5.2.2 e tutoriais disponíveis em:
+[https://docs.siesta-project.org/projects/siesta/en/5.2/tutorials/index.html Tutoriais Oficiais SIESTA 5.2.2]
+
+Testes utilizando os exemplos disponíveis no tutorial oficial do SIESTA:
+[https://raw.githubusercontent.com/siesta-project/tutorials/master/QuantumTransport/08-Graphene/graphene.fdf Graphene Example]
+(recomenda-se executar primeiro o exemplo de grafeno para validação)
+
+Baixar o exemplo e preparar diretório de execução:
+
+```
+mkdir tutorial-siesta
+cd tutorial-siesta
+wget https://raw.githubusercontent.com/siesta-project/tutorials/master/QuantumTransport/08-Graphene/graphene.fdf
+```
+
+Todos os exemplos abaixo utilizam 1 nó e apenas CPU.
+
+== Compilada via Conda ==
+Instalação do SIESTA 5.2.2 via ambiente Conda, carregado por módulo com o comando:
+
+```
+module load siesta/5.2_openmpi-5.0
+```
+
+Instalação localizada em e carregada com o módulo do Enviromental Modules:
+/scratch/app/anaconda_module/envs/siesta_5.2.2_openmpi/
+
+Versão do exemplo: 5.2.2 (lançada em fevereiro de 2025)
+Exemplos de uso com MPI:
+
+```
+# Execução em serial
+siesta < graphene.fdf > graphene.out
+
+# Execução paralela em 4 tarefas MPI (utilizando OpenMPI)
+mpirun -np 4 siesta < graphene.fdf > graphene.out
+```
+
+Para sua comodidade, o exemplo abaixo mostra um script SLURM para execução paralela com SIESTA em CPU modificando somente as variáveis "INPUT" e "OUTPUT" é possível executar o script sem modificar a última linha, facilitando a execução do programa em larga escala. 
+
+```
+#!/bin/bash
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=12
+#SBATCH --ntasks=12
+#SBATCH -p lncc-cpu
+#SBATCH -J siesta+graphene+cpu
+
+# Exibe os nós alocados para o Job
+echo $SLURM_JOB_NODELIST
+nodeset -e $SLURM_JOB_NODELIST
+
+cd $SLURM_SUBMIT_DIR
+
+module load siesta/5.2_openmpi-5.0
+
+EXEC=siesta
+INPUT=graphene.fdf
+OUTPUT=graphene.out
+
+# Executa com OpenMPI utilizando CPUs
+srun -n $SLURM_NTASKS $EXEC < $INPUT > $OUTPUT
+# Substitua a execução de srun pelo comando explicito:
+srun mpirun -np 4  $SLURM_NTASKS $EXEC < $INPUT > $OUTPUT
+```
+
+
+
 <!-- 
 
 [https://siesta-project.org/siesta/ Página oficial, com documentação]
