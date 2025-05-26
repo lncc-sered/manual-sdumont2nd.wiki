@@ -22,7 +22,7 @@ Versão: 1.0
 |
 |
 |-
-|G16 - Gaussian
+|G16W - Gaussian
 |
 |
 |
