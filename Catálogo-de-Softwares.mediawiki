@@ -72,11 +72,11 @@ Versão: 1.0
 |HDF5
 |
 |
-|
+|EM CONSTRUÇÃO
 |-
 |FFTW
 |
 |
-|
+|EM CONSTRUÇÃO
 |-
 |}
