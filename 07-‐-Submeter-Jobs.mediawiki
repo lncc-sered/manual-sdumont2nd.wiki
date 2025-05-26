@@ -25,8 +25,9 @@ O procedimento usual para a submissão de jobs no SDumont compreende:
 
 *Os scripts não precisam ser executáveis e nem precisam possuir uma extensão (<tt>.sh</tt>, <tt>.bash</tt>, <tt>.srm</tt>, etc), mas precisam iniciar com a linha <tt>#!/bin/bash</tt>.
 
-* Ressubmissão automática de Jobs: O comportamento padrão do Slurm é de reiniciar/ressubmeter um job quando ocorre uma falha em um dos nós alocados. Para desabilitar essa funcionalidade, basta incluir o parâmetro abaixo no script:
- #SBATCH --no-requeue
+* Ressubmissão automática de Jobs: O comportamento padrão do Slurm é de reiniciar/ressubmeter um job quando ocorre uma falha em um dos nós alocados. Para desabilitar essa funcionalidade, basta incluir a seguinte linha no script: #SBATCH --no-requeue
+
+* Exemplos de scripts de submissão para aplicaçãoes conhecidas estão disponíveis [https://github.com/lncc-sered/manual-sdumont2nd/wiki/Cat%C3%A1logo-de-Softwares neste link].
 
 ----
 
@@ -551,7 +552,7 @@ Conforme descrito na seção [https://github.com/lncc-sered/manual-sdumont2nd/wi
 
 
 ===Exemplo 1===
-<aqui>
+
 Submetendo um job para fila, alocando 2 nós e 4 GPUs.
 
 Se não informado, por padrão são alocadas 12 CPUs para cada GPU solicitada e 8GB me memória para cada CPU alocada. Neste exemplo, serão alocados 2 nós, 4 GPUs, 48 CPUs e 384GB de memória.
@@ -577,7 +578,7 @@ cd $SLURM_SUBMIT_DIR
 nvidia-smi
 
 #Configura o executavel
-EXEC=/scratch/app/cuda-samples/cuda-11.2-samples/bin/x86_64/linux/release/simpleMultiGPU
+EXEC=/scratch/app/gpu/cuda-samples/12.5/simpleMultiGPU
 
 #exibe informações sobre o executável
 /usr/bin/ldd $EXEC
@@ -585,14 +586,170 @@ EXEC=/scratch/app/cuda-samples/cuda-11.2-samples/bin/x86_64/linux/release/simple
 srun $EXEC
 ```
 
+Saída esperada:
+
+
+```
+sdumont2nd2038 sdumont2nd2039
+Mon May 26 14:42:57 2025       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 560.35.03              Driver Version: 560.35.03      CUDA Version: 12.6     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          On  |   00000000:9D:00.0 Off |                    0 |
+| N/A   34C    P0             71W /  700W |       1MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI        PID   Type   Process name                              GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+	linux-vdso.so.1 (0x00007ffd221d4000)
+	libstdc++.so.6 => /lib64/libstdc++.so.6 (0x0000147e76400000)
+	libm.so.6 => /lib64/libm.so.6 (0x0000147e7666e000)
+	libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x0000147e76653000)
+	libc.so.6 => /lib64/libc.so.6 (0x0000147e76000000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000147e76756000)
+Starting simpleMultiGPU
+CUDA-capable device count: 1
+Generating input data...
+
+Computing with 1 GPUs...
+  GPU Processing time: 3.640000 (ms)
+
+Computing with Host CPU...
+
+Comparing GPU and Host CPU results...
+  GPU sum: 16777296.000000
+  CPU sum: 16777294.395033
+  Relative difference: 9.566307E-08 
+
+Starting simpleMultiGPU
+CUDA-capable device count: 1
+Generating input data...
+
+Computing with 1 GPUs...
+  GPU Processing time: 3.661000 (ms)
+
+Computing with Host CPU...
+
+Comparing GPU and Host CPU results...
+  GPU sum: 16777296.000000
+  CPU sum: 16777294.395033
+  Relative difference: 9.566307E-08 
+```
+
+'''OBS:''' O SLURM realizou uma execução do <tt>simpleMultiGPU</tt> em cada nó (foi solicito 2 nós), e cada execução utilizou 1 GPU do nó.
+
 
 ===Exemplo 2===
+
+Submetendo um job, alocando 2 nós e 2 GPU em cada nó.
+
+```
+#!/bin/bash
+#SBATCH --nodes=2         #Numero de Nos
+#SBATCH -p lncc-h100_dev  #Fila (partition) a ser utilizada
+#SBATCH -J simpleMultiGPU #Nome job
+#SBATCH --gpus-per-node=2 #Numero total de GPUS
+
+#Exibe os nós alocados para o Job
+echo $SLURM_JOB_NODELIST
+nodeset -e $SLURM_JOB_NODELIST
+
+cd $SLURM_SUBMIT_DIR
+
+#Exibe as GPUs disponiveis 
+nvidia-smi
+
+#Configura o executavel
+EXEC=/scratch/app/gpu/cuda-samples/12.5/simpleMultiGPU
+
+#exibe informações sobre o executável
+/usr/bin/ldd $EXEC
+
+srun $EXEC
+```
+
+Saída esperada:
+
+
+```
+sdumont2nd2038 sdumont2nd2039
+Mon May 26 14:49:12 2025       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 560.35.03              Driver Version: 560.35.03      CUDA Version: 12.6     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          On  |   00000000:9D:00.0 Off |                    0 |
+| N/A   33C    P0             71W /  700W |       1MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA H100 80GB HBM3          On  |   00000000:AD:00.0 Off |                    0 |
+| N/A   34C    P0             72W /  700W |       1MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI        PID   Type   Process name                              GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+	linux-vdso.so.1 (0x00007ffe89581000)
+	libstdc++.so.6 => /lib64/libstdc++.so.6 (0x000014b326800000)
+	libm.so.6 => /lib64/libm.so.6 (0x000014b326a8c000)
+	libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x000014b326a71000)
+	libc.so.6 => /lib64/libc.so.6 (0x000014b326400000)
+	/lib64/ld-linux-x86-64.so.2 (0x000014b326b74000)
+Starting simpleMultiGPU
+CUDA-capable device count: 2
+Generating input data...
+
+Computing with 2 GPUs...
+  GPU Processing time: 4.087000 (ms)
+
+Computing with Host CPU...
+
+Comparing GPU and Host CPU results...
+  GPU sum: 16777280.000000
+  CPU sum: 16777294.395033
+  Relative difference: 8.580068E-07 
+
+Starting simpleMultiGPU
+CUDA-capable device count: 2
+Generating input data...
+
+Computing with 2 GPUs...
+  GPU Processing time: 4.108000 (ms)
+
+Computing with Host CPU...
+
+Comparing GPU and Host CPU results...
+  GPU sum: 16777280.000000
+  CPU sum: 16777294.395033
+  Relative difference: 8.580068E-07 
+```
+
+'''OBS:''' O SLURM realizou uma execução do <tt>simpleMultiGPU</tt> em cada nó (foi solicito 2 nós), e cada execução utilizou '''2 GPUs do nó'''.
+
+
+===Exemplo 3===
 
 Submetendo um job, alocando 2 nós e 1 GPU em cada nó.
 
 Foram solicitadas 4 cores e 32GB de memória para cada GPU alocada.
-
-Esse script utiliza um exemplo cuda, compilado com <tt>openmpi/gnu/4.1.2+cuda-11.2_sequana</tt>
 
 ```
 #!/bin/bash
@@ -614,7 +771,7 @@ cd $SLURM_SUBMIT_DIR
 nvidia-smi
 
 #Configura o executavel
-EXEC=/scratch/app/cuda-samples/cuda-11.2-samples/bin/x86_64/linux/release/cudaOpenMP
+EXEC=/scratch/app/gpu/cuda-samples/12.5/cudaOpenMP
 
 #exibe informações sobre o executável
 /usr/bin/ldd $EXEC
@@ -622,9 +779,164 @@ EXEC=/scratch/app/cuda-samples/cuda-11.2-samples/bin/x86_64/linux/release/cudaOp
 srun $EXEC
 ```
 
+Saída esperada:
+
+```
+sdumont2nd[2038-2039]
+sdumont2nd2038 sdumont2nd2039
+Mon May 26 14:53:25 2025       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 560.35.03              Driver Version: 560.35.03      CUDA Version: 12.6     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          On  |   00000000:9D:00.0 Off |                    0 |
+| N/A   33C    P0             71W /  700W |       1MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI        PID   Type   Process name                              GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+	linux-vdso.so.1 (0x00007ffd063bf000)
+	libgomp.so.1 => /lib64/libgomp.so.1 (0x000014c585f91000)
+	libstdc++.so.6 => /lib64/libstdc++.so.6 (0x000014c585c00000)
+	libm.so.6 => /lib64/libm.so.6 (0x000014c585eb6000)
+	libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x000014c585e9b000)
+	libc.so.6 => /lib64/libc.so.6 (0x000014c585800000)
+	/lib64/ld-linux-x86-64.so.2 (0x000014c585fe5000)
+/scratch/app/gpu/cuda-samples/12.5/cudaOpenMP Starting...
+
+number of host CPUs:	4
+number of CUDA devices:	1
+   0: NVIDIA H100 80GB HBM3
+---------------------------
+CPU thread 0 (of 1) uses CUDA device 0
+---------------------------
+/scratch/app/gpu/cuda-samples/12.5/cudaOpenMP Starting...
+
+number of host CPUs:	4
+number of CUDA devices:	1
+   0: NVIDIA H100 80GB HBM3
+---------------------------
+CPU thread 0 (of 1) uses CUDA device 0
+---------------------------
+```
+
+
 ----
 
-===Exemplo 3 de script - múltiplas execuções===
+===Exemplo 4 de script - múltiplas execuções===
+
+Algumas aplicações não conseguem fazer o uso correto, ou de forma satisfatória, de execução utilizando múltiplas GPUs ao mesmo tempo. 
+
+Dessa forma, visando fazer um bom uso dos recursos alocados (em especial as filas lncc-h100 e lncc-gh200, que possuem alocação exclusiva dos recursos, alocando nós inteiros para a execução do job), é possível realizar múltiplas execuções dentro de um único job, usando como base o descrito [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs#user-content-Mltiplas_execues_simultneas_em_um_nico_job neste item].
+
+Essa filas não possuem o GRES configurado. Dessa forma, não devem utilizar os parâmetros <tt>--gpus</tt>, <tt>--gpus-per-node</tt>, <tt>--gpus-per-socket</tt>, <tt>--gpus-per-task</tt>.
+
+Abaixo um exemplo alocando um nó inteiro e disparando uma execução para cada GPU. 
+
+```
+#!/bin/bash
+#SBATCH --nodes=1            #Numero de Nos
+#SBATCH --tasks-per-node=4   #Numero de Nos
+#SBATCH --cpus-per-task=24   #Numero de Nos
+#SBATCH -p lncc-h100         #Fila (partition) a ser utilizada
+#SBATCH -J multi-exec        #Nome job
+#SBATCH --time=00:10:00
+
+
+#Exibe os nós alocados para o Job
+echo $SLURM_JOB_NODELIST
+nodeset -e $SLURM_JOB_NODELIST
+
+cd $SLURM_SUBMIT_DIR
+
+#Exibe as GPUs disponiveis 
+nvidia-smi
+
+export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
+
+#Configura o primeiro executavel para executar na GPU 0 
+EXEC=/scratch/app/gpu/cuda-samples/12.5/cudaTensorCoreGemm
+export CUDA_VISIBLE_DEVICES=0
+#Realiza a primeira execucao
+$EXEC > out.exec.1.txt 2>&1 &
+
+#Configura o segundo executavel para executar na GPU 1
+EXEC=/scratch/app/gpu/cuda-samples/12.5/cudaOpenMP
+export CUDA_VISIBLE_DEVICES=1
+#Realiza a segunda execucao
+$EXEC > out.exec.2.txt 2>&1 &
+
+#Configura o terceiro executavel para executar na GPU 2
+EXEC=/scratch/app/gpu/cuda-samples/12.5/FDTD3d
+export CUDA_VISIBLE_DEVICES=2
+#Realiza a terceira execucao
+$EXEC > out.exec.3.txt 2>&1 &
+
+#Configura o quarto executavel para executar na GPU 3
+EXEC=/scratch/app/gpu/cuda-samples/12.5/BlackScholes
+export CUDA_VISIBLE_DEVICES=3
+#Realiza a quarta execucao
+$EXEC > out.exec.4.txt 2>&1 &
+
+wait
+```
+
+Também é possível fazer esse tipo de submissão para as filas que possuem o compartilhamento de recursos, conforme abaixo. Nesse caso, [e '''obrigatório''' especificar as GPUs através de um dos parâmetros <tt>--gpus</tt>, <tt>--gpus-per-node</tt>, <tt>--gpus-per-socket</tt>, <tt>--gpus-per-task</tt>:
+
+
+```
+#!/bin/bash
+#SBATCH --nodes=2            #Numero de Nos
+#SBATCH --tasks-per-node=2   #Numero de Nos
+#SBATCH --cpus-per-task=24   #Numero de Nos
+#SBATCH --gpus-per-node=2    #Numero de Nos
+#SBATCH -p lncc-h100_shared  #Fila (partition) a ser utilizada
+#SBATCH -J multi-exec        #Nome job
+#SBATCH --time=00:10:00
+
+
+#Exibe os nós alocados para o Job
+echo $SLURM_JOB_NODELIST
+nodeset -e $SLURM_JOB_NODELIST
+
+cd $SLURM_SUBMIT_DIR
+
+#Exibe as GPUs disponiveis 
+nvidia-smi
+
+export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
+
+#Configura o primeiro executavel
+EXEC=/scratch/app/gpu/cuda-samples/12.5/cudaTensorCoreGemm
+#Realiza a primeira execucao
+srun --nodes=1 --tasks-per-node=1 --gpus-per-node=1 $EXEC > out.exec.1.txt 2>&1 &
+
+#Configura o segundo executavel
+EXEC=/scratch/app/gpu/cuda-samples/12.5/cudaOpenMP
+#Realiza a segunda execucao
+srun --nodes=1 --tasks-per-node=1 --gpus-per-node=1 $EXEC > out.exec.2.txt 2>&1 &
+
+#Configura o terceiro executavel
+EXEC=/scratch/app/gpu/cuda-samples/12.5/FDTD3d
+#Realiza a terceira execucao
+srun --nodes=1 --tasks-per-node=1 --gpus-per-node=1 $EXEC > out.exec.3.txt 2>&1 &
+
+#Configura o quarto executavel
+EXEC=/scratch/app/gpu/cuda-samples/12.5/BlackScholes
+#Realiza a quarta execucao
+srun --nodes=1 --tasks-per-node=1 --gpus-per-node=1 $EXEC > out.exec.4.txt 2>&1 &
+
+wait
+```
 
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs Início]
