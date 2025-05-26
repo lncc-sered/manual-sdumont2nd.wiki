@@ -15,6 +15,35 @@ Todos os exemplos abaixo utilizam 1 nó e 1 GPU.
 == Compilada ==
 
 '''EM ATUALIZAÇÃO'''
+<!-- comentado
+
+Script <tt>sub_lammps_compilado.srm</tt>
+```
+#!/bin/bash
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=24
+#SBATCH --ntasks=24
+#SBATCH --gpus-per-node=1
+#SBATCH -p lncc-h100_dev
+#SBATCH -J lammps+LJ+compilado
+
+# Exibe os nós alocados para o Job
+echo $SLURM_JOB_NODELIST
+nodeset -e $SLURM_JOB_NODELIST
+
+cd $SLURM_SUBMIT_DIR
+
+module load arch_gpu
+module load lammps/2024.8_openmpi-5.0_gnu
+
+# Executável compilado com suporte a GPU
+EXEC=lmp
+
+# Executa o exemplo com aceleração GPU
+srun -n $SLURM_NTASKS $EXEC -sf gpu -in in.lj.txt
+
+
+fim comentado -->
 
 <!-- comentado
 
