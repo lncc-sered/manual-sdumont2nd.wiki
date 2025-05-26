@@ -31,10 +31,11 @@ mpirun -np 12 lmp -sf gpu -pk gpu 2 -in in.script
 mpirun -np 48 -ppn 12 lmp -sf gpu -pk gpu 2 -in in.script
 ```
 Foram adicionadas informações de ajuda ao modulo acessível com o comando abaixo, onde é possível também verificar os alias criados para execução simplificada do lammps e Kokkos em somente uma gpu. 
-Para acessar o modo ajuda do modulo digite o comando abaixo: ou somente module help lammps/2024.8_openmpi-5.0_gnu caso os módulos anteriores já estejam carregados: 
+Para acessar o modo ajuda do modulo digite o comando abaixo: ou somente o comando "module help lammps/2024.8_openmpi-5.0_gnu" caso os módulos anteriores já estejam carregados: 
+
 ```
 module load arch_gpu/current && lammps/2024.8_openmpi-5.0_gnu && module help lammps/2024.8_openmpi-5.0_gnu
-###RESULTADO DO COMANDO###
+### RESULTADO DO COMANDO ###
 ----------------- Module Specific Help for "lammps/2024.8_openmpi-5.0_gnu" -----------------
 
 LAMMPS (Large-scale Atomic/Molecular Massively Parallel Simulator)
@@ -57,6 +58,7 @@ p-one-kokkos executa o comando -> lmp -k on g 1 -sf kk
  
 OBS: A variavel de ambiente OMP_NUM_THREADS nao esta definida por padrao.
      Isso significa que o LAMMPS usara apenas 1 thread OpenMP por processo MPI.
+### FINAL DO RESULTADO DO COMANDO ###
 ```
  
 
