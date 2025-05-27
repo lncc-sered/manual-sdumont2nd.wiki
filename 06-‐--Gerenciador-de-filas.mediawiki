@@ -8,7 +8,9 @@ Para consultar quais filas você possui acesso (e seus respectivos limites), bas
 
 =Limite de recursos em execução=
 
-O limite de jobs em execução é feito através da quantidade total de recursos que um usuário pode ter em execução. 
+O limite de jobs em execução é feito através da quantidade total de recursos que um usuário pode ter em execução. O limite wallclock máximo dos jobs foi reduzido visando reduzir o tempo de espera em fila. '''Recomendamos que todos os usuários implementem mecanismos de checkpoint/restart''' em seus jobs para evitar a perda de dados caso o job seja finalizado antes do previsto.
+
+Recomendamos também que as demandas de trabalho que exijam um tempo superior ao wallclock máximo da fila sejam organizadas em multiplos jobs com dependencia através do parâmetro <tt>--dependency</tt> do SLURM. [https://github.com/lncc-sered/manual-sdumont2nd/wiki/06-%E2%80%90--Gerenciador-de-filas Exemplo de submissão de jobs com dependência]
 
 ==Projetos SINAPAD/LNCC e Parceiros/ICTs==
 
