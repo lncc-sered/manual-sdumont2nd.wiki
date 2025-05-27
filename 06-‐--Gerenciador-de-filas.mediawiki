@@ -177,7 +177,7 @@ Para balancear o tempo de 24 horas, mais curto em relação ao SDumont1, a quant
 
 ==Filas compartilhadas==
 
-Todas as filas presentadas acima permitem o compartilhamento dos recursos (nós) por dois ou mais jobs.
+Todas as filas apresentadas acima permitem o compartilhamento dos recursos (nós) por dois ou mais jobs.
 
 Para alocar uma ou mais GPUs, é obrigatório especificar a quantidade de aceleradores (parâmetros <tt>--gpus</tt>, <tt>--gpus-per-node</tt>, <tt>--gpus-per-socket</tt>, <tt>--gpus-per-task</tt>). Caso não seja informada a quantidade de GPU's, o job não entrará em execução e ficará pendente em fila com a REASON QOSMinGRES.
 
