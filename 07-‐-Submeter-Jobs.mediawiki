@@ -936,14 +936,12 @@ wait
 ==Jobs com dependência==
 O parâmetro --dependecy (-d) permite adiar o início do job até que a dependência especificada seja satisfeita.
 
- sbatch --dependency=<type:job_id[:job_id][,type:job_id[:job_id]]> ...
-
 Tipos de dependências:
-* after:jobid[:jobid...] 	job pode iniciar depois que os jobs especificados tiverem começado.
-* afterany:jobid[:jobid...] 	job pode iniciar após o termino dos jobs especificados independente do status da conclusão.
-* afternotok:jobid[:jobid...] 	job pode iniciar depois que os jobs especificados falharem
-* afterok:jobid[:jobid...] 	job pode iniciar somente se os jobs especificados forem finalizados sem erros.
-* singleton 	                job pode começar a ser executado após o término de todos os jobs iniciados anteriormente
+ after:jobid[:jobid...] 	job pode iniciar depois que os jobs especificados tiverem começado.
+ afterany:jobid[:jobid...] 	job pode iniciar após o termino dos jobs especificados independente do status da conclusão.
+ afternotok:jobid[:jobid...] 	job pode iniciar depois que os jobs especificados falharem
+ afterok:jobid[:jobid...] 	job pode iniciar somente se os jobs especificados forem finalizados sem erros.
+ singleton 	                job pode começar a ser executado após o término de todos os jobs iniciados anteriormente
 
 A dependência entre os jobs poderá ser configurada para qualquer tipo de submissão via sbatch. Como a dependencia entre os jobs necessita indicar explicitamente o JOBID, você poderá incluir o parâmetro -d ou --dependency no momento que executar o comando sbatch.
 
