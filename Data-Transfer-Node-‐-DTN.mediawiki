@@ -47,6 +47,11 @@ O sistema de arquivos Lustre do SDumont2nd está montado no diretório /mnt/sdum
 =Transferindo dados do SDumont para o SDumont2nd=
 O desempenho para transferência de um único arquivo é muito superior em relação a transferir diretórios com muitos arquivos e subdiretório, podendo ser na ordem de 100x mais rápido. Sempre que possível, crie um arquivo tar do diretório de origem, não é necessário compactar, transfira o arquivo para o SDumont2nd e desempacote no destino. 
 
+'''IMPORTANTE'''
+
+Certifique-se de que existe quota suficiente para criar o arquivo tar antes de iniciar o comando. Siga os passos abaixo para verificar a quota do seu projeto:
+<tt>lfs quota -hg PROJETO /scratch</tt>
+
 Exemplo de criação do arquivo tar:
 
  $ tar cf meu-arquivo.tar  /path/para/diretorio 
