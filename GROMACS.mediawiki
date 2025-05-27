@@ -66,6 +66,14 @@ Para esse exemplo, o desempenho obtido em nossos testes foi:
 
 === Arquitetura APU MI300A ===
 
+O suporte ao GROMACS nas arquiteturas APU MI300A é implementada atavés do HIP do ROCm, conforme mencionado na documentação oficial:
+
+<blockquote>
+HIP is the AMD interoperability layer for the ROCm toolkit used to target AMD devices.
+
+Available from GROMACS 2025, supports only main non-bonded kernels. There is only limited support for using HIP as the device backend for AMD devices, with only NBNxM kernels offload being available.
+</blockquote>
+
 Script <tt>sub_gromacs_compilado_h100.srm</tt>
 
 ```
@@ -107,7 +115,10 @@ srun $EXEC mdrun -ntomp $SLURM_CPUS_PER_TASK  -v -s topol.tpr -deffnm stmv  -nst
 Para esse exemplo, o desempenho obtido em nossos testes foi:
 
 ```
-<todo></todo>
+               Core t (s)   Wall t (s)        (%)
+       Time:     4183.845      174.383     2399.2
+                 (ns/day)    (hour/ns)
+Performance:        9.910        2.422
 ```
 
 ----
