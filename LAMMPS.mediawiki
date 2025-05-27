@@ -8,14 +8,14 @@ Baixar o arquivo de entrada:
 
  cd $SCRATCH
  wget https://www.lammps.org/inputs/in.lj.txt
- cd HEAT
 
 Todos os exemplos abaixo utilizam 1 nó e 1 GPU.
 
 == Compilada ==
-'''EM ATUALIZAÇÃO'''
 
 Referência, lista de versões e documentação para LAMMPS GPU disponíveis para em: https://docs.lammps.org/Speed_gpu.html
+
+=== Arquitetura GPU H100 ===
 
 Versão do exemplo: 29Ago2024
 
@@ -92,17 +92,25 @@ srun -n $SLURM_NTASKS $EXEC -sf gpu -in in.lj.txt
 ```
 
 
-<!-- comentado
 
-Script <tt>sub_lammps_compilado.srm</tt>
+
+=== Arquitetura APU MI300A ===
+
+O suporte à GPU dessa arquitetura é implementada apenas através do [https://docs.lammps.org/Speed_kokkos.html Kokkos] como pacote de aceleração. Na documentação oficial há a seguinte nota:
+
+<blockquote>
+When using a GPU, you will achieve the best performance if your input script does not use fix or compute styles which are not yet Kokkos-enabled. This allows data to stay on the GPU for multiple timesteps, without being copied back to the host CPU. Invoking a non-Kokkos fix or compute, or performing I/O for thermo or dump output will cause data to be copied back to the CPU incurring a performance penalty.</blockquote>
+
+Script <tt>sub_lammps_compilado_mi300a.srm</tt>:
+
 ```
-#!/bin/bash
 #SBATCH --nodes=1
-#SBATCH --ntasks-per-node=24
-#SBATCH --ntasks=24
+#SBATCH --ntasks-per-node=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=24
 #SBATCH --gpus-per-node=1
-#SBATCH -p lncc-h100_dev
-#SBATCH -J lammps+LJ+compilado
+#SBATCH -p lncc-mi300a_dev
+#SBATCH -J lammps+HEAT+compilado
 
 #Exibe os nos alocados para o Job
 echo $SLURM_JOB_NODELIST
@@ -110,17 +118,25 @@ nodeset -e $SLURM_JOB_NODELIST
 
 cd $SLURM_SUBMIT_DIR
 
-module load arch_gpu
-module load lammps/2024.8_openmpi-5.0.7_gnu
+#Carrega o modulo do lammps
+module load arch_apu_amd
+module load lammps/27Jun2024_openmpi-4.1_amd
+
 
 #Configura o executavel
-EXEC=$(which lmp_mpi)
+EXEC=$(which lmp)
 
+export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
+export OMP_PROC_BIND=spread
+export OMP_PLACES=threads
 
-srun -n $SLURM_NTASKS $EXEC -sf gpu  -in  in.lj.txt
+#configura a quantidade de gpus disponiveis
+gpu_count=${1:-$(amd-smi list | grep GPU | wc -l)}
+
+ldd $EXEC
+
+#srun $EXEC -k on g 1 ${gpu_count} $SLURM_CPUS_PER_TASK -sf kk -in in.lj.txt -nocite -log log.lammps
 ```
-fim comentado -->
-
 
 ----
 == NVidia Container ==
@@ -131,7 +147,7 @@ Lista de versões (tags) disponíveis em: https://catalog.ngc.nvidia.com/orgs/hp
 
 Versão do exemplo: 15Jun2023
 
-'''ATENÇÃO:''' Os Containers fornecidos pela NVidia implementam apens o [https://docs.lammps.org/Speed_kokkos.html Kokkos] como pacote de aceleração para utilizar GPUs. Na documentação oficial há a seguinte nota:
+'''ATENÇÃO:''' Os Containers fornecidos pela NVidia implementam apenas o [https://docs.lammps.org/Speed_kokkos.html Kokkos] como pacote de aceleração para utilizar GPUs. Na documentação oficial há a seguinte nota:
 
 <blockquote>
 When using a GPU, you will achieve the best performance if your input script does not use fix or compute styles which are not yet Kokkos-enabled. This allows data to stay on the GPU for multiple timesteps, without being copied back to the host CPU. Invoking a non-Kokkos fix or compute, or performing I/O for thermo or dump output will cause data to be copied back to the CPU incurring a performance penalty.</blockquote>
@@ -139,6 +155,8 @@ When using a GPU, you will achieve the best performance if your input script doe
 As imagens dos container disponíveis no catálogo da NVidia e compatíveis com o SDumont2nd já está presentes dentro do sistema de armazenamento, não sendo necessário o Download.
 
 Os módulos disponíveis, conforme exemplos abaixo, configuram a variável de ambiente <tt>$LAMMPS_IMAGE</tt> com o caminho correto da imagem, visando facilitar a utilização do script. 
+
+Baixar o 
 
 === Arquitetura GPU H100 ===
 
@@ -200,7 +218,4 @@ gpu_count=${1:-$(nvidia-smi --list-gpus | wc -l)}
 export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd $LAMMPS_IMAGE"
 srun --mpi=pmi2 $SINGULARITY lmp -k on g 1 -sf kk -pk kokkos cuda/aware on neigh full comm device binsize 2.8 -in  in.lj.txt
 ```
-----
-
-[https://github.com/lncc-sered/manual-sdumont2nd/wiki/07.01-%E2%80%90-Jobs-para-aplica%C3%A7%C3%B5es-conhecidas Início]
 ----
