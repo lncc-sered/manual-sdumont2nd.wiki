@@ -9,7 +9,7 @@ Existem 4 nós de login disponíveis para acesso ao SDumont2nd, conforme detalha
 
 Não é permitido a execução de aplicações nos nós de login (sdumont2nd[4-7]). Os processos em execução contínua, nesses nós, possuem um tempo limite de 30 minutos.
 
-==Projetos SINAPAD PREMIUM==
+==Projetos SINAPAD PREMIUM, Parceiros PETROBRAS e ICTs==
 '''login.sdumont2nd.lncc.br'''
 Hostname do balanceador de carga para acesso ao SDumont2nd. Os usuários de projetos SINAPAD PREMIUM devem utilizar esse nome para acesso ao supercomputador.
 
@@ -21,20 +21,16 @@ Após concluir a conexão o usuário será direcionado para um dos dois nós de 
 
 O acesso também poderá ser feito diretamente para o nó de login desejado, entretanto, em casos de manutenções programadas um dos nós de login poderá estar offline sem prévio aviso. Recomendamos sempre utilizar o nome login.sdumont2nd.lncc.br.
 
-==Projetos de Parceiros PETROBRAS e ICTs==
-'''146.134.176.8 - sdumont2nd7 - não possui nome FQDN'''
-
- ssh login.name@146.134.176.8
-
-Ou acessar o balanceador de carga e depois saltar para o nó sdumont2nd7. O nome sdumont2nd7 está registrado somente no ambiente do SDumont2nd.
- ssh login.name@login.sdumont2nd.lncc.br
- ssh login.name@sdumont2nd7
 
 ==Projetos PETROBRAS==
 '''146.134.176.7 - sdumont2nd6 - não possui nome FQDN'''
 
- ssh login.name@146.134.176.7
+'''146.134.176.8 - sdumont2nd7 - não possui nome FQDN'''
 
-Ou acessar o balanceador de carga e depois saltar para o nó sdumont2nd7. O nome sdumont2nd7 está registrado somente no ambiente do SDumont2nd.
+ ssh login.name@146.134.176.7
+ ssh login.name@146.134.176.8
+
+Ou acessar o balanceador de carga e depois saltar para um dos nós de login exclusivos. Os nomes sdumont2nd6 e sdumont2nd7 estão registrados somente no ambiente do SDumont2nd.
+
  ssh login.name@login.sdumont2nd.lncc.br
  ssh login.name@sdumont2nd7
