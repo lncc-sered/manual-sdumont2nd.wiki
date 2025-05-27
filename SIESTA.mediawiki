@@ -89,10 +89,13 @@ srun -n $SLURM_NTASKS $EXEC < $INPUT > $OUTPUT
 srun mpirun -np 4  $SLURM_NTASKS $EXEC < $INPUT > $OUTPUT
 ```
 
-Após executar o comando siesta o programa ira executar a simulação e criar os seguintes arquivos dentro da pasta de execução:
+===🗂️ Arquivos principais da saída do SIESTA===
+Após executar o comando siesta o programa ira executar a simulação e criar os seguintes arquivos dentro da pasta de execução. 
+
+Abaixo temos 3 tabelas explicativas dos arquivos que serão visto em sua pasta de teste de simulação do metano (CH₄):
 
 {| class="wikitable"
-! Arquivo !! Descrição
+! Arquivo !! Descrição Tabela 1
 |-
 | ch4.out || Saída padrão do SIESTA (tudo que foi impresso na tela). Contém informações de energia total, convergência SCF, forças, etc. É o arquivo mais importante da execução.
 |-
@@ -112,7 +115,42 @@ Após executar o comando siesta o programa ira executar a simulação e criar os
 |-
 | ch4.STRUCT_OUT || Estrutura final otimizada (com coordenadas). Formato similar ao de entrada.
 |}
+* TABELA 1 Arquivos principais da saída
 
+     🧪 Pseudopotenciais e orbitais
+
+{| class="wikitable"
+! Arquivo !! Descrição Tabela 2
+|-
+| C.psml, H.psml || Pseudopotenciais PSML usados para carbono "C" e hidrogênio "H".
+|-
+| C.ion, H.ion || Pseudopotenciais convertidos internamente pelo SIESTA.
+|-
+| C.ion.nc, H.ion.nc || Versões NetCDF dos pseudopotenciais convertidos.
+|-
+| C.ion.xml, H.ion.xml || Metadados (informações sobre os dados) dos pseudopotenciais convertidos.
+|}
+
+⚙️ Arquivos internos e de controle
+{| class="wikitable"
+! Arquivo !! Descrição
+|-
+| INPUT_TMP.XXXXX || Arquivo temporário de entrada usado na execução.
+|-
+| OUTVARS.yml || Todas as variáveis internas da simulação no formato YAML (útil para análise com scripts).
+|-
+| fdf.YYYYMMDDTHHMMSS.log || Log do parser do arquivo .fdf.
+|-
+| MESSAGES || Mensagens gerais de log (inclusive erros).
+|-
+| CLOCK || Tempo de execução por etapa da simulação. Útil para benchmarking (analise de performance).
+|-
+| PARALLEL_DIST || Distribuição paralela das tarefas (relevante para execuções MPI).
+|-
+| BASIS_ENTHALPY, BASIS_HARRIS_ENTHALPY || Informações sobre energias associadas à base utilizada.
+|-
+| ch4.bib || Arquivo de referências citáveis com base nos métodos e dados usados (útil para publicações).
+|}
 
 
 Observações:
