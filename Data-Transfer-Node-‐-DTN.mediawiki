@@ -76,13 +76,13 @@ Para realizar a cópia de arquivos utilize o comando <tt>cp -av</tt> e para cóp
 
 Os exemplos abaixo demonstram a cópia arquivo dados-sd1.tar do SDumont para o SDumont2nd no contexto dos tipos de projetos existentes.
 
-Projetos LNCC 
+'''Projetos LNCC'''
  $ cp -av /scratch/PROJETO/LOGIN/dados-sd1.tar  /mnt/sdumont2/scratch/PROJETO/LOGIN 
 
-Projetos de ICTs 
+'''Projetos de ICTs'''
  $ cp -av /petrobr/parceirosbr/PROJETO/home/LOGIN/dados-sd1   /mnt/sdumont2/petrobr/parceirosbr/PROJETO/home/LOGIN 
 
-Projetos Petrobras 
+'''Projetos Petrobras'''
  $ cp -av /petrobr/home/LOGIN/dados-sd1   /mnt/sdumont2/petrobr/home/LOGIN
 
 =IMPORTANTE=
