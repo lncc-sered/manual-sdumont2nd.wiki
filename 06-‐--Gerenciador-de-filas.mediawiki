@@ -12,15 +12,22 @@ O limite de jobs em execução é feito através da quantidade total de recursos
 
 ==Projetos SINAPAD/LNCC e Parceiros/ICTs==
 
-* Nós CPU GENOA, GPU H100 e GPU GH200: recursos relativos à '''2 nós inteiros'''. 
+'''Nós CPU GENOA, GPU H100 e GPU GH200'''
+
+Total de recursos alocáveis: recursos relativos à '''2 nós inteiros'''
 
 Ex: um usuário pode, contanto que haja recursos disponíveis, ter até 8 jobs em execução (cada utilizando 1 GPU, que pode ser em 8 nós diferentes), 2 jobs (cada utilizando 4 GPUs) ou 1 job (utilizando as 8 gpus de dois nós). OBS: o mesmo é válido para a quantidade de CPUs (cores).
 
-* Nós MI300A: recursos relativos à '''1 nó inteiro'''. 
+
+'''Nós MI300A'''
+
+Total de recursos alocáveis: recursos relativos à '''1 nó inteiro'''. 
 
 Ex: um usuário pode, contanto que haja recursos disponíveis, ter até 2 jobs em execução (cada utilizando 1 GPU, que pode ser em 2 nós diferentes), 1 job (utilizando as 2 gpus do nó). OBS: o mesmo é válido para a quantidade de CPUs (cores).
 
-* Nós ARM: recursos relativos à '''1 job''' e '''1 nó'''.
+
+'''Nós ARM'''
+Total de recursos alocáveis: '''1 job''' e '''1 nó'''.
 
 Dessa forma, o limite máximo de jobs em execução fica restrito à quantidade de recursos que um usuário pode utilizar. Após alocar estes recursos (ter jobs em execução), os outros jobs submetidos, solicitando para utilizar recursos além do limite permitido, ficarão presos na fila com o motivo indicando QOS (<tt>QOSMaxCpuPerNode</tt>, <tt>QOSMaxGRESPerUser</tt>, etc).
 
