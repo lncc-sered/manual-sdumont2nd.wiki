@@ -32,7 +32,7 @@ Versão: 1.0
 |EM CONSTRUÇÃO
 |-
 |LAMMPS
-|GPU H100 e GPU GH200
+| GPU H100, GPU GH200 e APU MI300A 
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/LAMMPS Exemplos]
 |-
 |NAMD (NAnoscale Molecular Dynamics)
