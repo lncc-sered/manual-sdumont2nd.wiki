@@ -58,11 +58,11 @@ Certifique-se de que existe quota suficiente para criar o arquivo tar antes de i
      Filesystem    used   quota   limit   grace   files   quota   limit   grace
       /scratch/    36.45G    0k   1.50T       -      81       0       0       -
  
- Quota do projeto no Lustr do SDumont2nd:
+ Quota do projeto no Lustre do SDumont2nd:
  $ lfs quota -hg PROJETO /mnt/sdumont2/scratch
  Disk quotas for grp PROJETO (gid NNN):
-     Filesystem    used   quota   limit   grace   files   quota   limit   grace
-      /scratch/     68k      0k   1.50T       -      10       0       0       -
+     Filesystem               used   quota   limit   grace   files   quota   limit   grace
+      /mnt/sdumont2/scratch/   68k      0k   1.50T       -      10       0       0       -
 ```
 
 No exemplo acima existe ~1,1T de espaço disponível em /scratch para gerar o arquivo tar e também existe espaço suficiente no storage do SDumont2nd para transferir o e extrair o arquivo.
