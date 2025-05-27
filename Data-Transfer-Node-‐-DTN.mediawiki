@@ -51,11 +51,19 @@ O desempenho para transferência de um único arquivo é muito superior em rela�
 
 Certifique-se de que existe quota suficiente para criar o arquivo tar antes de iniciar o comando. Siga os passos abaixo para verificar a quota do seu projeto:
 
-Quota do projeto no SDumont:
- lfs quota -hg PROJETO /scratch
-
-Quota do projeto no SDumont2nd:
- lfs quota -hg PROJETO /mnt/sdumont2/scratch
+ Quota do projeto no Lustre do SDumont:
+ $ lfs quota -hg PROJETO /scratch
+ Disk quotas for grp PROJETO (gid NNN):
+     Filesystem    used   quota   limit   grace   files   quota   limit   grace
+      /scratch/    36.45G    0k   1.50T       -      81       0       0       -
+ 
+ Quota do projeto no Lustr do SDumont2nd:
+ $ lfs quota -hg PROJETO /mnt/sdumont2/scratch
+ Disk quotas for grp PROJETO (gid NNN):
+     Filesystem    used   quota   limit   grace   files   quota   limit   grace
+      /scratch/     68k      0k   1.50T       -      10       0       0       -
+ 
+ No exemplo acima existe ~1,1T de espaço disponível em /scratch para gerar o arquivo tar e também existe espaço suficiente no storage do SDumont2nd para transferir o e extrair o arquivo.
 
 
 Exemplo de criação do arquivo tar:
