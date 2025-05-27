@@ -104,6 +104,7 @@ When using a GPU, you will achieve the best performance if your input script doe
 Script <tt>sub_lammps_compilado_mi300a.srm</tt>:
 
 ```
+#!/bin/bash
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --ntasks=1
@@ -130,12 +131,12 @@ export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 export OMP_PROC_BIND=spread
 export OMP_PLACES=threads
 
+ldd $EXEC
+
 #configura a quantidade de gpus disponiveis
 gpu_count=${1:-$(amd-smi list | grep GPU | wc -l)}
 
-ldd $EXEC
-
-srun $EXEC -k on g ${gpu_count} t $SLURM_CPUS_PER_TASK -sf kk -in in.lj.txt -nocite -log log.lammps
+srun --mpi=pmi2 $EXEC -k on g ${gpu_count} t $SLURM_CPUS_PER_TASK -sf kk -pk kokkos gpu/aware on neigh full comm device binsize 2.8 -in  in.lj.txt
 ```
 
 ----
