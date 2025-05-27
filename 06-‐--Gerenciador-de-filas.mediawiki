@@ -27,6 +27,7 @@ Ex: um usuário pode, contanto que haja recursos disponíveis, ter até 2 jobs e
 
 
 '''Nós ARM'''
+
 Total de recursos alocáveis: '''1 job''' e '''1 nó'''.
 
 Dessa forma, o limite máximo de jobs em execução fica restrito à quantidade de recursos que um usuário pode utilizar. Após alocar estes recursos (ter jobs em execução), os outros jobs submetidos, solicitando para utilizar recursos além do limite permitido, ficarão presos na fila com o motivo indicando QOS (<tt>QOSMaxCpuPerNode</tt>, <tt>QOSMaxGRESPerUser</tt>, etc).
