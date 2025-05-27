@@ -6,16 +6,31 @@
 Documentação da versão 5.2.2 e tutoriais disponíveis em:
 [https://docs.siesta-project.org/projects/siesta/en/5.2/tutorials/index.html Tutoriais Oficiais SIESTA 5.2.2]
 
+Tutorial utilizado: "[https://docs.siesta-project.org/projects/siesta/en/latest/tutorials/basic/first-encounter/index.html First Encounter]"
+
 Testes utilizando os exemplos disponíveis no tutorial oficial do SIESTA:
-[https://raw.githubusercontent.com/siesta-project/tutorials/master/QuantumTransport/08-Graphene/graphene.fdf Graphene Example]
-(recomenda-se executar primeiro o exemplo de grafeno para validação)
+"[https://docs.siesta-project.org/projects/siesta/en/latest/tutorials/basic/first-encounter/index.html First Encounter]"
+(recomenda-se executar primeiro o exemplo da simulação do metano (CH₄) validação)
 
 Baixar o exemplo e preparar diretório de execução:
 
 ```
 mkdir tutorial-siesta
 cd tutorial-siesta
-wget https://raw.githubusercontent.com/siesta-project/tutorials/master/QuantumTransport/08-Graphene/graphene.fdf
+wget https://docs.siesta-project.org/projects/siesta/en/latest/_downloads/3464afe3f42797391af6e111a8236ed6/C.psml
+wget https://docs.siesta-project.org/projects/siesta/en/latest/_downloads/5fa9d566d83ab853fd44ad4ddbe50301/H.psml
+wget https://docs.siesta-project.org/projects/siesta/en/latest/_downloads/2f652982c8b59f848fbf0c63b6f9a2c8/ch4.fdf
+```
+
+Ou copie o arquivo "C.psml", "H.psml" e "ch4.fdf" que estão disponível no caminho "/scratch/app/anaconda_module/envs/siesta_5.2.2_openmpi/Tutorial" para sua pasta de execução do teste com os comando abaixo:
+
+```
+mkdir tutorial-siesta
+cd tutorial-siesta
+cp /scratch/app/anaconda_module/envs/siesta_5.2.2_openmpi/Tutorial/C.psml .
+cp /scratch/app/anaconda_module/envs/siesta_5.2.2_openmpi/Tutorial/H.psml .
+cp /scratch/app/anaconda_module/envs/siesta_5.2.2_openmpi/Tutorial/ch4.fdf .
+ 
 ```
 
 Todos os exemplos abaixo utilizam 1 nó e apenas CPU.
@@ -39,10 +54,11 @@ Exemplos de uso com MPI:
 
 ```
 # Execução em serial
-siesta < graphene.fdf > graphene.out
+siesta < ch4.fdf > ch4.out
 
 # Execução paralela em 4 tarefas MPI (utilizando OpenMPI)
-mpirun -np 4 siesta < graphene.fdf > graphene.out
+mpirun -np 12 siesta < ch4.fdf > ch4.out
+
 ```
 
 Para sua comodidade, o exemplo abaixo mostra um script SLURM para execução paralela com SIESTA em CPU modificando somente as variáveis "INPUT" e "OUTPUT" é possível executar o script sem modificar a última linha, facilitando a execução do programa em larga escala. 
@@ -72,6 +88,37 @@ srun -n $SLURM_NTASKS $EXEC < $INPUT > $OUTPUT
 # Substitua as variáveis de execução pelo comando explicito abaixo:
 srun mpirun -np 4  $SLURM_NTASKS $EXEC < $INPUT > $OUTPUT
 ```
+
+Após executar o comando siesta o programa ira executar a simulação e criar os seguintes arquivos dentro da pasta de execução:
+
+{| class="wikitable"
+! Arquivo !! Descrição
+|-
+| ch4.out || Saída padrão do SIESTA (tudo que foi impresso na tela). Contém informações de energia total, convergência SCF, forças, etc. É o arquivo mais importante da execução.
+|-
+| ch4.EIG || Contém os autovalores dos orbitais moleculares (níveis de energia). Útil para análise eletrônica.
+|-
+| ch4.XV || Posições finais dos átomos (coordenadas) e velocidades. Pode ser usado como ponto de partida para outra simulação.
+|-
+| ch4.FA || Contém as forças sobre cada átomo. Útil para análises de relaxação e dinâmica.
+|-
+| ch4.BONDS, ch4.BONDS_FINAL || Informações sobre ligações químicas identificadas automaticamente.
+|-
+| ch4.ORB_INDX || Índices dos orbitais utilizados por átomo. Informação interna para análises específicas.
+|-
+| ch4.DM || Matriz de densidade (Density Matrix). Útil para cálculos posteriores como projeções ou análise da densidade eletrônica.
+|-
+| ch4.HSX || Arquivo binário intermediário com estrutura e matriz hamiltoniana. Pode ser usado por programas como transiesta.
+|-
+| ch4.STRUCT_OUT || Estrutura final otimizada (com coordenadas). Formato similar ao de entrada.
+|}
+
+
+
+Observações:
+Os pseudopotenciais usados estão no formato PSML (C.psml, H.psml).
+
+Para usar outros exemplos, consulte os demais tutoriais oficiais: https://docs.siesta-project.org/projects/siesta/en/latest/tutorials/index.html
 
 O comando module help recebera atualizações 
 
