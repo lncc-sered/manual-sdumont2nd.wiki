@@ -50,7 +50,13 @@ O desempenho para transferência de um único arquivo é muito superior em rela�
 '''IMPORTANTE'''
 
 Certifique-se de que existe quota suficiente para criar o arquivo tar antes de iniciar o comando. Siga os passos abaixo para verificar a quota do seu projeto:
-<tt>lfs quota -hg PROJETO /scratch</tt>
+
+Quota do projeto no SDumont:
+ lfs quota -hg PROJETO /scratch
+
+Quota do projeto no SDumont2nd:
+ lfs quota -hg PROJETO /mnt/sdumont2/scratch
+
 
 Exemplo de criação do arquivo tar:
 
