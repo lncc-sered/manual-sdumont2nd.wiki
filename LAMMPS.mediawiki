@@ -185,7 +185,7 @@ module load lammps/15Jun2023_nv_container
 gpu_count=${1:-$(nvidia-smi --list-gpus | wc -l)}
 
 export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd $LAMMPS_IMAGE"
-srun --mpi=pmi2 $SINGULARITY lmp -k on g 1 -sf kk -pk kokkos cuda/aware on neigh full comm device binsize 2.8 -in  in.lj.txt
+srun --mpi=pmi2 $SINGULARITY lmp -k on g ${gpu_count} -sf kk -pk kokkos cuda/aware on neigh full comm device binsize 2.8 -in  in.lj.txt
 ```
 ----
 
@@ -216,6 +216,6 @@ module load lammps/15Jun2023_nv_container
 gpu_count=${1:-$(nvidia-smi --list-gpus | wc -l)}
 
 export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd $LAMMPS_IMAGE"
-srun --mpi=pmi2 $SINGULARITY lmp -k on g 1 -sf kk -pk kokkos cuda/aware on neigh full comm device binsize 2.8 -in  in.lj.txt
+srun --mpi=pmi2 $SINGULARITY lmp -k on g ${gpu_count} -sf kk -pk kokkos cuda/aware on neigh full comm device binsize 2.8 -in  in.lj.txt
 ```
 ----
