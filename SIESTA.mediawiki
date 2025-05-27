@@ -136,7 +136,7 @@ Abaixo temos 3 tabelas explicativas dos arquivos que serão visto em sua pasta d
 | C.ion.xml, H.ion.xml || Metadados (informações sobre os dados) dos pseudopotenciais convertidos.
 |}
 
-====⚙️ Arquivos internos e de controle====
+====⚙️ Tabela 3 - Arquivos internos e de controle====
 {| class="wikitable"
 ! Arquivo !! Descrição
 |-
@@ -163,7 +163,11 @@ Os pseudopotenciais usados estão no formato PSML (C.psml, H.psml).
 
 Para usar outros exemplos, consulte os demais tutoriais oficiais: https://docs.siesta-project.org/projects/siesta/en/latest/tutorials/index.html
 
-O comando module help recebera atualizações 
+Um resumo deste tutorial está disponível também no modo ajuda interno do módulo. No terminal e com o módulo do siesta carregado digite o comando abaixo:
+
+``` 
+module help siesta/5.2_openmpi-5.0 
+```
 
 <!-- 
 
