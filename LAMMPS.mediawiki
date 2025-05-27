@@ -135,7 +135,7 @@ gpu_count=${1:-$(amd-smi list | grep GPU | wc -l)}
 
 ldd $EXEC
 
-#srun $EXEC -k on g 1 ${gpu_count} $SLURM_CPUS_PER_TASK -sf kk -in in.lj.txt -nocite -log log.lammps
+srun $EXEC -k on g 1 ${gpu_count} $SLURM_CPUS_PER_TASK -sf kk -in in.lj.txt -nocite -log log.lammps
 ```
 
 ----
