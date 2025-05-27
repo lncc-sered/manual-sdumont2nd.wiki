@@ -113,7 +113,7 @@ Uma das fases de liberação do SDumont2nd foi o período chamado de "Early Acce
 
 <!--As análises obtidas desses projetos foi de que... -->
 
-O tempo máximo de execução '''(Wallclock) de 24 horas''', adotado para fase operacional do SDumont levou em consideração as análises obtidas durante o "Early Access" e também foi baseadas em levantamentos feitos junto a centros europeus de propósito e capacidade semelhante ao SDumont (em particular, no que concerne àqueles intensamente apoiados em GPUs). 
+O tempo máximo de execução '''(Wallclock) de 24 horas''', adotado para fase operacional do SDumont levou em consideração as análises obtidas durante o "Early Access" e também foi baseada em levantamentos feitos junto a centros europeus de propósito e capacidade semelhante ao SDumont (em particular, no que concerne àqueles intensamente apoiados em GPUs). 
 
 Para balancear o tempo de 24 horas, mais curto em relação ao SDumont1, a quantidade de jobs que podem ser submetidos aumentou para 30. É fortemente recomendado o uso de checkpoint como forma de viabilizar simulações e treinamentos que necessitem de tempos de execução mais longos.
 
@@ -184,7 +184,7 @@ Uma das fases de liberação do SDumont2nd foi o período chamado de "Early Acce
 
 <!--As análises obtidas desses projetos foi de que... -->
 
-O tempo máximo de execução '''(Wallclock) de 24 horas''', adotado para fase operacional do SDumont levou em consideração as análises obtidas durante o "Early Access" e também foi baseadas em levantamentos feitos junto a centros europeus de propósito e capacidade semelhante ao SDumont (em particular, no que concerne àqueles intensamente apoiados em GPUs). 
+O tempo máximo de execução '''(Wallclock) de 24 horas''', adotado para fase operacional do SDumont levou em consideração as análises obtidas durante o "Early Access" e também foi baseada em levantamentos feitos junto a centros europeus de propósito e capacidade semelhante ao SDumont (em particular, no que concerne àqueles intensamente apoiados em GPUs). 
 
 Para balancear o tempo de 24 horas, mais curto em relação ao SDumont1, a quantidade de jobs que podem ser submetidos aumentou para 30. É fortemente recomendado o uso de checkpoint como forma de viabilizar simulações e treinamentos que necessitem de tempos de execução mais longos.
 
