@@ -13,7 +13,7 @@ Versão: 1.0
 |-
 |AMBER/AMBERTOOLS
 |
-|EM CONSTRUÇÃO
+|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/AMBER Exemplos]
 |-
 |CP2K
 |GPU H100 e GPU GH200
