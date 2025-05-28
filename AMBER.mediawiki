@@ -1,4 +1,4 @@
-=AMBER & AmberTools=
+=AMBER24 & AmberTools25=
 
 '''EM CONSTRUÇÃO'''
 
@@ -6,7 +6,9 @@
 Documentação e tutoriais oficiais:
 [https://ambermd.org/tutorials/ Amber Tutorials]
 
-Recomenda-se começar pelo tutorial “[https://ambermd.org/tutorials/basic/tutorial0/index.php Tutorial 0 - Introduction to LEaP]” e os tutoriais “[https://ambermd.org/tutorials/basic/ Amber Basic Tutorials]”.
+Recomenda-se começar pelo tutorial “[https://ambermd.org/tutorials/basic/tutorial0/index.php Tutorial 0 - Introduction to LEaP]” e os tutoriais “[https://ambermd.org/tutorials/basic/ Amber Basic Tutorials]”. 
+
+Abaixo temos a instalação ######
 
 Versão utilizada neste cluster: AmberTools 25 + Amber 24
 
@@ -16,4 +18,197 @@ Instalação do Amber 24 (com pmemd e AmberTools 25) localizada em:
 ```
 /scratch/app/gpu/amber/24/
 ```
-Carregamento via módulo de ambiente:
+===Carregamento via módulo de ambiente:===
+Utilize os comando abaixo para carregar e visualizar todos os módulos compatíveis com GPUs: 
+```
+module load arch_gpu/current 
+module avail 
+
+---------------------------- /scratch/app/modulefiles_extra/gpu ----------------------------
+                                                 gromacs/2024.5_openmpi-4.1_gnu        (D)
+   amber/amber24+ambertools25             (D)    lammps/3Nov2022_nv_container
+   cp2k/9.1_nv_container                         lammps/15Jun2023_nv_container
+   cp2k/2023.1_nv_container                      lammps/2024.8_openmpi-5.0_gnu         (D)
+   cp2k/2023.2_nv_container                      namd/2.13-multinode_nv_container
+   cp2k/2025.1_openmpi-5.0.6              (D)    namd/2.13-singlenode_nv_container
+   cuda/11.8                                     namd/3.0_nv_container
+   cuda/12.2                                     namd/3.0.1_multicore_cuda             (D)
+   cuda/12.9                              (D)    quantum-espresso/7.3_nv_container
+   fftw/3.3_nvhpc                                quantum-espresso/7.4                  (D)
+   gromacs/2022.1_nv_container                   tensorflow/23.12-tf2-py3_nv_container
+   gromacs/2022.3_nv_container                   tensorflow/24.12-tf2-py3_nv_container
+   gromacs/2023.2_nv_container                   tensorflow/25.02-tf2-py3_nv_container (D)
+
+
+```
+
+===📦 Preparação dos Arquivos com AmberTools (CPU)===
+
+A preparação dos sistemas para simulações (geração de topologia e coordenadas) é feita com ferramentas como tleap, parmchk2, antechamber, cpptraj, etc.
+
+Exemplo básico de geração de arquivos com o comando tleap:
+```
+tleap -f leap.in
+```
+Conteúdo de exemplo do leap.in:
+
+source leaprc.protein.ff14SB
+mol = loadpdb myprotein.pdb
+saveamberparm mol myprotein.prmtop myprotein.inpcrd
+quit
+
+===💻 Execução dos comandos básicos com pmemd (dinâmica molecular)===
+
+Simulação de dinâmica com pmemd (Amber):
+```
+# Execução em CPU
+pmemd -O -i mdin -o mdout -p prmtop -c inpcrd -r restrt -x traj.nc
+
+# Execução com uma GPU
+pmemd.cuda -O -i mdin -o mdout -p prmtop -c inpcrd -r restrt -x traj.nc
+
+# Execução com múltiplas GPU com a flag -np N ( sendo N número de GPU disponíveis para uso)
+mpirun -np 2 pmemd.cuda -O -i mdin -o mdout -p prmtop -c inpcrd -r restrt -x traj.nc
+
+```
+
+===➡️ Execução via SLURM com Amber (pmemd ou pmemd.cuda)===
+
+Exemplo 1 - Execução em GPU com pmemd.cuda 
+```
+#!/bin/bash
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=2 
+#SBATCH --ntasks=2
+#SBATCH --gpus-per-node=1
+#SBATCH -p lncc-h100_dev
+#SBATCH -J AMBER.SIF-gpu
+#SBATCH -o outslurm.out
+#SBATCH -e erro.err
+
+cd $SLURM_SUBMIT_DIR
+module load arch_gpu/current
+module load amber/24_cuda-12.2
+
+EXEC=pmemd.cuda
+INPUT=mdin
+OUTPUT=mdout
+PRMTOP=myprotein.prmtop
+INPCRD=myprotein.inpcrd
+RESTART=restrt
+TRAJ=traj.nc
+
+$EXEC -O -i $INPUT -o $OUTPUT -p $PRMTOP -c $INPCRD -r $RESTART -x $TRAJ
+#OU substitua o comando pela declarações explicitas abaixo:
+srun pmemd.cuda -O -i mdin -o mdout -p prmtop -c inpcrd -r restrt -x traj.nc
+```
+Exemplo 2 - Execução em CPU com pmemd.MPI
+```
+#!/bin/bash
+#SBATCH --nodes=1
+#SBATCH --ntasks=12
+#SBATCH -p lncc-cpu
+#SBATCH -J amber_cpu_md
+
+cd $SLURM_SUBMIT_DIR
+
+module load amber/24_cuda-12.2
+
+EXEC=pmemd.MPI
+INPUT=mdin
+OUTPUT=mdout
+PRMTOP=myprotein.prmtop
+INPCRD=myprotein.inpcrd
+RESTART=restrt
+TRAJ=traj.nc
+
+srun $EXEC -O -i $INPUT -o $OUTPUT -p $PRMTOP -c $INPCRD -r $RESTART -x $TRAJ
+#OU substitua o comando pela declarações explicitas abaixo:
+srun pmemd -O -i mdin -o mdout -p prmtop -c inpcrd -r restrt -x traj.nc
+```
+
+===📁 Arquivos principais de entrada/saída===
+
+📥 Tabela 1 – Arquivos de Entrada
+{| class="wikitable"
+! Arquivo
+! Descrição
+|-
+| prod_1.in
+| Parâmetros de simulação para produção (etapa de MD).
+|-
+| complex.prmtop
+| Arquivo topológico do sistema (topologia + parâmetros AMBER).
+|-
+| equi_wr.rst7
+| Coordenadas iniciais do sistema (último frame da etapa de equilíbrio).
+|}
+
+
+🎆 Tabela 2 – Arquivos de Saída
+
+{| class="wikitable"
+! Arquivo
+! Descrição
+|-
+| prod_1.out
+| Log com informações completas da simulação de produção.
+|-
+| prod_1.rst7
+| Arquivo final com coordenadas após a simulação.
+|-
+| prod_1.nc
+| Trajetória (coordenadas) da simulação em formato NetCDF.
+|}
+
+
+⚙️ Tabela 3 – Arquivos Internos e de Controle
+
+{| class="wikitable"
+! Arquivo
+! Descrição
+|-
+| mdinfo, mdinfo
+| Informações do andamento da simulação (escrito periodicamente).
+|-
+| fort.116
+| Arquivo auxiliar gerado durante simulações pelo fortran (pode variar).
+|-
+| logfile, outslurm.out, erro.err
+| Logs e mensagens de erro do SLURM.
+|}
+
+===🧪 Exemplos de mdin===
+
+Minimização (min.in):
+```
+Minimization of the system
+&cntrl
+  imin=1, maxcyc=2000, ncyc=1000,
+  cut=10.0,
+  ntb=1,
+/
+```
+Produção (md.in):
+```
+MD production run
+&cntrl
+  imin=0, ntb=2, pres0=1.0, ntp=1,
+  taup=2.0, cut=10.0, ntr=0,
+  ntc=2, ntf=2,
+  tempi=300.0, temp0=300.0,
+  ntt=3, gamma_ln=2.0,
+  nstlim=500000, dt=0.002,
+  ntpr=1000, ntwx=5000, ntwr=5000,
+/
+```
+===📚 Documentação Adicional===
+
+    Página oficial com tutoriais: [https://ambermd.org/tutorials/ Amber Tutorials]
+
+    Manual da versão Amber 24: disponível em /scratch/app/gpu/amber/24/doc/Amber24.pdf
+
+    Com o módulo carregado, acesse ajuda com:
+```
+module help amber/24_cuda-12.2
+```
