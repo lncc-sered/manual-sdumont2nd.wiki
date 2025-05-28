@@ -88,7 +88,7 @@ Exemplo 1 - Execução em GPU com pmemd.cuda
 
 cd $SLURM_SUBMIT_DIR
 module load arch_gpu/current
-module load amber/24_cuda-12.2
+module load amber/amber24+ambertools25
 
 EXEC=pmemd.cuda
 INPUT=mdin
@@ -111,8 +111,8 @@ Exemplo 2 - Execução em CPU com pmemd.MPI
 #SBATCH -J amber_cpu_md
 
 cd $SLURM_SUBMIT_DIR
-
-module load amber/24_cuda-12.2
+module load arch_gpu/current
+module load amber/amber24+ambertools25
 
 EXEC=pmemd.MPI
 INPUT=mdin
@@ -124,8 +124,9 @@ TRAJ=traj.nc
 
 srun $EXEC -O -i $INPUT -o $OUTPUT -p $PRMTOP -c $INPCRD -r $RESTART -x $TRAJ
 #OU substitua o comando pela declarações explicitas abaixo:
-srun pmemd -O -i mdin -o mdout -p prmtop -c inpcrd -r restrt -x traj.nc
+srun pmemd.MPI -O -i mdin -o mdout -p prmtop -c inpcrd -r restrt -x traj.nc
 ```
+
 
 ===📁 Arquivos principais de entrada/saída===
 
@@ -211,4 +212,110 @@ MD production run
     Com o módulo carregado, acesse ajuda com:
 ```
 module help amber/24_cuda-12.2
+
 ```
+
+
+===🧠 Análise Comparativa de desempenho: 1 GPU vs 2 GPUs para uma única dinâmica com AMBER===
+É extremamente recomendado que ao utilizar o "pmemd.cuda" seja utilizada uma GPU por Dinâmica Molecular(DM). 
+Devida a forma como o amber foi programado ele apresenta uma melhor aproveitamento do Hardware utilizando uma GPU por simulação de DM. 
+Abaixo mostramos através de dois arquivos "mdinfo" gerados após uma simulação teste o desempenho de um sistema contendo aproximadamente 230.000 átomos constituído por moléculas de água, uma bi-camada lipídica, um proteína transmembranar, DNA um ligante, utilizando 1 GPU e 2 GPUs. 
+
+Arquivo mdinfo-1 com apenas uma GPU NVIDIA H100 e uma Thread de CPU.
+```
+[rafael.soares@sdumont2nd5 complex_md_228753_atoms]$ tail mdinfo_1-gpu
+|     Elapsed(s) =      11.14 Per Step(ms) =       1.11
+|         ns/day =     155.13   seconds/ns =     556.97
+|
+| Average timings for all steps:
+|     Elapsed(s) =      11.14 Per Step(ms) =       1.11
+|         ns/day =     155.13   seconds/ns =     556.97
+|
+|
+| Estimated time remaining:      15.5 hours.
+ ---------------------------------------------
+```
+
+Arquivo mdinfo_2-gpu com a utilização de 2 GPUs NVIDIA H100 e 2 Thread de CPU.
+
+```
+[rafael.soares@sdumont2nd5 benchmark_md_228753_atoms]$ tail mdinfo_2-gpus
+|     Elapsed(s) =      65.12 Per Step(ms) =       0.81
+|         ns/day =     212.29   seconds/ns =     406.98
+|
+| Average timings for all steps:
+|     Elapsed(s) =     139.27 Per Step(ms) =       0.82
+|         ns/day =     210.93   seconds/ns =     409.61
+|
+|
+| Estimated time remaining:      11.3 hours.
+ ------------------------------------------------------------------------------
+```
+====🔍 Interpretação Detalhada dos Parâmetros ====
+
+{| class="wikitable"
+|+ 🔍 '''Interpretação Detalhada dos Parâmetros'''
+! Parâmetro !! Descrição !! 1 GPU (1 thread) !! 2 GPUs (2 threads) !! Diferença observada
+|-
+| '''Per Step (ms)''' || Tempo médio por passo de dinâmica molecular || 1.11 ms || 0.82 ms || ~26% de melhora
+|-
+| '''ns/day''' || Nanosegundos simulados por dia (produtividade) || 155.13 ns/dia || 210.93 ns/dia || ~36% de ganho
+|-
+| '''Estimated time remaining''' || Tempo estimado restante para completar a simulação || 15.5 h || 11.3 h || Redução de ~4.2 h
+|}
+
+
+====⚖️ Conclusão: Vale mais a pena rodar uma dinâmica por GPU====
+💡 Eficiência de uso das GPUs
+
+Apesar do uso de duas GPUs reduzir o tempo por passo e o tempo total da simulação, o ganho de desempenho não é linear. Espera-se que dobrar o número de GPUs traga o dobro de desempenho, mas isso não acontece devido a fatores como:
+
+🧵 Overhead de comunicação entre GPUs
+
+O que significa:
+
+Quando usamos mais de uma GPU para uma mesma simulação (por exemplo, com mpirun -np 2 pmemd.cuda.MPI), é necessário dividir o sistema molecular entre as GPUs. Isso implica que as GPUs precisam trocar dados frequentemente entre si — por exemplo, informações sobre as posições dos átomos, forças e energia.
+Por que isso importa:
+Esse processo de troca de dados entre GPUs não é instantâneo. Ele gera um "custo adicional" (chamado overhead) em tempo, principalmente se as GPUs estiverem em sockets diferentes ou a interconexão entre elas não for NVLink, como ocorre em alguns clusters.
+Como resultado, o tempo economizado pelo paralelismo pode ser parcialmente perdido na comunicação entre as placas.
+
+🔁 Sincronização entre os processos MPI
+
+O que significa:
+
+Quando usamos múltiplos processos MPI para distribuir uma simulação, o AMBER precisa sincronizar os processos frequentemente. Isso garante que cada parte da simulação (executada por uma GPU/processo) esteja na mesma etapa de tempo (timestep) e utilize dados consistentes.
+
+Por que isso importa:
+
+Esse processo de sincronização introduz barreiras de execução, onde um processo mais rápido precisa esperar o mais lento terminar sua parte antes de seguir. Isso limita a eficiência do paralelismo — especialmente se houver desequilíbrio na carga entre os processos ou se o sistema simulado for pequeno demais para justificar a divisão.
+
+📉 Escalabilidade limitada do AMBER para um único sistema em múltiplas GPUs
+
+O que significa:
+
+"Escalabilidade" refere-se à capacidade de um software aproveitar recursos adicionais (como mais GPUs) para reduzir o tempo de execução. No caso do AMBER, quando se tenta simular um único sistema molecular em várias GPUs, o ganho de desempenho não cresce proporcionalmente.
+
+Por que isso acontece:
+
+    O sistema molecular tem um número finito de átomos e interações que podem não ser suficientes para manter múltiplas GPUs ocupadas ao mesmo tempo.
+
+    Além disso, conforme mencionado acima, o overhead de comunicação e sincronização pode anular os benefícios do uso de mais GPUs.
+
+    O AMBER é muito eficiente em 1 GPU para uma única simulação. Usar mais GPUs pode causar perdas por ineficiência em vez de ganhos reais.
+
+Resultado prático:
+Para a maioria dos casos em clusters, vale mais a pena rodar múltiplas réplicas simultâneas usando 1 GPU por simulação, do que dividir uma simulação em múltiplas GPUs.
+
+💸 Custo-benefício computacional
+
+Se você tiver duas GPUs H100 disponíveis, é mais vantajoso rodar duas réplicas independentes (por exemplo, simulações com diferentes sementes de velocidade, ou para análise de convergência) simultaneamente em cada GPU individual, pois em nosso exemplo seriam perdidos cerca de 100 ns/dia de produtividade computacional se usar duas GPUs para a mesma dinâmica.
+
+🧪 Recomendação Prática
+
+    Em ambientes com múltiplas GPUs (como o SDumont2nd com H100), a melhor prática é alocar uma GPU por simulação independente, rodando réplicas ou sistemas diferentes, em vez de tentar acelerar uma única simulação com múltiplas GPUs.
+
+📘 Observação técnica
+
+O pmemd.cuda.MPI (usado com mpirun -np 2 pmemd.cuda.MPI) ainda possui limitações de escalabilidade em sistemas com comunicação inter-GPU pesada, mesmo com interconexões rápidas como NVLink e InfiniBand. Essas limitações tornam o uso de múltiplas GPUs mais adequado para análise de réplicas independentes (REMD, ensemble simulations), e não para acelerar uma única dinâmica.
+
+REFERÊNCIAS DESTAS INFORMAÇÕES DISPONIVEIS EM https://ambermd.org/doc12/Amber25.pdf
