@@ -50,10 +50,10 @@ module load amber/amber24+ambertools25
 
 ===🎓 Tutorial rápido para simulação de dinâmica molecular com Amber ===
 
-==== 1. Preparação do Sistema ====
+==== 1. Preparação do Sistema ==== 
 
 ===== a. Estrutura inicial =====
-* Obtenha um arquivo PDB da molécula (exemplo: proteína pequena ou ligante).
+* Obtenha um arquivo de estrutura molecular no banco de dados de proteínas Protein data bank no link -> [https://www.rcsb.org/ PDB] (exemplo: proteína pequena ou ligante).
 * Use o comando '''pdb4amber''' para corrigir o arquivo, removendo heteroátomos indesejados e ajustando hidrogênios:
 <pre>
 pdb4amber input.pdb -o cleaned.pdb
@@ -165,7 +165,7 @@ cpptraj -p prmtop -y prod.nc -x traj.dcd
 ---
 
 Este tutorial cobre as etapas básica para montar um sistema pequeno e rodar uma dinâmica molecular rápida no Amber.
-Para mais detalhes leia a documentação oficial de Tutoriais do Amber para construção de sistemas de MD no link -> [https://ambermd.org/tutorials/BuildingSystems.php Building Basic Systems]
+Para mais detalhes e instruções de como analisar os dados gerados por favor, leia a documentação oficial de Tutoriais do Amber para construção de sistemas de MD no link -> [https://ambermd.org/tutorials/BuildingSystems.php Building Basic Systems]
 
 ===💻 Execução dos comandos básicos com pmemd (dinâmica molecular)===
 
@@ -294,30 +294,7 @@ srun pmemd.MPI -O -i mdin -o mdout -p prmtop -c inpcrd -r restrt -x traj.nc
 | Logs e mensagens de erro do SLURM.
 |}
 
-===🧪 Exemplos de mdin===
 
-Minimização (min.in):
-```
-Minimization of the system
-&cntrl
-  imin=1, maxcyc=2000, ncyc=1000,
-  cut=10.0,
-  ntb=1,
-/
-```
-Produção (md.in):
-```
-MD production run
-&cntrl
-  imin=0, ntb=2, pres0=1.0, ntp=1,
-  taup=2.0, cut=10.0, ntr=0,
-  ntc=2, ntf=2,
-  tempi=300.0, temp0=300.0,
-  ntt=3, gamma_ln=2.0,
-  nstlim=500000, dt=0.002,
-  ntpr=1000, ntwx=5000, ntwr=5000,
-/
-```
 ===📚 Documentação Adicional===
 
     Página oficial com tutoriais: [https://ambermd.org/tutorials/ Amber Tutorials]
