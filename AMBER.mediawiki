@@ -162,9 +162,8 @@ process_mdout.perl min.out heat.out equil.out prod.out
 cpptraj -p prmtop -y prod.nc -x traj.dcd
 </pre>
 
----
 
-Este tutorial cobre as etapas básica para montar um sistema pequeno e rodar uma dinâmica molecular rápida no Amber.
+Este tutorial cobre as etapas básicas para montar um sistema pequeno e rodar uma dinâmica molecular rápida no Amber.
 Para mais detalhes e instruções de como analisar os dados gerados por favor, leia a documentação oficial de Tutoriais do Amber para construção de sistemas de MD no link -> [https://ambermd.org/tutorials/BuildingSystems.php Building Basic Systems]
 
 ===💻 Execução dos comandos básicos com pmemd (dinâmica molecular)===
@@ -184,7 +183,36 @@ mpirun -np 2 pmemd.cuda -O -i mdin -o mdout -p prmtop -c inpcrd -r restrt -x tra
 
 ===➡️ Execução via SLURM com Amber (pmemd ou pmemd.cuda)===
 
-Exemplo 1 - Execução em GPU com pmemd.cuda 
+Exemplo 1 - Execução em CPU com pmemd.MPI
+```
+#!/bin/bash
+#SBATCH --nodes=1            ### Solicita 1 nó de computação do cluster para o job
+#SBATCH --ntasks-per-node=2  ### Solicita 2 tarefas (processos) por nó. Em contextos MPI, isso geralmente significa 2 processos MPI por nó.
+#SBATCH --ntasks=2           ### Solicita um total de 2 tarefas para todo o job (equivalente a --ntasks-per-node quando usando 1 nó).
+#SBATCH --gpus-per-node=1    ### Solicita 1 GPU por nó. Para node com GPUs Nvidia H100, alocará uma GPU NVIDIA H100. 
+#SBATCH -p lncc-h100_dev     ### Especifica a partição/fila lncc-h100_dev (partição de desenvolvimento com GPUs H100 no LNCC)
+#SBATCH -J AMBER-gpu         ### Define o nome do job como "AMBER-gpu" (aparece nos comandos squeue e no histórico).
+#SBATCH -o outslurm.out      ### Redireciona a saída padrão (stdout) para o arquivo outslurm.out
+#SBATCH -e erro.err          ### Redireciona a saída de erro (stderr) para o arquivo erro.err
+
+cd $SLURM_SUBMIT_DIR
+module load arch_gpu/current
+module load amber/amber24+ambertools25
+
+EXEC=pmemd.MPI
+INPUT=mdin
+OUTPUT=mdout
+PRMTOP=myprotein.prmtop
+INPCRD=myprotein.inpcrd
+RESTART=restrt
+TRAJ=traj.nc
+
+srun $EXEC -O -i $INPUT -o $OUTPUT -p $PRMTOP -c $INPCRD -r $RESTART -x $TRAJ
+#OU substitua o comando pela declarações explicitas abaixo:
+srun pmemd.MPI -O -i mdin -o mdout -p prmtop -c inpcrd -r restrt -x traj.nc
+```
+
+Exemplo 2 - Execução em GPU com pmemd.cuda 
 ```
 #!/bin/bash
 #SBATCH --nodes=1            ### Solicita 1 nó de computação do cluster para o job
@@ -212,34 +240,6 @@ TRAJ=traj.nc
 $EXEC -O -i $INPUT -o $OUTPUT -p $PRMTOP -c $INPCRD -r $RESTART -x $TRAJ
 #OU substitua o comando pela declarações explicitas abaixo:
 srun pmemd.cuda -O -i mdin -o mdout -p prmtop -c inpcrd -r restrt -x traj.nc
-```
-Exemplo 2 - Execução em CPU com pmemd.MPI
-```
-#!/bin/bash
-#SBATCH --nodes=1            ### Solicita 1 nó de computação do cluster para o job
-#SBATCH --ntasks-per-node=2  ### Solicita 2 tarefas (processos) por nó. Em contextos MPI, isso geralmente significa 2 processos MPI por nó.
-#SBATCH --ntasks=2           ### Solicita um total de 2 tarefas para todo o job (equivalente a --ntasks-per-node quando usando 1 nó).
-#SBATCH --gpus-per-node=1    ### Solicita 1 GPU por nó. Para node com GPUs Nvidia H100, alocará uma GPU NVIDIA H100. 
-#SBATCH -p lncc-h100_dev     ### Especifica a partição/fila lncc-h100_dev (partição de desenvolvimento com GPUs H100 no LNCC)
-#SBATCH -J AMBER-gpu         ### Define o nome do job como "AMBER-gpu" (aparece nos comandos squeue e no histórico).
-#SBATCH -o outslurm.out      ### Redireciona a saída padrão (stdout) para o arquivo outslurm.out
-#SBATCH -e erro.err          ### Redireciona a saída de erro (stderr) para o arquivo erro.err
-
-cd $SLURM_SUBMIT_DIR
-module load arch_gpu/current
-module load amber/amber24+ambertools25
-
-EXEC=pmemd.MPI
-INPUT=mdin
-OUTPUT=mdout
-PRMTOP=myprotein.prmtop
-INPCRD=myprotein.inpcrd
-RESTART=restrt
-TRAJ=traj.nc
-
-srun $EXEC -O -i $INPUT -o $OUTPUT -p $PRMTOP -c $INPCRD -r $RESTART -x $TRAJ
-#OU substitua o comando pela declarações explicitas abaixo:
-srun pmemd.MPI -O -i mdin -o mdout -p prmtop -c inpcrd -r restrt -x traj.nc
 ```
 
 
