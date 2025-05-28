@@ -388,25 +388,18 @@ O que significa:
 
 Por que isso acontece:
 
-    O sistema molecular tem um número finito de átomos e interações que podem não ser suficientes para manter múltiplas GPUs ocupadas ao mesmo tempo.
-
-    Além disso, conforme mencionado acima, o overhead de comunicação e sincronização pode anular os benefícios do uso de mais GPUs.
-
-    O AMBER é muito eficiente em 1 GPU para uma única simulação. Usar mais GPUs pode causar perdas por ineficiência em vez de ganhos reais.
+O sistema molecular tem um número finito de átomos e interações que podem não ser suficientes para manter múltiplas GPUs ocupadas ao mesmo tempo. Além disso, conforme mencionado acima, o overhead de comunicação e sincronização pode anular os benefícios do uso de mais GPUs. O AMBER é muito eficiente em 1 GPU para uma única simulação. Usar mais GPUs pode causar perdas por ineficiência em vez de ganhos reais.
 
 Resultado prático:
 Para a maioria dos casos em clusters, vale mais a pena rodar múltiplas réplicas simultâneas usando 1 GPU por simulação, do que dividir uma simulação em múltiplas GPUs.
 
-💸 Custo-benefício computacional
+💸 Custo-benefício computacional e Recomendação Prática
 
-Se você tiver duas GPUs H100 disponíveis, é mais vantajoso rodar duas réplicas independentes (por exemplo, simulações com diferentes sementes de velocidade, ou para análise de convergência) simultaneamente em cada GPU individual, pois em nosso exemplo seriam perdidos cerca de 100 ns/dia de produtividade computacional se usar duas GPUs para a mesma dinâmica.
-
-🧪 Recomendação Prática
-
-    Em ambientes com múltiplas GPUs (como o SDumont2nd com H100), a melhor prática é alocar uma GPU por simulação independente, rodando réplicas ou sistemas diferentes, em vez de tentar acelerar uma única simulação com múltiplas GPUs.
+Se você tiver duas ou mais GPUs disponíveis, é mais vantajoso rodar duas réplicas independentes (por exemplo, simulações com diferentes sementes de velocidade (Réplicas), ou para análise de convergência) simultaneamente em cada GPU individual, pois em nosso exemplo seriam perdidos cerca de 100 ns/dia de produtividade computacional se usar duas GPUs para a mesma dinâmica.
+Em ambientes HPC com múltiplas GPUs (como o Cluster SDumont2nd com GPU H100), a melhor prática é alocar uma GPU por simulação independente, rodando réplicas ou sistemas diferentes, em vez de tentar acelerar uma única simulação com múltiplas GPUs.
 
 📘 Observação técnica
 
 O pmemd.cuda.MPI (usado com mpirun -np 2 pmemd.cuda.MPI) ainda possui limitações de escalabilidade em sistemas com comunicação inter-GPU pesada, mesmo com interconexões rápidas como NVLink e InfiniBand. Essas limitações tornam o uso de múltiplas GPUs mais adequado para análise de réplicas independentes (REMD, ensemble simulations), e não para acelerar uma única dinâmica.
 
-REFERÊNCIAS DESTAS INFORMAÇÕES DISPONIVEIS EM https://ambermd.org/doc12/Amber25.pdf
+REFERÊNCIAS DISPONIVEIS EM https://ambermd.org/doc12/Amber25.pdf
