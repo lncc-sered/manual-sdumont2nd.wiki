@@ -216,10 +216,14 @@ srun pmemd.cuda -O -i mdin -o mdout -p prmtop -c inpcrd -r restrt -x traj.nc
 Exemplo 2 - Execução em CPU com pmemd.MPI
 ```
 #!/bin/bash
-#SBATCH --nodes=1
-#SBATCH --ntasks=12
-#SBATCH -p lncc-cpu
-#SBATCH -J amber_cpu_md
+#SBATCH --nodes=1            ### Solicita 1 nó de computação do cluster para o job
+#SBATCH --ntasks-per-node=2  ### Solicita 2 tarefas (processos) por nó. Em contextos MPI, isso geralmente significa 2 processos MPI por nó.
+#SBATCH --ntasks=2           ### Solicita um total de 2 tarefas para todo o job (equivalente a --ntasks-per-node quando usando 1 nó).
+#SBATCH --gpus-per-node=1    ### Solicita 1 GPU por nó. Para node com GPUs Nvidia H100, alocará uma GPU NVIDIA H100. 
+#SBATCH -p lncc-h100_dev     ### Especifica a partição/fila lncc-h100_dev (partição de desenvolvimento com GPUs H100 no LNCC)
+#SBATCH -J AMBER-gpu         ### Define o nome do job como "AMBER-gpu" (aparece nos comandos squeue e no histórico).
+#SBATCH -o outslurm.out      ### Redireciona a saída padrão (stdout) para o arquivo outslurm.out
+#SBATCH -e erro.err          ### Redireciona a saída de erro (stderr) para o arquivo erro.err
 
 cd $SLURM_SUBMIT_DIR
 module load arch_gpu/current
@@ -320,9 +324,9 @@ MD production run
 
     Manual da versão Amber 24: disponível em /scratch/app/gpu/amber/24/doc/Amber24.pdf
 
-    Com o módulo carregado, acesse ajuda com:
+    Com o módulo carregado, acesse ajuda com: SERÁ ADICIOANDA INFORMAÇÃO AO HELP 
 ```
-module help amber/24_cuda-12.2
+module help amber/amber24+ambertools25
 
 ```
 
