@@ -1,9 +1,12 @@
 =Informações gerais=
-Hostname: dtn.sdumont2nd.lncc.br 
+Nome FQDN: dtn.sdumont2nd.lncc.br 
+
+Internamente o servidor também responde pelo nome sdumont2nd2 e pelo ip 146.134.176.3.
 
 Acesso: disponível através da VPN ou através dos nós de login do SDumont2nd. 
 
 Finalidade: Servidor para transferência de arquivos entre o filesystem Lustre do SDumont e o filesystem Lustre do SDumont2nd. O servidor está conectado diretamente às redes infiniband dos dois clusters.
+
 
 =Estrutura de diretórios=
 Definições: 
