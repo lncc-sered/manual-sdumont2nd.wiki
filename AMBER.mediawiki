@@ -284,7 +284,7 @@ srun pmemd.cuda -O -i mdin -o mdout -p prmtop -c inpcrd -r restrt -x traj.nc
 ! Arquivo
 ! Descrição
 |-
-| mdinfo, mdinfo
+| mdinfo
 | Informações do andamento da simulação (escrito periodicamente).
 |-
 | fort.116
@@ -296,12 +296,9 @@ srun pmemd.cuda -O -i mdin -o mdout -p prmtop -c inpcrd -r restrt -x traj.nc
 
 
 ===📚 Documentação Adicional===
-
-    Página oficial com tutoriais: [https://ambermd.org/tutorials/ Amber Tutorials]
-
-    Manual da versão Amber 24: disponível em /scratch/app/gpu/amber/24/doc/Amber24.pdf
-
-    Com o módulo carregado, acesse ajuda com: SERÁ ADICIOANDA INFORMAÇÃO AO HELP 
+Página oficial com tutoriais: [https://ambermd.org/tutorials/ Amber Tutorials]
+Manual da versão Amber 24: disponível em /scratch/app/gpu/amber/24/doc/Amber24.pdf
+Com o módulo carregado, acesse ajuda com o comando abaixo: SERÁ ADICIONADA INFORMAÇÃO AO HELP 
 ```
 module help amber/amber24+ambertools25
 
