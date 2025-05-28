@@ -1,0 +1,19 @@
+=AMBER & AmberTools=
+
+'''EM CONSTRUÇÃO'''
+
+[https://ambermd.org/ Página oficial do AMBER]
+Documentação e tutoriais oficiais:
+[https://ambermd.org/tutorials/ Amber Tutorials]
+
+Recomenda-se começar pelo tutorial “[https://ambermd.org/tutorials/basic/tutorial0/index.php Tutorial 0 - Introduction to LEaP]” e os tutoriais “[https://ambermd.org/tutorials/basic/ Amber Basic Tutorials]”.
+
+Versão utilizada neste cluster: AmberTools 25 + Amber 24
+
+===🗂️ Local da Instalação e Carregando Module ===
+
+Instalação do Amber 24 (com pmemd e AmberTools 25) localizada em:
+```
+/scratch/app/gpu/amber/24/
+```
+Carregamento via módulo de ambiente:
