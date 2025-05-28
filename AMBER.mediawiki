@@ -309,9 +309,8 @@ module help amber/amber24+ambertools25
 
 
 ===🧠 Análise Comparativa de desempenho: 1 GPU vs 2 GPUs para uma única dinâmica com AMBER===
-É extremamente recomendado que ao utilizar o "pmemd.cuda" seja utilizada uma GPU por Dinâmica Molecular(DM). 
-Devida a forma como o amber foi programado ele apresenta uma melhor aproveitamento do Hardware utilizando uma GPU por simulação de DM. 
-Abaixo mostramos através de dois arquivos "mdinfo" gerados após uma simulação teste o desempenho de um sistema contendo aproximadamente 230.000 átomos constituído por moléculas de água, uma bi-camada lipídica, um proteína transmembranar, DNA um ligante, utilizando 1 GPU e 2 GPUs. 
+É altamente recomendado que, ao utilizar o executável pmemd.cuda do Amber, seja usada uma GPU dedicada para cada simulação de dinâmica molecular (DM). Isso ocorre porque o Amber foi desenvolvido para aproveitar melhor o hardware quando cada simulação roda em uma GPU exclusiva.
+Para ilustrar, mostramos abaixo dois arquivos de saída chamados mdinfo, gerados após uma simulação teste. O sistema simulado contém cerca de 230.000 átomos, incluindo moléculas de água, uma bicamada lipídica, uma proteína transmembranar, DNA e um ligante. Comparamos o desempenho usando 1 GPU e 2 GPUs para essa simulação.
 
 Arquivo mdinfo-1 com apenas uma GPU NVIDIA H100 e uma Thread de CPU.
 ```
