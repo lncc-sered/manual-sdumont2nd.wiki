@@ -8,7 +8,7 @@ Documentação e tutoriais oficiais:
 
 Recomenda-se começar pelo tutorial “[https://ambermd.org/tutorials/basic/tutorial0/index.php Tutorial 0 - Introduction to LEaP]” e os tutoriais “[https://ambermd.org/tutorials/basic/ Amber Basic Tutorials]”. 
 
-Abaixo temos a instalação ######
+É extremamente recomendado o uso e somente uma GPU por Simulação de Dinâmica Molecular. Para entender melhor leia o tópico [https://github.com/lncc-sered/manual-sdumont2nd/wiki/AMBER#user-content-_Anlise_Comparativa_de_desempenho_1_GPU_vs_2_GPUs_para_uma_nica_dinmica_com_AMBER 🧠 Análise Comparativa de desempenho: 1 GPU vs 2 GPUs para uma única dinâmica com AMBER]
 
 Versão utilizada neste cluster: AmberTools 25 + Amber 24
 
@@ -18,7 +18,8 @@ Instalação do Amber 24 (com pmemd e AmberTools 25) localizada em:
 ```
 /scratch/app/gpu/amber/24/
 ```
-===Carregamento via módulo de ambiente:===
+Carregamento via módulo de ambiente:
+
 Utilize os comando abaixo para carregar e visualizar todos os módulos compatíveis com GPUs: 
 ```
 module load arch_gpu/current 
@@ -38,9 +39,134 @@ module avail
    gromacs/2022.1_nv_container                   tensorflow/23.12-tf2-py3_nv_container
    gromacs/2022.3_nv_container                   tensorflow/24.12-tf2-py3_nv_container
    gromacs/2023.2_nv_container                   tensorflow/25.02-tf2-py3_nv_container (D)
+-------------------------------------------------------------------------------------------
+```
 
+Carregue o module o amber24+ambertools25 com o comando abaixo:
 
 ```
+module load amber/amber24+ambertools25
+```
+
+===🎓 Tutorial rápido para simulação de dinâmica molecular com Amber ===
+
+==== 1. Preparação do Sistema ====
+
+===== a. Estrutura inicial =====
+* Obtenha um arquivo PDB da molécula (exemplo: proteína pequena ou ligante).
+* Use o comando '''pdb4amber''' para corrigir o arquivo, removendo heteroátomos indesejados e ajustando hidrogênios:
+<pre>
+pdb4amber input.pdb -o cleaned.pdb
+</pre>
+
+===== b. Definição da topologia no LEaP =====
+* Crie um script chamado '''leap.in''' com o seguinte conteúdo para carregar parâmetros e gerar arquivos do sistema:
+<pre>
+source leaprc.protein.ff14SB   # Campo de força para proteínas
+mol = loadpdb cleaned.pdb
+solvateoct mol TIP3PBOX 10.0  # Adiciona água
+addions mol Na+ 0             # Neutraliza carga
+saveamberparm mol prmtop inpcrd
+quit
+</pre>
+* Execute o LEaP com o comando:
+<pre>
+tleap -f leap.in
+</pre>
+
+==== 2. Minimização de Energia ====
+
+===== a. Arquivo de configuração =====
+* Crie o arquivo '''min.in''' com o seguinte conteúdo:
+<pre>
+Minimização
+&cntrl
+  imin=1, maxcyc=1000, ncyc=500,
+  cut=8.0, ntb=1,
+/
+</pre>
+
+===== b. Execução =====
+* Execute a minimização com:
+<pre>
+pmemd -O -i min.in -o min.out -p prmtop -c inpcrd -r min.rst
+</pre>
+* Isso remove colisões atômicas iniciais.
+
+==== 3. Aquecimento e Equilibração ====
+
+===== a. Aquecimento (0 → 300 K) =====
+* Crie o arquivo '''heat.in''' com:
+<pre>
+Aquecimento NVT
+&cntrl
+  imin=0, irest=0, ntx=1,
+  nstlim=5000, dt=0.002,
+  temp0=300, ntt=3, gamma_ln=2.0,
+  cut=8.0, ntb=1,
+  ntpr=500, ntwx=500,
+/
+</pre>
+* Execute:
+<pre>
+pmemd -O -i heat.in -o heat.out -p prmtop -c min.rst -r heat.rst
+</pre>
+
+===== b. Equilibração NPT =====
+* Crie o arquivo '''equil.in''' com:
+<pre>
+&cntrl
+  imin=0, irest=1, ntx=5,
+  nstlim=10000, dt=0.002,
+  temp0=300, ntt=3, gamma_ln=2.0,
+  cut=8.0, ntb=2, ntp=1, taup=2.0,
+  ntpr=500, ntwx=500,
+/
+</pre>
+* Execute:
+<pre>
+pmemd -O -i equil.in -o equil.out -p prmtop -c heat.rst -r equil.rst
+</pre>
+
+==== 4. Simulação de Produção ====
+
+===== a. Arquivo de entrada =====
+* Crie o arquivo '''prod.in''' para coleta de dados:
+<pre>
+Produção NPT
+&cntrl
+  imin=0, irest=1, ntx=5,
+  nstlim=50000, dt=0.002,
+  temp0=300, ntt=3, gamma_ln=2.0,
+  cut=8.0, ntb=2, ntp=1, taup=2.0,
+  ntpr=1000, ntwx=1000, ntwr=5000,
+/
+</pre>
+
+===== b. Execução final =====
+* Execute a simulação de produção (use '''pmemd.cuda''' para GPU, se disponível):
+<pre>
+pmemd.cuda -O -i prod.in -o prod.out -p prmtop -c equil.rst -r prod.rst -x prod.nc
+</pre>
+
+==== 5. Análise Básica ====
+
+* Para analisar a energia do sistema, use:
+<pre>
+process_mdout.perl min.out heat.out equil.out prod.out
+</pre>
+* Isso gera gráficos de energia no arquivo '''summary.EPTOT'''.
+
+* Para análise da trajetória, use '''cpptraj''':
+<pre>
+cpptraj -p prmtop -y prod.nc -x traj.dcd
+</pre>
+
+---
+
+Este tutorial cobre as etapas básica para montar um sistema pequeno e rodar uma dinâmica molecular rápida no Amber.
+Para mais detalhes leia a documentação oficial de Tutoriais do Amber para construção de sistemas de MD no link -> [https://ambermd.org/tutorials/BuildingSystems.php Building Basic Systems]
+
 
 ===📦 Preparação dos Arquivos com AmberTools (CPU)===
 
