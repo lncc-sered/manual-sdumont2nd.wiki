@@ -12,7 +12,7 @@ Versão: 1.0
 !Exemplos de uso
 |-
 |AMBER/AMBERTOOLS
-|
+|CPU e GPU H100
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/AMBER Exemplos]
 |-
 |CP2K
