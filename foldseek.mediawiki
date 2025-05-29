@@ -153,4 +153,130 @@ Time for processing: 0h 0m 0s 61ms  # Tempo total
 </pre>
 
 ====🔍 Etapa 3: Realizar a busca de similaridade estrutural====
-Agora, vamos comparar a estrutura de 1tim.pdb.gz contra 8tim.pdb.gz utilizando a função easy-search
+Agora, vamos comparar a estrutura de 1tim.pdb.gz contra 8tim.pdb.gz utilizando a função "easy-search".
+Crie um diretório temporário para armazenas dos dados durante a execução do comando "foldseek":
+Em seguida execute o comando com a função easy-search, indicando a pasta de arquivos temporários criada "tmp" e utilize a flag --gpu 1 para realizar os cálculos na GPU disponível:
+
+<pre>
+mkdir tmp
+
+foldseek easy-search 1tim.pdb.gz 8tim.pdb.gz result.tsv tmp --gpu 1
+</pre> 
+
+Será gerado o arquivo "result.tsv": Contendo os resultados da busca.
+
+==== 📖 Interpretação do Arquivo result.tsv ====
+O Foldseek, por padrão, gera uma saída tabular com os seguintes campos:
+<pre>
+query  target  fident  alnlen  mismatches  gapopens  qstart  qend  tstart  tend  evalue  bits
+</pre>
+
+Em nosso exemplo ao visualizar os resultados no arquivo "result.tsv" com o comando cat, o retorno foi:
+<pre>
+1tim_B	8tim_B	0.967	247	8	0	1	247	1	247	1.050E-43	1554
+1tim_B	8tim_A	0.967	247	8	0	1	247	1	247	2.723E-42	1488
+1tim_A	8tim_A	0.967	247	8	0	1	247	1	247	5.412E-43	1530
+1tim_A	8tim_B	0.967	247	8	0	1	247	1	247	1.188E-42	1515
+</pre>
+
+O arquivo mostra 4 alinhamentos significativos entre as cadeias:
+
+query    target  fident  alnlen  evalue  bits
+1tim_B   8tim_B  0.967   247     8       0      1       247     1       247     1.050E-43   1554
+1tim_A   8tim_A  0.967   247     8       0      1       247     1       247     5.412E-43   1530
+
+
+
+
+Colunas principais:
+
+    fident (0.967): 96.7% de identidade estrutural - muito alta, indicando estruturas muito similares
+
+    alnlen (247): 247 resíduos alinhados (tamanho total da proteína)
+
+    evalue (1.050E-43): Valor E extremamente baixo, indica que a similaridade não é por acaso
+
+    bits (1554): Score alto, confirma a alta similaridade
+
+
+
+== Arquivos de Entrada ==
+
+{| class="wikitable"
+|-
+! Arquivo !! Descrição
+|-
+| <code>1tim.pdb.gz</code> || Arquivo PDB compactado contendo a estrutura da triose-fosfato isomerase (forma 1)
+|-
+| <code>8tim.pdb.gz</code> || Arquivo PDB compactado contendo a estrutura da triose-fosfato isomerase (forma 8)
+|}
+
+== Arquivos de Saída ==
+
+=== Para 1tim_db ===
+{| class="wikitable"
+|-
+! Arquivo !! Descrição
+|-
+| <code>1tim_db</code> || Banco de dados principal contendo informações da proteína
+|-
+| <code>1tim_db.dbtype</code> || Define o tipo de banco de dados
+|-
+| <code>1tim_db.index</code> || Índice para acesso rápido ao banco de dados
+|-
+| <code>1tim_db.lookup</code> || Mapeamento de identificadores
+|-
+| <code>1tim_db.source</code> || Informações sobre a origem dos dados
+|-
+| <code>1tim_db_ca</code> || Coordenadas dos átomos de carbono alfa
+|-
+| <code>1tim_db_ca.dbtype</code> || Tipo do banco de coordenadas CA
+|-
+| <code>1tim_db_ca.index</code> || Índice para coordenadas CA
+|-
+| <code>1tim_db_h</code> || Informações sobre hélices
+|-
+| <code>1tim_db_h.dbtype</code> || Tipo do banco de hélices
+|-
+| <code>1tim_db_h.index</code> || Índice para informações de hélices
+|-
+| <code>1tim_db_ss</code> || Estrutura secundária
+|-
+| <code>1tim_db_ss.dbtype</code> || Tipo do banco de estrutura secundária
+|-
+| <code>1tim_db_ss.index</code> || Índice para estrutura secundária
+|}
+
+=== Para 8tim_db ===
+{| class="wikitable"
+|-
+! Arquivo !! Descrição
+|-
+| <code>8tim_db</code> || Banco de dados principal contendo informações da proteína
+|-
+| <code>8tim_db.dbtype</code> || Define o tipo de banco de dados
+|-
+| <code>8tim_db.index</code> || Índice para acesso rápido ao banco de dados
+|-
+| <code>8tim_db.lookup</code> || Mapeamento de identificadores
+|-
+| <code>8tim_db.source</code> || Informações sobre a origem dos dados
+|-
+| <code>8tim_db_ca</code> || Coordenadas dos átomos de carbono alfa
+|-
+| <code>8tim_db_ca.dbtype</code> || Tipo do banco de coordenadas CA
+|-
+| <code>8tim_db_ca.index</code> || Índice para coordenadas CA
+|-
+| <code>8tim_db_h</code> || Informações sobre hélices
+|-
+| <code>8tim_db_h.dbtype</code> || Tipo do banco de hélices
+|-
+| <code>8tim_db_h.index</code> || Índice para informações de hélices
+|-
+| <code>8tim_db_ss</code> || Estrutura secundária
+|-
+| <code>8tim_db_ss.dbtype</code> || Tipo do banco de estrutura secundária
+|-
+| <code>8tim_db_ss.index</code> || Índice para estrutura secundária
+|}
