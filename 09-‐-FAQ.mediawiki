@@ -175,6 +175,12 @@ ou
  module load anaconda3/<VERSÃO>
  source activate $SCRATCH/conda-env
 
+'''ATENÇÃO''': O ambiente virtual CONDA '''NÃO''' deve estar carregado no momento da submissão do script. Basta de as linhas de configuração e ativação do ambiente estejam dentro do script de submissão. Você '''não deve executar''' a sequência de comando abaixo para a submissão do script:
+
+ [meu.login@sdumontX ~]$ module load anaconda3/<VERSÃO>
+ [meu.login@sdumontX ~]$ source activate $SCRATCH/conda-env
+ [meu.login@sdumontX ~]$ sbatch SCRIPT-DE-SUBMISSAO.srm
+
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/09-%E2%80%90-FAQ Início]
 ----
 
@@ -205,6 +211,11 @@ source activate $SCRATCH/conda-env
 #executa o python
 python meu_script.py
 ```
+'''ATENÇÃO''': O ambiente virtual CONDA '''NÃO''' deve estar carregado no momento da submissão do script. Basta de as linhas de configuração e ativação do ambiente estejam dentro do script de submissão. Você '''não deve executar''' a sequência de comando abaixo para a submissão do script:
+
+ [meu.login@sdumontX ~]$ module load anaconda3/<VERSÃO>
+ [meu.login@sdumontX ~]$ source activate $SCRATCH/conda-env
+ [meu.login@sdumontX ~]$ sbatch SCRIPT-DE-SUBMISSAO.srm
 
 * Exemplo de Script utilizando um vários nós:
 ```
@@ -234,6 +245,12 @@ srun --nodes 1 --ntasks=1 python meu_script_3.py > 3.out 2>&1 &
 srun --nodes 1 --ntasks=1 python meu_script_4.py > 4.out 2>&1 &
 wait
 ```
+'''ATENÇÃO''': O ambiente virtual CONDA '''NÃO''' deve estar carregado no momento da submissão do script. Basta de as linhas de configuração e ativação do ambiente estejam dentro do script de submissão. Você '''não deve executar''' a sequência de comando abaixo para a submissão do script:
+
+ [meu.login@sdumontX ~]$ module load anaconda3/<VERSÃO>
+ [meu.login@sdumontX ~]$ source activate $SCRATCH/conda-env
+ [meu.login@sdumontX ~]$ sbatch SCRIPT-DE-SUBMISSAO.srm
+
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/09-%E2%80%90-FAQ Início]
 ----
@@ -275,6 +292,12 @@ Successfully installed mpi4py-4.0.1
 
 * Exemplo de script de submissão, usando 4 nós e 4 processos por nó, totalizando 16 processos, usando o script de demonstração <tt>demo/helloworld.py</tt> da própria distribuição do MPI4PY. 
 
+'''ATENÇÃO''': O ambiente virtual CONDA '''NÃO''' deve estar carregado no momento da submissão do script. Basta de as linhas de configuração e ativação do ambiente estejam dentro do script de submissão. Você '''não deve executar''' a sequência de comando abaixo para a submissão do script:
+
+ [meu.login@sdumontX ~]$ module load anaconda3/<VERSÃO>
+ [meu.login@sdumontX ~]$ source activate $SCRATCH/conda-env/mpi4py
+ [meu.login@sdumontX ~]$ sbatch SCRIPT-DE-SUBMISSAO.srm
+
 ```
 #!/bin/bash
 #SBATCH --nodes=4            #Numero de Nós
@@ -301,9 +324,9 @@ srun python -m mpi4py.bench helloworld
 
 A saída, gerada no arquivo de log do job (<tt>slurm-XXXXXXXX.out</tt>) deverá ser algo parecido com:
 ```
-Hello, World! I am process  0 of 16 on sdumont1XXX.
+Hello, World! I am process  0 of 16 on sdumontXXXX.
 ...
-Hello, World! I am process 15 of 16 on sdumont1XXW.
+Hello, World! I am process 15 of 16 on sdumontXXXW.
 ```
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/09-%E2%80%90-FAQ Início]
 ----
