@@ -66,3 +66,27 @@ Após localiza-lo, carregue o module o foldseek/10_avx2-gpu com o comando abaixo
 module load foldseek/10_avx2-gpu
 ```
 
+===🎓 Tutorial rápido para simulação de dinâmica molecular com Amber ===
+
+====   Etapa 1: Preparar os arquivos de exemplo====
+
+O repositório oficial do Foldseek fornece exemplos que podemos utilizar. Para sua comodidade já realizamos este download. Então basta utilizar os comando abaixo para criar a pasta "tutorial-foldseek" e copiar os arquivos ".pdb" para o diretório criado. Vamos copiar os dois arquivos PDB compactados: 1tim.pdb.gz e 8tim.pdb.gz.
+
+```
+mkdir tutorial-foldseek
+cd tutorial-foldseek
+cp /scratch/app/gpu/foldseek/10-941cd33/example/1tim.pdb.gz .
+cp /scratch/app/gpu/foldseek/10-941cd33/example/8tim.pdb.gz . 
+```
+
+==== Etapa 2: Criar os bancos de dados ====
+
+O Foldseek requer que os arquivos de estrutura sejam convertidos em um formato de banco de dados interno.
+
+```
+# Criar banco de dados para o arquivo 1tim.pdb.gz
+foldseek createdb 1tim.pdb.gz 1tim_db
+
+# Criar banco de dados para o arquivo 8tim.pdb.gz
+foldseek createdb 8tim.pdb.gz 8tim_db
+```
