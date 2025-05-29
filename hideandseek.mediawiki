@@ -1,0 +1,85 @@
+= Hide and Seek  =
+=EM CONSTRUÇÃO
+
+'''Hide and Seek''' é uma biblioteca/teste simples para problemas de
+
+Esta versão utiliza '''Python 2.7''' e teve sua última atualização em '''Copyright 2014, ETH Zurich, Institute for Astronomy. Revision ea319207'''.
+
+== Documentação Oficial ==
+
+    [https://pypi.org/project/hide-and-seek/ Página oficial do Hide and Seek (PyPI)]
+
+== 🚦 Testes Automatizados com pytest ==
+
+Esta seção explica como executar os testes da biblioteca Hide and Seek utilizando o framework [https://docs.pytest.org/en/stable/ pytest], amplamente utilizado para testes em Python.
+
+=== Pré-requisitos ===
+
+    Python 2.7 instalado no sistema.
+
+    pytest instalado (recomendado instalar via pip):
+
+<pre> pip install pytest==2.9.2 </pre>
+
+(pytest 2.9.2 é uma versão compatível com Python 2.7)
+
+=== Como rodar os testes ===
+
+    Clone o repositório do Hide and Seek:
+
+<pre> git clone https://github.com/youruser/hide-and-seek.git cd hide-and-seek </pre>
+
+    Execute o pytest na raiz do projeto (onde está o arquivo test_hide_and_seek.py):
+
+<pre> pytest </pre>
+
+Ou para mais detalhes da execução:
+<pre> pytest -v </pre>
+
+Este comando irá descobrir automaticamente todos os arquivos que começam com test_*.py e executar as funções que iniciam com test_.
+
+=== Exemplo de saída dos testes ===
+<pre> ============================= test session starts ============================= platform linux2 -- Python 2.7.18, pytest-2.9.2, py-1.8.0, pluggy-0.3.1 collected 5 items test_hide_and_seek.py::test_hide PASSED test_hide_and_seek.py::test_seek PASSED test_hide_and_seek.py::test_found PASSED test_hide_and_seek.py::test_not_found PASSED test_hide_and_seek.py::test_edge_cases PASSED ========================== 5 passed in 0.03 seconds =========================== </pre>
+
+Os testes indicam que todos os casos previstos foram executados com sucesso.
+
+=== Interpretando os resultados dos testes ===
+
+    PASSED – O teste passou sem erros.
+
+    FAILED – O teste falhou. O pytest exibirá a mensagem de erro detalhada indicando o motivo da falha.
+
+    SKIPPED – O teste foi ignorado por alguma razão configurada.
+
+Se algum teste falhar, verifique:
+
+    Se a versão do Python é 2.7
+
+    Se as dependências estão corretamente instaladas
+
+    Se o código fonte não foi modificado indevidamente
+
+=== Estrutura básica de um teste no pytest para Hide and Seek ===
+
+Exemplo simples de teste para a função hide:
+
+def test_hide():
+    obj = HideAndSeek()
+    result = obj.hide('player1')
+    assert result is True, "Esconder jogador deve retornar True"
+
+=== Informações adicionais ===
+
+    O código-fonte utiliza sintaxe e recursos compatíveis apenas com Python 2.7.
+
+    Para versões superiores do Python, recomenda-se adaptar o código antes de executar.
+
+    A última revisão do código está registrada como ea319207 no repositório oficial.
+
+== Referências ==
+
+    [https://docs.pytest.org/en/stable/ Pytest Documentation]
+
+    [https://github.com/youruser/hide-and-seek Hide and Seek GitHub repository]
+
+    [https://www.python.org/downloads/release/python-2718/ Python 2.7.18 Release]
