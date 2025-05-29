@@ -1,0 +1,40 @@
+= FoldSeek= 
+
+'''EM CONSTRUÇÃO'''
+
+[https://github.com/steineggerlab/foldseek Página oficial do FoldSeek]
+Documentação da versão 10-941cd33 e tutoriais disponíveis em:
+[https://github.com/steineggerlab/foldseek/blob/master/README.md Tutoriais Oficiais FoldSeek v10]
+
+Tutorial utilizado: "[https://github.com/steineggerlab/foldseek/tree/master/example Foldseek Exmples]"
+
+Testes utilizando os exemplos de nossa autoria:
+Realizamos uma comparação estrutural entre duas diferentes conformações tridimensionais da enzima triose-fosfato isomerase (TIM). Disponível para download no banco de dados Protein Data Bank - [https://www.rcsb.org/ PDB] sob os códigos PDB [https://www.rcsb.org/structure/1TIM 1tim] e [https://www.rcsb.org/structure/8TIM 8tim]:
+Referências:  https://doi.org/10.2210/pdb1TIM/pdb e  https://doi.org/10.2210/pdb8TIM/pdb 
+
+(recomenda-se executar primeiro o exemplo comparativo entre as proteínas 1tim e 8tim para validação)
+
+
+Clone a partir do repositório do steineggerlab o programa foldseek. Nele você encontrará a pasta "exemple". Este diretório contem os arquivos necessários para realização deste Tutorial Básico.
+
+```
+mkdir tutorial-foldseek
+cd tutorial-foldseek
+git clone https://github.com/steineggerlab/foldseek.git
+cd example
+```
+Ou copie o arquivo "1tim.pdb.gz", "8tim.pdb.gz" que estão disponível no caminho "/scratch/app/anaconda_module/envs/siesta_5.2.2_openmpi/Tutorial" para sua pasta de execução do teste com os comando abaixo:
+
+```
+mkdir tutorial-foldseek
+cd tutorial-foldseek
+cp /scratch/app/gpu/foldseek/10-941cd33/example/1tim.pdb.gz .
+cp /scratch/app/gpu/foldseek/10-941cd33/example/8tim.pdb.gz . 
+```
+
+O exemplos abaixo utilizou 1 nó e apenas GPU.
+
+=== 🗂️ Local da Instalação e Carregando Module ===
+Instalação do FoldSeek V10 localizada em: "/scratch/app/gpu/foldseek/10-941cd33/bin"
+
+e carregada como um módulo do Enviromental Modules com o comando abaixo:
