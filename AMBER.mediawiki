@@ -301,6 +301,31 @@ Manual da versão Amber 24: disponível em /scratch/app/gpu/amber/24/doc/Amber24
 Com o módulo carregado, acesse ajuda com o comando abaixo: SERÁ ADICIONADA INFORMAÇÃO AO HELP 
 ```
 module help amber/amber24+ambertools25
+
+------------------------ Module Specific Help for "amber/amber24+ambertools25" ------------------------
+Carrega o Amber 24 (pmemd) e AmberTools 25 com suporte a Python 3.12
+Amber - Assisted Model Building with Energy Refinement
+
+Este modulo carrega o Amber, um pacote de programas para simulaÃ§Ãµes de
+dinamica molecular de biomoleculas.
+
+ExecutÃ¡veis do pmemd disponÃ­veis (compilados neste ambiente):
+  pmemd                   - Versao padrao (serial)
+  pmemd.MPI               - Versao paralela usando MPI
+  pmemd.cuda              - Versao CUDA para GPU (precisao mista padrao)
+  pmemd.cuda.MPI          - Versao CUDA paralela com MPI
+  pmemd.cuda_SPFP         - CUDA com precisÃ£o mista (single-precision/fixed-point)
+  pmemd.cuda_SPFP.MPI     - CUDA SPFP com suporte a MPI
+  pmemd.cuda_DPFP         - CUDA com precisao dupla
+  pmemd.cuda_DPFP.MPI     - CUDA DPFP com suporte a MPI
+  pmemd.decomp            - Versao para decomposicao de energia MM/GBSA
+
+Exemplo de uso:
+  mpirun -np 4 pmemd.MPI -O -i mdin -o mdout -p prmtop -c inpcrd -r restrt
+  pmemd.cuda -O -i mdin -o mdout -p prmtop -c inpcrd -r restrt
+
+Mais informacoes: https://ambermd.org
+
 ```
 
 
