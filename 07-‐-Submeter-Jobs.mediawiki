@@ -33,7 +33,7 @@ Para obter a lista de projetos (coluna '''Account''') e filas (coluna '''Partiti
 
 Na hora de submeter o job, informar o ''account'' a ser utilizado:
 
- srun -N 1 -n 1 -p <NOME-DA-FILA> --account=<NOME-DO-ACCOUNT> 
+ srun -N 1 -n 1 -p <NOME-DA-FILA> --time=hh:mm:ss --account=<NOME-DO-ACCOUNT> 
 ou
  Inserindo a linha '#SBATCH --account=<NOME-DO-ACCOUNT>' dentrdo do script de submissão
 
@@ -61,7 +61,8 @@ Apresentamos abaixo alguns templantes de scripts, que podem ser utilizados como 
 #SBATCH --ntasks=1                     #Para jobs seriais, deve utilizar sempre apenas uma tarefa!
 #SBATCH -p FILA                        #Fila (partition) a ser utilizada
 #SBATCH -J JOB			       #Nome job
-
+#SBATCH --time=01:00:00		       #Altera o tempo limite para 1 hora
+ 
 #Exibe os nós alocados para o Job
 echo $SLURM_JOB_NODELIST
 nodeset -e $SLURM_JOB_NODELIST
@@ -97,6 +98,7 @@ Usando o benchmark BT, compilado com o GNU/GCC (sem a necessidade de carregar m�
 #SBATCH --ntasks=1            #Numero de tarefas
 #SBATCH -p lncc-cpu_amd_dev   #Fila (partition) a ser utilizada
 #SBATCH -J exemplo_1_serial   #Nome job
+#SBATCH --time=01:00:00		       #Altera o tempo limite para 1 hora
 
 #Exibe os nós alocados para o Job
 echo $SLURM_JOB_NODELIST
@@ -131,6 +133,7 @@ Para submeter o script, utilizar o comando </tt>sbatch</tt>:
 #SBATCH --ntasks=T                     #Numero total de tarefas MPI
 #SBATCH -p FILA                        #Fila (partition) a ser utilizada
 #SBATCH -J JOB			       #Nome job
+#SBATCH --time=01:00:00		       #Altera o tempo limite para 1 hora
 
 #Exibe os nós alocados para o Job
 echo $SLURM_JOB_NODELIST
@@ -169,7 +172,7 @@ Script <tt>rodarmpi.srm</tt>
 #SBATCH --ntasks=64                    #Numero total de tarefas MPI
 #SBATCH -p lncc-cpu_amd_dev            #Fila (partition) a ser utilizada
 #SBATCH -J NPB-bt                      #Nome job
-#SBATCH --time=00:10:00		       #Altera o tempo limite para 1 hora
+#SBATCH --time=01:00:00		       #Altera o tempo limite para 1 hora
 
 #Exibe os nós alocados para o Job
 echo $SLURM_JOB_NODELIST
@@ -208,7 +211,7 @@ Script <tt>rodarmpi.srm</tt>
 #SBATCH --ntasks=64                    #Numero total de tarefas MPI
 #SBATCH -p lncc-cpu_amd_dev            #Fila (partition) a ser utilizada
 #SBATCH -J NPB-bt                      #Nome job
-#SBATCH --time=00:10:00		       #Altera o tempo limite para 1 hora
+#SBATCH --time=01:00:00		       #Altera o tempo limite para 1 hora
 
 #Exibe os nós alocados para o Job
 echo $SLURM_JOB_NODELIST
@@ -274,6 +277,7 @@ Script <tt>rodaropenmp.srm</tt>
 #SBATCH --cpus-per-task=96             #Numero de threads
 #SBATCH -p lncc-cpu_amd_dev            #Fila (partition) a ser utilizada
 #SBATCH -J NPB-MZ-sp-openmp            #Nome job
+#SBATCH --time=01:00:00		       #Altera o tempo limite para 1 hora
 
 #Exibe os nós alocados para o Job
 echo $SLURM_JOB_NODELIST
@@ -327,6 +331,7 @@ Script <tt>rodarmpi+openmp.srm</tt>
 #SBATCH --cpus-per-task=48            #Numero de threads por tarefa MPI
 #SBATCH -p lncc-cpu_amd_dev           #Fila (partition) a ser utilizada
 #SBATCH -J NPB-MZ-sp-hybrid-4         #Nome job
+#SBATCH --time=01:00:00		       #Altera o tempo limite para 1 hora
 
 #Exibe os nos alocados para o Job
 echo $SLURM_JOB_NODELIST
@@ -387,7 +392,7 @@ Script <tt>rodar.srm</tt>
 #SBATCH --ntasks=128                   #Numero total de tarefas MPI
 #SBATCH -p lncc-cpu_amd_dev            #Fila (partition) a ser utilizada
 #SBATCH -J NPB-bt                      #Nome job
-#SBATCH --time=00:10:00		       #Altera o tempo limite para 1 hora
+#SBATCH --time=01:00:00		       #Altera o tempo limite para 1 hora
 
 #Exibe os nós alocados para o Job
 echo $SLURM_JOB_NODELIST
@@ -439,7 +444,7 @@ Quando a aplicação iniciar a execução, a saída será mostrada no <tt>STDOUT
 Submetendo um job interativo, utilizando o OpenMPI 4.1.6.
 
 ```
-salloc --nodes=2 --ntasks-per-node=12 --ntasks=24 -p lncc-cpu_amd_dev -J NPB-MZ-interativo
+salloc --nodes=2 --ntasks-per-node=12 --ntasks=24 -p lncc-cpu_amd_dev --time=01:00:00 -J NPB-MZ-interativo
 
 #SLURM exibirá informações sobre a alocação dos recursos
 salloc: Pending job allocation NNNNNNNNN
