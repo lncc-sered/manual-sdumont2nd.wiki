@@ -303,3 +303,58 @@ O arquivo mostra 4 alinhamentos significativos entre as cadeias:
 |-
 | <code>8tim_db_ss.index</code> || Índice para estrutura secundária
 |}
+
+===📚 Documentação Adicional===
+Com o módulo carregado, acesse ajuda com o comando abaixo: 
+<pre>
+  module help foldseek
+
+--------------------------- Module Specific Help for "foldseek/10_avx2-gpu" ---------------------------
+
+   Foldseek v10 (GPU-accelerated) 
+--------------------------------------
+
+O QUE E FOLDSEEK?
+Foldseek e uma ferramenta para busca e comparacao ultra-rapida de estruturas proteicas.
+Compara estruturas 3D de proteinas de forma muito mais rapida que metodos tradicionais.
+
+PRINCIPAIS APLICACOES:
+  - Identificacao de proteinas com estrutura similar
+  - Analise de relacoes evolutivas
+  - Predicao de funcao proteica
+  - Deteccao de dobras proteicas remotamente relacionadas
+
+CONFIGURACAO ATUAL:
+  - Versao: 10 (compilada com CUDA 12.4)
+  - Suporte GPU: NVIDIA (H100 compativel)
+  - Otimizado para bancos de dados estruturais em larga escala
+
+COMO USAR (EXEMPLOS PRATICOS):
+  # Busca basica (CPU):
+  foldseek easy-search query.pdb target.pdb resultados tmp
+
+  # Busca acelerada por GPU (recomendado):
+  foldseek easy-search queryDB targetDB resultDB tmp_dir --gpu 1
+
+  # Criar banco de dados a partir de PDBs:
+  foldseek createdb arquivo.pdb nome_banco
+
+  # Alinhamento com visualizacao HTML:
+  foldseek easy-search query.pdb target.pdb resultado.html tmp --format-mode 3 --gpu 1
+
+OPCOES AVANCADAS:
+  --gpu 1          : Ativa aceleracao GPU
+  --threads N      : Controla numero de threads CPU
+  --format-mode 3  : Gera saida visual em HTML
+
+REFERENCIAS E LINKS UTEIS:
+  - Repositorio Oficial: https://github.com/steineggerlab/foldseek
+  - Artigo Cientifico: Nature Biotechnology (2023)
+    'Fast and accurate protein structure search with Foldseek'
+    Autores: van Kempen et al. DOI: 10.1038/s41587-023-01773-0
+
+PRECISA DE AJUDA?
+Execute 'foldseek --help' para ver todas as opcoes ou consulte a documentacao online.
+Ou acesso nosso guia rapido no GitHub -> https://github.com/lncc-sered/manual-sdumont2nd/wiki/foldseek
+--------------------------------------
+</pre>
