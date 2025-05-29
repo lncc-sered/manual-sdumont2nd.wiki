@@ -185,8 +185,36 @@ query    target  fident  alnlen  evalue  bits
 1tim_B   8tim_B  0.967   247     8       0      1       247     1       247     1.050E-43   1554
 1tim_A   8tim_A  0.967   247     8       0      1       247     1       247     5.412E-43   1530
 
+👀 Interpretação dos Campos de Resultado
 
-
+{| class="wikitable"
+|-
+! Coluna !! Exemplo !! Significado
+|-
+| <code>query</code> || <code>1tim_B</code> || Nome do modelo/entrada da estrutura de origem (arquivo <code>1tim.pdb</code>, cadeia B)
+|-
+| <code>target</code> || <code>8tim_B</code> || Nome da estrutura de destino (arquivo <code>8tim.pdb</code>, cadeia B)
+|-
+| <code>fident</code> || <code>0.967</code> || Fração de identidade (96.7% dos resíduos são idênticos no alinhamento)
+|-
+| <code>alnlen</code> || <code>247</code> || Comprimento do alinhamento (número total de resíduos alinhados)
+|-
+| <code>mismatches</code> || <code>8</code> || Número de resíduos diferentes (substituições)
+|-
+| <code>gapopens</code> || <code>0</code> || Número de aberturas de gap (inserções/deleções) no alinhamento
+|-
+| <code>qstart</code> || <code>1</code> || Início do alinhamento na sequência da query
+|-
+| <code>qend</code> || <code>247</code> || Fim do alinhamento na query
+|-
+| <code>tstart</code> || <code>1</code> || Início do alinhamento na target
+|-
+| <code>tend</code> || <code>247</code> || Fim do alinhamento na target
+|-
+| <code>evalue</code> || <code>1.050E-43</code> || Valor-E: probabilidade de obter esse resultado por acaso (quanto menor, melhor)
+|-
+| <code>bits</code> || <code>1554</code> || Score em bits (quanto maior, mais significativa a similaridade)
+|}
 
 Colunas principais:
 
