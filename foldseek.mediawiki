@@ -66,6 +66,11 @@ Após localiza-lo, carregue o module o foldseek/10_avx2-gpu com o comando abaixo
 ```
 module load foldseek/10_avx2-gpu
 ```
+Caso deseje carregar o module do FoldSeek para arquitetura ARM, utilize os comando abaixo:
+<pre>
+module load arch_arm
+module load foldseek/10_arm
+</pre>
 
 ===🎓 Tutorial rápido para simulação de dinâmica molecular com Amber ===
 
