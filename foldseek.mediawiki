@@ -1,4 +1,4 @@
-= FoldSeek= 
+= FoldSeek = 
 
 '''EM CONSTRUÇÃO'''
 
@@ -32,13 +32,14 @@ cp /scratch/app/gpu/foldseek/10-941cd33/example/1tim.pdb.gz .
 cp /scratch/app/gpu/foldseek/10-941cd33/example/8tim.pdb.gz . 
 ```
 
-O exemplos abaixo utilizou 1 nó e apenas GPU.
+O exemplos abaixo utilizou 1 nó e apenas GPU. Os mesmos Procedimentos são aplicáveis a versão ARM do FoldSeek. 
 
 === 🗂️ Local da Instalação e Carregando Module ===
-Instalação do FoldSeek V10 localizada em: "/scratch/app/gpu/foldseek/10-941cd33/bin"
+Instalação do FoldSeek V10 CPU+H100 localizada em: "/scratch/app/gpu/foldseek/10-941cd33/bin"
+Instalação do FoldSeek V10 ARM+HG200 localizada em :/scratch/app/arm/foldseek/10_arm64/bin"
 
 Carregamento via módulo de ambiente:
-
+"
 Utilize os comando abaixo para carregar e visualizar todos os módulos compatíveis com GPUs: 
 ```
 module load arch_gpu/current 
