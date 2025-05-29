@@ -189,9 +189,8 @@ Exemplo 1 - Execução em CPU com pmemd.MPI
 #SBATCH --nodes=1            ### Solicita 1 nó de computação do cluster para o job
 #SBATCH --ntasks-per-node=2  ### Solicita 2 tarefas (processos) por nó. Em contextos MPI, isso geralmente significa 2 processos MPI por nó.
 #SBATCH --ntasks=2           ### Solicita um total de 2 tarefas para todo o job (equivalente a --ntasks-per-node quando usando 1 nó).
-#SBATCH --gpus-per-node=1    ### Solicita 1 GPU por nó. Para node com GPUs Nvidia H100, alocará uma GPU NVIDIA H100. 
 #SBATCH -p lncc-h100_dev     ### Especifica a partição/fila lncc-h100_dev (partição de desenvolvimento com GPUs H100 no LNCC)
-#SBATCH -J AMBER-gpu         ### Define o nome do job como "AMBER-gpu" (aparece nos comandos squeue e no histórico).
+#SBATCH -J AMBER-cpu         ### Define o nome do job como "AMBER-cpu" (aparece nos comandos squeue e no histórico).
 #SBATCH -o outslurm.out      ### Redireciona a saída padrão (stdout) para o arquivo outslurm.out
 #SBATCH -e erro.err          ### Redireciona a saída de erro (stderr) para o arquivo erro.err
 
@@ -327,7 +326,7 @@ Arquivo mdinfo-1 com apenas uma GPU NVIDIA H100 e uma Thread de CPU.
 Arquivo mdinfo_2-gpu com a utilização de 2 GPUs NVIDIA H100 e 2 Thread de CPU.
 
 ```
-[rafael.soares@sdumont2nd5 benchmark_md_228753_atoms]$ tail mdinfo_2-gpus
+[rafael.soares@sdumont2nd5 complex_md_228753_atoms]$ tail mdinfo_2-gpus
 |     Elapsed(s) =      65.12 Per Step(ms) =       0.81
 |         ns/day =     212.29   seconds/ns =     406.98
 |
