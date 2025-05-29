@@ -68,7 +68,7 @@ module load foldseek/10_avx2-gpu
 
 ===🎓 Tutorial rápido para simulação de dinâmica molecular com Amber ===
 
-====   Etapa 1: Preparar os arquivos de exemplo====
+==== 🔰 Etapa 1: Preparar os arquivos de exemplo====
 
 O repositório oficial do Foldseek fornece exemplos que podemos utilizar. Para sua comodidade já realizamos este download. Então basta utilizar os comando abaixo para criar a pasta "tutorial-foldseek" e copiar os arquivos ".pdb" para o diretório criado. Vamos copiar os dois arquivos PDB compactados: 1tim.pdb.gz e 8tim.pdb.gz.
 
@@ -79,7 +79,7 @@ cp /scratch/app/gpu/foldseek/10-941cd33/example/1tim.pdb.gz .
 cp /scratch/app/gpu/foldseek/10-941cd33/example/8tim.pdb.gz . 
 ```
 
-==== Etapa 2: Criar os bancos de dados ====
+====✍️ Etapa 2: Criar os bancos de dados ====
 
 O Foldseek requer que os arquivos de estrutura sejam convertidos em um formato de banco de dados interno.
 
@@ -90,3 +90,67 @@ foldseek createdb 1tim.pdb.gz 1tim_db
 # Criar banco de dados para o arquivo 8tim.pdb.gz
 foldseek createdb 8tim.pdb.gz 8tim_db
 ```
+
+Após a conversão o terminal irá reporta os seguinte resultados. Para sua comodidade escrevemos comentários ao lado de cada linha do resultado para facilitar a compreensão:
+<pre>
+[rafaelfs@sdumont2nd5 tutorial-foldseek]$ foldseek createdb 1tim.pdb.gz 1tim_db --gpu 1 # Comando para criar banco de dados a partir do arquivo PDB
+createdb 1tim.pdb.gz 1tim_db  # Confirmação do comando executado
+
+MMseqs Version:             	941cd33ff0771cd2e3f144e3293e22a2b87e9fda  # Versão do software Foldseek/MMseqs2
+Use GPU                     	1  # Indica que foi utilizada 1 GPU para esta operação
+Path to ProstT5             	   # Caminho para modelo ProstT5 (vazio = não usado)
+Chain name mode             	0  # Modo de nomeação de cadeias (0 = padrão)
+Createdb extraction mode    	0  # Modo de extração de dados (0 = padrão)
+Interface distance threshold	8  # Limiar de distância para interfaces (8Å)
+Write mapping file          	0  # Não gerou arquivo de mapeamento adicional
+Mask b-factor threshold     	0  # Limiar para filtro por fator B (0 = desativado)
+Coord store mode            	2  # Modo de armazenamento de coordenadas (2 = compacto)
+Write lookup file           	1  # Gerou arquivo de lookup (mapeamento de IDs)
+Input format                	0  # Formato de entrada (0 = PDB)
+File Inclusion Regex        	.*  # Regex para inclusão de arquivos (todos)
+File Exclusion Regex        	^$  # Regex para exclusão de arquivos (nenhum)
+Threads                     	96  # Número de threads utilizadas
+Verbosity                   	3  # Nível de detalhe do output (3 = detalhado)
+
+Output file: 1tim_db  # Nome do arquivo de saída principal
+[=================================================================] 100.00% 1 eta -  # Barra de progresso (completa)
+Time for merging to 1tim_db_ss: 0h 0m 0s 4ms  # Tempo para gerar estrutura secundária
+Time for merging to 1tim_db_h: 0h 0m 0s 4ms  # Tempo para gerar dados de hélices
+Time for merging to 1tim_db_ca: 0h 0m 0s 4ms  # Tempo para gerar coordenadas CA
+Time for merging to 1tim_db: 0h 0m 0s 4ms  # Tempo para gerar banco principal
+Ignore 0 out of 2.  # Número de cadeias ignoradas (0 de 2)
+Too short: 0, incorrect: 0, not proteins: 0.  # Razões para ignorar cadeias
+Time for processing: 0h 0m 0s 60ms  # Tempo total de processamento
+
+[rafaelfs@sdumont2nd5 tutorial-foldseek]$ foldseek createdb 8tim.pdb.gz 8tim_db  # Comando para segunda proteína sem utilizar GPU (para fins de teste e comparação)
+createdb 8tim.pdb.gz 8tim_db  # Confirmação do comando
+
+MMseqs Version:             	941cd33ff0771cd2e3f144e3293e22a2b87e9fda  # Mesma versão
+Use GPU                     	0  # GPU não utilizada
+Path to ProstT5             	   # ProstT5 não utilizado
+Chain name mode             	0  # Mesmo modo de nomeação
+Createdb extraction mode    	0  # Mesmo modo de extração
+Interface distance threshold	8  # Mesmo limiar
+Write mapping file          	0  # Sem arquivo de mapeamento
+Mask b-factor threshold     	0  # Fator B desativado
+Coord store mode            	2  # Mesmo modo de armazenamento
+Write lookup file           	1  # Gerando lookup file
+Input format                	0  # Mesmo formato de entrada
+File Inclusion Regex        	.*  # Mesma regex inclusão
+File Exclusion Regex        	^$  # Mesma regex exclusão
+Threads                     	96  # Mesmo número de threads
+Verbosity                   	3  # Mesmo nível de verbosidade
+
+Output file: 8tim_db  # Nome do segundo banco de dados
+[=================================================================] 100.00% 1 eta -  # Barra de progresso
+Time for merging to 8tim_db_ss: 0h 0m 0s 4ms  # Tempo estrutura secundária
+Time for merging to 8tim_db_h: 0h 0m 0s 4ms  # Tempo dados de hélices
+Time for merging to 8tim_db_ca: 0h 0m 0s 4ms  # Tempo coordenadas CA
+Time for merging to 8tim_db: 0h 0m 0s 3ms  # Tempo banco principal
+Ignore 4 out of 6.  # 4 cadeias ignoradas de 6
+Too short: 4, incorrect: 0, not proteins: 0.  # Razões (4 cadeias muito curtas)
+Time for processing: 0h 0m 0s 61ms  # Tempo total
+</pre>
+
+====🔍 Etapa 3: Realizar a busca de similaridade estrutural====
+Agora, vamos comparar a estrutura de 1tim.pdb.gz contra 8tim.pdb.gz utilizando a função easy-search
