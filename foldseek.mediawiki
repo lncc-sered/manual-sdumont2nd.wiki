@@ -37,4 +37,32 @@ O exemplos abaixo utilizou 1 nó e apenas GPU.
 === 🗂️ Local da Instalação e Carregando Module ===
 Instalação do FoldSeek V10 localizada em: "/scratch/app/gpu/foldseek/10-941cd33/bin"
 
-e carregada como um módulo do Enviromental Modules com o comando abaixo:
+Carregamento via módulo de ambiente:
+
+Utilize os comando abaixo para carregar e visualizar todos os módulos compatíveis com GPUs: 
+```
+module load arch_gpu/current 
+module avail 
+
+--------------------------------- /scratch/app/modulefiles_extra/gpu ----------------------------------
+   amber/amber24+ambertools25_singularity        gromacs/2024.5_openmpi-4.1_gnu        (D)
+   amber/amber24+ambertools25             (D)    lammps/3Nov2022_nv_container
+   cp2k/9.1_nv_container                         lammps/15Jun2023_nv_container
+   cp2k/2023.1_nv_container                      lammps/2024.8_openmpi-5.0_gnu         (D)
+   cp2k/2023.2_nv_container                      namd/2.13-multinode_nv_container
+   cp2k/2025.1_openmpi-5.0.6              (D)    namd/2.13-singlenode_nv_container
+   cuda/11.8                                     namd/3.0_nv_container
+   cuda/12.2                                     namd/3.0.1_multicore_cuda             (D)
+   cuda/12.9                              (D)    quantum-espresso/7.3_nv_container
+   fftw/3.3_nvhpc                                quantum-espresso/7.4                  (D)
+>>>foldseek/10_avx2-gpu<<<                (L)    tensorflow/23.12-tf2-py3_nv_container
+
+-------------------------------------------------------------------------------------------
+```
+
+Após localiza-lo, carregue o module o foldseek/10_avx2-gpu com o comando abaixo:
+
+```
+module load foldseek/10_avx2-gpu
+```
+
