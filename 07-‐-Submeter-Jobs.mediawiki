@@ -25,9 +25,9 @@ O procedimento usual para a submissão de jobs no SDumont compreende:
 
 ==Projetos PETROBRAS e Parceiros/ICTs==
 
-É obrigatório informar o tempo estimado de execução dos jobs. Essa configuração é feita através do parâmetro --time=HH:MM:SS. Caso o parâmetro --time não seja informado, ocorrerá o erro: error: Job submit/allocate failed: Requested time limit is invalid (missing or exceeds some limit)
+É '''obrigatório''' informar o '''tempo estimado de execução''' dos jobs. Essa configuração é feita através do parâmetro --time=HH:MM:SS. Caso o parâmetro --time não seja informado, ocorrerá o erro: error: Job submit/allocate failed: Requested time limit is invalid (missing or exceeds some limit)
 
-Os usuários de projetos PETROBRAS e Parceiros/ICTs podem fazer parte de vários projetos com apenas uma conta/login. Dessa forma, é '''obrigatório''' informar o account (projeto) no momento da submissão de um job ou quando for alocar um só.
+Os usuários de projetos PETROBRAS e Parceiros/ICTs podem fazer parte de vários projetos com apenas uma conta/login. Dessa forma, é '''obrigatório''' informar o '''account (projeto)''' no momento da submissão de um job ou quando for alocar um só.
 
 Para obter a lista de projetos (coluna '''Account''') e filas (coluna '''Partition''') em que um usuário está associado:
 
@@ -43,9 +43,10 @@ Do contrário, ocorrerá o erro descrito abaixo:
 
  sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
 
-Para submeter os jobs para as filas que possuem aceleradores é obrigatório especificar a quantidade de aceleradores desejados (parâmetros --gpus, --gpus-per-node, --gpus-per-socket, --gpus-per-task). Caso não seja informada a quantidade de GPU's, o job não entrará em execução e ficará pendente em fila com a REASON QOSMinGRES.
+Para submeter os jobs para as filas que possuem aceleradores é '''obrigatório''' especificar a '''quantidade de aceleradores''' desejados (parâmetros --gpus, --gpus-per-node, --gpus-per-socket, --gpus-per-task). Caso não seja informada a quantidade de GPU's, o job não entrará em execução e ficará pendente em fila com a REASON QOSMinGRES. Caso seja submido com srun ou salloc o terminal exibirá a mensagem "queued and waiting for resources" e o job não será executado.
 
  srun -N 1 -n 1 -p <NOME-DA-FILA> --time=hh:mm:ss --account=<NOME-DO-ACCOUNT> --gpus=N 
+
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs Início]
 ----
