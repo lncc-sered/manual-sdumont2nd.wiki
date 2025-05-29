@@ -10,7 +10,7 @@ Tutorial utilizado: "[https://github.com/steineggerlab/foldseek/tree/master/exam
 
 Testes utilizando os exemplos de nossa autoria:
 Realizamos uma comparação estrutural entre duas diferentes conformações tridimensionais da enzima triose-fosfato isomerase (TIM). Disponível para download no banco de dados Protein Data Bank - [https://www.rcsb.org/ PDB] sob os códigos PDB [https://www.rcsb.org/structure/1TIM 1tim] e [https://www.rcsb.org/structure/8TIM 8tim]:
-Referências:  https://doi.org/10.2210/pdb1TIM/pdb e  https://doi.org/10.2210/pdb8TIM/pdb 
+Referências:  https://doi.org/10.2210/pdb1TIM/pdb e https://doi.org/10.2210/pdb8TIM/pdb 
 
 (recomenda-se executar primeiro o exemplo comparativo entre as proteínas 1tim e 8tim para validação)
 
