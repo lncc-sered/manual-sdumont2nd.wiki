@@ -197,6 +197,10 @@ Para balancear o tempo de 24 horas, mais curto em relação ao SDumont1, a quant
 
 É '''obrigatório''' informar o account (sigla do projeto) na hora da submissão dos jobs. Essa configuração é feita através do parâmetro <tt>--account=sigla-do-projeto</tt>. Caso o parâmetro <tt>--account</tt> não seja informado, ocorrerá o erro: <tt>Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)</tt>
 
+Para obter a lista de filas e projetos (accounts) que tem acesso:
+   sacctmgr list user $USER -s format=partition%20,account,MaxJobs,MaxSubmit,MaxWall
+
+
 ==Filas compartilhadas==
 
 Todas as filas apresentadas acima permitem o compartilhamento dos recursos (nós) por dois ou mais jobs.
