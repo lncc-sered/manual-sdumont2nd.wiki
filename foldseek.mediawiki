@@ -179,11 +179,17 @@ Em nosso exemplo ao visualizar os resultados no arquivo "result.tsv" com o coman
 1tim_A	8tim_B	0.967	247	8	0	1	247	1	247	1.188E-42	1515
 </pre>
 
+Colunas principais:
+fident (0.967): 96.7% de identidade estrutural - muito alta, indicando estruturas muito similares
+
+alnlen (247): 247 resíduos alinhados (tamanho total da proteína)
+
+evalue (1.050E-43): Valor E extremamente baixo, indica que a similaridade não é por acaso
+
+bits (1554): Score alto, confirma a alta similaridade
+
 O arquivo mostra 4 alinhamentos significativos entre as cadeias:
 
-query    target  fident  alnlen  evalue  bits
-1tim_B   8tim_B  0.967   247     8       0      1       247     1       247     1.050E-43   1554
-1tim_A   8tim_A  0.967   247     8       0      1       247     1       247     5.412E-43   1530
 
 =====👀 Interpretação dos Campos de Resultado=====
 
@@ -216,17 +222,6 @@ query    target  fident  alnlen  evalue  bits
 | <code>bits</code> || <code>1554</code> || Score em bits (quanto maior, mais significativa a similaridade)
 |}
 
-Colunas principais:
-
-    fident (0.967): 96.7% de identidade estrutural - muito alta, indicando estruturas muito similares
-
-    alnlen (247): 247 resíduos alinhados (tamanho total da proteína)
-
-    evalue (1.050E-43): Valor E extremamente baixo, indica que a similaridade não é por acaso
-
-    bits (1554): Score alto, confirma a alta similaridade
-
-
 
 ===== Arquivos de Entrada =====
 
@@ -241,7 +236,7 @@ Colunas principais:
 
 ===== Arquivos de Saída =====
 
-===== Para 1tim_db ======
+===== Para 1tim_db =====
 {| class="wikitable"
 |-
 ! Arquivo !! Descrição
