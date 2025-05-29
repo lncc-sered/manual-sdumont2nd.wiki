@@ -31,9 +31,9 @@ Versão: 1.0
 |CPU, GPU H100 e ARM
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/foldseek Exemplo]
 |-
-|Hide & Seek:
-|
-|EM CONSTRUÇÃO
+|Hide & Seek: Cosmology Research
+|CPU
+|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/hideandseek Exemplo]
 |-
 |LAMMPS
 | GPU H100, GPU GH200 e APU MI300A 
