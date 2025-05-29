@@ -323,10 +323,9 @@ ExecutÃ¡veis do pmemd disponÃ­veis (compilados neste ambiente):
 Exemplo de uso:
   mpirun -np 4 pmemd.MPI -O -i mdin -o mdout -p prmtop -c inpcrd -r restrt
   pmemd.cuda -O -i mdin -o mdout -p prmtop -c inpcrd -r restrt
-
+```
 Mais informacoes: https://ambermd.org
 
-```
 
 
 ===🧠 Análise Comparativa de desempenho: 1 GPU vs 2 GPUs para uma única dinâmica com AMBER===
