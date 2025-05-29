@@ -149,7 +149,7 @@ Para evitar problema de permissão e conflitos com outras versões instaladas no
 Para configurar o seu ambiente conda, siga as instruções descritas abaixo:
 
 <b>Carregar um dos módulos do anaconda instalados no cluster (Por exemplo):</b>
- module load anaconda3/2024.02_sequana
+ module load anaconda3/2024.10
 
 <b>Criar o virtual env dentro da sua área de scratch. (Ajustar as versões, caso seja necessário ou deixar sem versão para que seja  instalada a ultima versão disponível)</b>
 *'''PYTHON''': <tt>conda create --prefix $SCRATCH/conda-env python=3.8</tt>
