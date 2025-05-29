@@ -13,13 +13,8 @@ Esta versão utiliza '''Python 2.7''' e teve sua última atualização em '''Cop
 
 Esta seção explica como executar os testes da biblioteca Hide and Seek utilizando o framework [https://docs.pytest.org/en/stable/ pytest], amplamente utilizado para testes em Python.
 
-=== Pré-requisitos ===
 
-    Python 2.7 instalado no sistema.
 
-    pytest instalado (recomendado instalar via pip):
-
-<pre> pip install pytest==2.9.2 </pre>
 
 (pytest 2.9.2 é uma versão compatível com Python 2.7)
 
