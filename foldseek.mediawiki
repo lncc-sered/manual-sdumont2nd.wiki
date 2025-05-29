@@ -185,7 +185,7 @@ query    target  fident  alnlen  evalue  bits
 1tim_B   8tim_B  0.967   247     8       0      1       247     1       247     1.050E-43   1554
 1tim_A   8tim_A  0.967   247     8       0      1       247     1       247     5.412E-43   1530
 
-👀 Interpretação dos Campos de Resultado
+=====👀 Interpretação dos Campos de Resultado=====
 
 {| class="wikitable"
 |-
@@ -228,7 +228,7 @@ Colunas principais:
 
 
 
-== Arquivos de Entrada ==
+===== Arquivos de Entrada =====
 
 {| class="wikitable"
 |-
@@ -239,9 +239,9 @@ Colunas principais:
 | <code>8tim.pdb.gz</code> || Arquivo PDB compactado contendo a estrutura da triose-fosfato isomerase (forma 8)
 |}
 
-== Arquivos de Saída ==
+===== Arquivos de Saída =====
 
-=== Para 1tim_db ===
+===== Para 1tim_db ======
 {| class="wikitable"
 |-
 ! Arquivo !! Descrição
@@ -275,7 +275,7 @@ Colunas principais:
 | <code>1tim_db_ss.index</code> || Índice para estrutura secundária
 |}
 
-=== Para 8tim_db ===
+===== Para 8tim_db =====
 {| class="wikitable"
 |-
 ! Arquivo !! Descrição
