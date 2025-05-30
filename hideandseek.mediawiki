@@ -6,7 +6,7 @@
 *HIDE (HI Data Emulator): simula toda a cadeia do sistema de levantamento de rádio, permitindo modelar de forma realista como os dados seriam coletados em observações reais.
 *SEEK (Signal Extraction and Emission Kartographer): processa dados simulados (ou observados) de levantamentos de rádio de maneira reprodutível e consistente, facilitando a análise científica dos dados.
 
-Observações: Esta versão utiliza '''Python 2.7''' e teve sua última atualização em '''Copyright 2014, ETH Zurich, Institute for Astronomy. Revision ea319207'''.
+Observações: Esta versão utiliza '''Python 2.7''' e teve sua última atualização em 2014: '''Copyright 2014, ETH Zurich, Institute for Astronomy. Revision ea319207'''.
 
 == 📃 Documentação Oficial ==
 [https://seek.readthedocs.io/en/latest/index.html Instruções de instalação Oficiais]
