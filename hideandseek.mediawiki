@@ -57,7 +57,7 @@ cp -r /scratch/app/anaconda_module/envs/hide-and-seek-0.1/seek-test .
 Nos diretórios teste diretório você verá uma série de arquivos utilizados para teste rápidos. 
 == Descrição dos Arquivos de Teste do HIDE ==
 
-Arquivos de Hide-Test
+Arquivos do diretório hide-seek-teste/Hide-Test
 {| class="wikitable sortable"
 ! Arquivo !! Função
 |-
@@ -142,7 +142,7 @@ Arquivos de Hide-Test
 | <code>test_load_beam_profile_plugin.py</code> || Verifica o carregamento de perfis de feixe do telescópio para simulações.
 |}
 
-Arquivos do diretório hide-test/res/ 
+Arquivos do diretório hide-seek-teste/hide-test/res/ 
 {| class="wikitable"
 ! Arquivo !! Função
 |-
@@ -154,7 +154,7 @@ Arquivos do diretório hide-test/res/
 
 == Descrição dos Arquivos de Teste do SEEK ==
 
-=== Arquivos de Teste ===
+Arquivos do diretório hide-seek-teste/seek-test/
 {| class="wikitable sortable"
 ! Arquivo !! Função
 |-
@@ -219,7 +219,7 @@ Arquivos do diretório hide-test/res/
 | <code>test_write_maps.py</code> || Testa a escrita de mapas processados em arquivos de saída.
 |}
 
-=== Arquivos do diretório seek-test/res/ ===
+Arquivos do diretório hide-seek-teste/seek-test/
 {| class="wikitable"
 ! Arquivo/Dir !! Função
 |-
