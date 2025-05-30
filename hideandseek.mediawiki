@@ -8,7 +8,7 @@
 
 Observações: Esta versão utiliza '''Python 2.7''' e teve sua última atualização em '''Copyright 2014, ETH Zurich, Institute for Astronomy. Revision ea319207'''.
 
-== Documentação Oficial ==
+== 📃 Documentação Oficial ==
 [https://seek.readthedocs.io/en/latest/index.html Instruções de instalação Oficiais]
 
 [https://cosmology.ethz.ch/research/software-lab/hide---seek.html#:~:text=HIDE%20forward%20models%20the%20entire%20radio%20survey%20system%20chain Página oficial do Hide&Seek ETH-Zurich]
@@ -434,4 +434,39 @@ srun hide --strategy-start=2016-03-21-00:00:00 --strategy-end=2016-03-21-01:00:0
 srun seek --file-prefix=./bgs_example_data --map-name=BGS_maps_test.hdf --verbose=True seek.config.process_survey_ff
 ```
 
+===📚 Documentação Adicional===
+Com o módulo carregado, acesse ajuda com o comando abaixo: 
+```
+module help hide-and-seek
+
+---------------------------- Module Specific Help for "hide-and-seek/0.1" -----------------------------
+	HIDE & SEEK - Simulacao e analise de levantamentos de radio
+
+	Configura o ambiente para o HIDE & SEEK instalado via Conda e carregado com um Enviromental Modu
+le
+	Caminho dos binarios: /scratch/app/anaconda_module/envs/hide-and-seek-0.1/bin
+
+
+Uso basico:
+  1. Prepare seus scripts Python para rodar HIDE e SEEK
+  2. Execute os comandos hide ou seek conforme a documentacao
+
+Exemplo de execucao:
+  hide --config config_hide.yaml
+  seek --input data_seek.fits --output results.fits
+Documentacao oficial e exemplos:
+  https://cosmology.ethz.ch/research/software-lab/hide---seek.html
+
+Ou utilize arquivos brutos para analise como no exemplo
+# Execucao do comando Hide 
+hide --strategy-start=2016-03-21-00:00:00 --strategy-end=2016-03-21-01:00:00 --verbose=True hide.config.
+bleien7m
+ # Execucao do comando Seek
+ seek --file-prefix=./bgs_example_data --map-name=BGS_maps_test.hdf --verbose=True seek.config.process_s
+urvey_ff
+Documentacao oficial deste exemplos:
+https://hide.readthedocs.io/en/latest/usage.html
+https://seek.readthedocs.io/en/latest/usage.html
+
+```
 
