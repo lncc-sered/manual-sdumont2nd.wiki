@@ -22,9 +22,18 @@ module load hide-and-seek/0.1
 HIDE & SEEK carregado com sucesso
 ```
 
-
 ===💻 Execução dos comando básico. ===
 
+Exemplos de uso com dos programas Hide e Seek:
+
+```
+# Execução do comando Hide 
+hide --strategy-start=2016-03-21-00:00:00 --strategy-end=2016-03-21-01:00:00 --verbose=True hide.config.bleien7m
+
+# Execução do comando Seek
+seek --file-prefix=./bgs_example_data --map-name=BGS_maps_test.hdf --verbose=True seek.config.process_survey_ff
+```
+Os arquivos para execução dos comando acima pode ser encontrados na pagina oficial de tutoriais dos programas-> [https://hide.readthedocs.io/en/latest/usage.html Hide] e [https://seek.readthedocs.io/en/latest/usage.html Seek]
 ==== Testes Automatizados com pytest ====
 
 Esta seção explica como executar as bibliotecas de teste do Hide and Seek utilizando o framework [https://docs.pytest.org/en/stable/ pytest], amplamente utilizado para testes em Python.
@@ -289,57 +298,140 @@ test/test_write_tod_plugin.py .                                                 
 test/test_add_rfi.py::TestAddRFIPlugin::test_add_rfi
   /home/rafalfs/downloads/hide-and-seek/hide/hide/plugins/add_rfi.py:60: VisibleDeprecationWarning: using a non-integer number instead of an integer will result in an error in the future
     self.ctx.tod_vx[pos_freq: pos_freq + Z.shape[0], pos_time: pos_time + Z.shape[1]] += Z
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+========================== 54 passed, 2 skipped, 18 warnings in 45.35 seconds ===========================
+
+```
+Imterpretação Dos Resultados do Teste Rápido e Observações:
+A maioria dos testes não gera arquivos permanentes: eles usam diretórios temporários via tempfile e removem tudo após o teste.
+
+{| class="wikitable"
+|+ Resultados dos Testes Unitários do HIDE
+! Arquivo de Teste !! Descrição do Plugin/Módulo Testado !! Status
+|-
+| test_M9703_gain.py || Testa o ganho para o sistema M9703 || ✔️ Passou
+|-
+| test_add_background.py || Adiciona ruído de fundo simulado ao sinal || ✔️ Passou
+|-
+| test_add_rfi.py || Injeta interferência de rádio frequência (RFI) no TOD || ✔️ Passou
+|-
+| test_add_rfi_phaseswitch.py || Injeta RFI com comutação de fase || ✔️✔️ Passou (2 testes)
+|-
+| test_apply_gain_plugin.py || Aplica curva de ganho ao TOD || ✔️ Passou
+|-
+| test_astro_signal_plugin.py || Injeta sinais astrofísicos no TOD || ✔️ Passou
+|-
+| test_background_noise_plugin.py || Gera ruído de fundo aleatório || ✔️ Passou
+|-
+| test_beam_providers.py || Testa modelos de feixe utilizados nas simulações || ✔️✔️✔️✔️✔️ Passou (5 testes)
+|-
+| test_bleien7m.py || Testa simulação de observação do telescópio Bleien 7m || ✔️ Passou
+|-
+| test_callisto_gain.py || Aplica ganho baseado em dados do projeto Callisto || ✔️ Passou
+|-
+| test_cleanup_plugin.py || Limpa dados intermediários do pipeline || ✔️ Passou
+|-
+| test_combine_signals_plugin.py || Combina múltiplos sinais no TOD || ✔️ Passou
+|-
+| test_coord_transform_plugin.py || Transforma coordenadas celestes e locais || ✔️ Passou
+|-
+| test_crosshair_strategy.py || Testa estratégia de observação em forma de cruz || ✔️ Passou
+|-
+| test_drift_scan.py || Testa observação tipo drift-scan || ✔️ Passou
+|-
+| test_earth_signal_plugin.py || Injeta sinais da Terra no TOD || ✔️ Passou
+|-
+| test_full_sky.py || Testa mapeamento do céu completo || ✔️ Passou
+|-
+| test_gsm.py || Gera céu simulado com base no modelo GSM || ✔️✔️✔️✔️ Passou (4 testes)
+|-
+| test_horizon_earth_signal.py || Testa sinal da Terra no horizonte || ✔️ Passou
+|-
+| test_load_beam_profile_plugin.py || Carrega perfis de feixe de antena || ✔️ Passou
+|-
+| test_map_frequency_plugin.py || Mapeia frequências para canais do TOD || ✔️ Passou
+|-
+| test_map_strategy_plugin.py || Aplica estratégias de mapeamento ao TOD || ✔️ Passou
+|-
+| test_noise_gen.py || Gera ruído sintético genérico || ✔️ Passou
+|-
+| test_pointsources.py || Injeta fontes pontuais no TOD || ✔️ Passou
+|-
+| test_qu_opt_coord_transform_plugin.py || Testa transformação coordenada otimizada para QU || ✔️ Passou
+|-
+| test_quaternion.py || Testa rotinas de quaternions para rotação celeste || ✔️✔️✔️✔️ Passou (4 testes)
+|-
+| test_reduce_frequency_plugin.py || Reduz resolução em frequência || ⏭️ Ignorado
+|-
+| test_reduce_signals_plugin.py || Reduz resolução temporal dos sinais || ✔️ Passou
+|-
+| test_scanning_strategy_plugin.py || Aplica estratégias de escaneamento || ✔️ Passou
+|-
+| test_scheduler.py || Testa agendador de observações || ✔️ Passou
+|-
+| test_scheduler_virtual.py || Testa agendamento com telescópio virtual || ✔️ Passou
+|-
+| test_sphere.py || Testa representações esféricas do céu || ✔️ Passou
+|-
+| test_static_astro_signal_provider.py || Injeta sinal astrofísico estático || ✔️ Passou
+|-
+| test_static_gsm.py || Usa versão estática do modelo GSM || ✔️✔️ Passou (2 testes)
+|-
+| test_trig_lookup.py || Usa tabelas de senos/cossenos para eficiência || ✔️✔️✔️✔️ Passou (4 testes)
+|-
+| test_write_calibration.py || Escreve dados de calibração em arquivos || ✔️ Passou
+|-
+| test_write_coords_plugin.py || Escreve coordenadas simuladas || ✔️ Passou
+|-
+| test_write_rfi.py || Escreve sinais de RFI injetados || ✔️ Passou
+|-
+| test_write_tod_fits_plugin.py || Escreve TOD em formato FITS || ⏭️ Ignorado
+|-
+| test_write_tod_phaseswitch_plugin.py || Escreve TOD com chaveamento de fase || ✔️ Passou
+|-
+| test_write_tod_plugin.py || Escreve TOD final no disco || ✔️ Passou
+|}
+
+
+O teste automatizado do pacote HIDE com o pytest, que avaliou os módulos e plugins disponíveis no diretório hide-test. O resultado mostrou que:
+*56 testes foram coletados no total.
+*54 testes passaram com sucesso (.)
+*2 testes foram pulados (s)
+*18 avisos (warnings) foram gerados, geralmente por uso de funcionalidades antigas (deprecated), especialmente do NumPy.
+
+Os alerta e aviso e principalmente "teste pulados" aqui mostrados ao final do teste são consequencida da falta de atualizações do codigo. Por utilizar versões antigas de bibliotecas como python 2.7 o codigo reporta o aviso "VisibleDeprecationWarning: using a non-integer number instead of an integer will result in an error in the future" isto significa que o codigo funciona agora, mas quebrará em futuras versões do NumPy. É recomendado que o usuário faça atualizações em seu codigo para se ajustar as versões de bibliotecas matemáticas exigidas pelo programas, com por exemplo o numpy, etc.
+Para mais informações visite a documentação oficial em [https://cosmology.ethz.ch/research/software-lab/hide---seek.html#:~:text=HIDE%20forward%20models%20the%20entire%20radio%20survey%20system%20chain ETH Zurich]
+
+===➡️ Execução via SLURM com Hide & Seek ===
+```
+#!/bin/bash
+#SBATCH --nodes=1                ### Solicita 1 nó de computação
+#SBATCH --ntasks-per-node=1      ### 1 tarefa por nó (não é necessário paralelismo para rodar testes unitários)
+#SBATCH --ntasks=1               ### Total de 1 tarefa
+#SBATCH -p lncc-h100_dev         ### Especifica a partição (fila) do cluster. Use a apropriada para o seu ambiente.
+#SBATCH -J hide-testes           ### Nome do job será "hide-testes"
+#SBATCH -o hide_output.log       ### Arquivo de saída padrão (stdout)
+#SBATCH -e hide_erros.log        ### Arquivo de erro padrão (stderr)
+
+### A partir daqui começa o ambiente de execução
+
+cd $SLURM_SUBMIT_DIR             ### Garante que o script será executado a partir do diretório onde foi submetido
+
+### Carrega o módulo com a instalação do HIDE&SEEK
+module load hide-and-seek/0.1
+
+### Executa os testes com pytest
+### O diretório "test" contém os arquivos test_*.py que serão executados automaticamente
+### A opção -v mostra a saída em modo "verbose" (mais informativo)
+pytest -v test/
+
+### Se quiser salvar um relatório em formato JUnit XML para uso em CI/CD, adicione:
+# pytest -v test/ --junitxml=relatorio-hide.xml
+### Ou executes os comando basicos necessários para seus trabalhos como no exemplo abaixo:
+# Execução do comando Hide 
+srun hide --strategy-start=2016-03-21-00:00:00 --strategy-end=2016-03-21-01:00:00 --verbose=True hide.config.bleien7m
+# Execução do comando Seek
+srun seek --file-prefix=./bgs_example_data --map-name=BGS_maps_test.hdf --verbose=True seek.config.process_survey_ff
 ```
 
 
-
-
- hide  seek 
-
-Este comando irá descobrir automaticamente todos os arquivos que começam com test_*.py e executar as funções que iniciam com test_.
-
-=== Exemplo de saída dos testes ===
-<pre> ============================= test session starts ============================= platform linux2 -- Python 2.7.18, pytest-2.9.2, py-1.8.0, pluggy-0.3.1 collected 5 items test_hide_and_seek.py::test_hide PASSED test_hide_and_seek.py::test_seek PASSED test_hide_and_seek.py::test_found PASSED test_hide_and_seek.py::test_not_found PASSED test_hide_and_seek.py::test_edge_cases PASSED ========================== 5 passed in 0.03 seconds =========================== </pre>
-
-Os testes indicam que todos os casos previstos foram executados com sucesso.
-
-=== Interpretando os resultados dos testes ===
-
-    PASSED – O teste passou sem erros.
-
-    FAILED – O teste falhou. O pytest exibirá a mensagem de erro detalhada indicando o motivo da falha.
-
-    SKIPPED – O teste foi ignorado por alguma razão configurada.
-
-Se algum teste falhar, verifique:
-
-    Se a versão do Python é 2.7
-
-    Se as dependências estão corretamente instaladas
-
-    Se o código fonte não foi modificado indevidamente
-
-=== Estrutura básica de um teste no pytest para Hide and Seek ===
-
-Exemplo simples de teste para a função hide:
-
-def test_hide():
-    obj = HideAndSeek()
-    result = obj.hide('player1')
-    assert result is True, "Esconder jogador deve retornar True"
-
-=== Informações adicionais ===
-
-    O código-fonte utiliza sintaxe e recursos compatíveis apenas com Python 2.7.
-
-    Para versões superiores do Python, recomenda-se adaptar o código antes de executar.
-
-    A última revisão do código está registrada como ea319207 no repositório oficial.
-
-== Referências ==
-
-    [https://docs.pytest.org/en/stable/ Pytest Documentation]
-
-    [https://github.com/youruser/hide-and-seek Hide and Seek GitHub repository]
-
-    [https://www.python.org/downloads/release/python-2718/ Python 2.7.18 Release]
