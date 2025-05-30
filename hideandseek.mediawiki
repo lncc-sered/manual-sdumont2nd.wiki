@@ -237,7 +237,7 @@ pytest hide-test
 O comando acima irá retornar a seguinte resposta no terminal abaixo:
 
 <pre>
-[rafaelfs@sdumont2nd5 hide]$ pytest test
+rafaelfs@sdumont2nd5 hide-test$ pytest test
 ========================================== test session starts ==========================================
 platform linux2 -- Python 2.7.15, pytest-4.6.11, py-1.11.0, pluggy-0.13.1
 rootdir: /home/rafalfs/downloads/hide-and-seek/hide
