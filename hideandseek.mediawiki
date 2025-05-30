@@ -48,16 +48,14 @@ cd hide/test
 Ou se preferir, para sua comodidade disponibilizamos os arquivos de teste dos programas Hide e Seek nos diretórios de instalação. Como alternativa aos comando anteriores, utilize os comandos abaixo: 
 
 ```
-mkdir hide-seek-teste
-cd hide-seek-teste
 cp -r /scratch/app/anaconda_module/envs/hide-and-seek-0.1/hide-test . 
 cp -r /scratch/app/anaconda_module/envs/hide-and-seek-0.1/seek-test . 
 
 ```
 Nos diretórios teste diretório você verá uma série de arquivos utilizados para teste rápidos. 
-== Descrição dos Arquivos de Teste do HIDE ==
+===== Descrição dos Arquivos de Teste do HIDE =====
 
-Arquivos do diretório hide-seek-teste/Hide-Test
+Arquivos do diretório /hide-test/test
 {| class="wikitable sortable"
 ! Arquivo !! Função
 |-
@@ -142,7 +140,7 @@ Arquivos do diretório hide-seek-teste/Hide-Test
 | <code>test_load_beam_profile_plugin.py</code> || Verifica o carregamento de perfis de feixe do telescópio para simulações.
 |}
 
-Arquivos do diretório hide-seek-teste/hide-test/res/ 
+Arquivos do diretório /hide-test/test/res/ 
 {| class="wikitable"
 ! Arquivo !! Função
 |-
@@ -152,9 +150,9 @@ Arquivos do diretório hide-seek-teste/hide-test/res/
 |}
 
 
-== Descrição dos Arquivos de Teste do SEEK ==
+===== Descrição dos Arquivos de Teste do SEEK =====
 
-Arquivos do diretório hide-seek-teste/seek-test/
+Arquivos do diretório /seek-test/test
 {| class="wikitable sortable"
 ! Arquivo !! Função
 |-
@@ -219,7 +217,7 @@ Arquivos do diretório hide-seek-teste/seek-test/
 | <code>test_write_maps.py</code> || Testa a escrita de mapas processados em arquivos de saída.
 |}
 
-Arquivos do diretório hide-seek-teste/seek-test/
+Arquivos do diretório /hide-test/test/res
 {| class="wikitable"
 ! Arquivo/Dir !! Função
 |-
@@ -231,6 +229,70 @@ Arquivos do diretório hide-seek-teste/seek-test/
 |-
 | <code>skymap/</code> || Diretório contendo mapas celestes gerados ou usados como referência durante os testes.
 |}
+
+De posso dos arquivos de teste, execute o comando "pytest" para realizar os teste com cada um dos arquivos listados nas tabelas acima. Utilize o comando abaixo seguido do diretório de teste de cada uma dos programas. No exemplo abaixo utilizamos os teste do programa Hide:
+<pre>
+pytest hide-test
+</pre>
+O comando acima irá retornar a seguinte resposta no terminal abaixo:
+
+<pre>
+[rafaelfs@sdumont2nd5 hide]$ pytest test
+========================================== test session starts ==========================================
+platform linux2 -- Python 2.7.15, pytest-4.6.11, py-1.11.0, pluggy-0.13.1
+rootdir: /home/rafalfs/downloads/hide-and-seek/hide
+collected 56 items                                                                                      
+
+test/test_M9703_gain.py .                                                                         [  1%]
+test/test_add_background.py .                                                                     [  3%]
+test/test_add_rfi.py .                                                                            [  5%]
+test/test_add_rfi_phaseswitch.py ..                                                               [  8%]
+test/test_apply_gain_plugin.py .                                                                  [ 10%]
+test/test_astro_signal_plugin.py .                                                                [ 12%]
+test/test_background_noise_plugin.py .                                                            [ 14%]
+test/test_beam_providers.py .....                                                                 [ 23%]
+test/test_bleien7m.py .                                                                           [ 25%]
+test/test_callisto_gain.py .                                                                      [ 26%]
+test/test_cleanup_plugin.py .                                                                     [ 28%]
+test/test_combine_signals_plugin.py .                                                             [ 30%]
+test/test_coord_transform_plugin.py .                                                             [ 32%]
+test/test_crosshair_strategy.py .                                                                 [ 33%]
+test/test_drift_scan.py .                                                                         [ 35%]
+test/test_earth_signal_plugin.py .                                                                [ 37%]
+test/test_full_sky.py .                                                                           [ 39%]
+test/test_gsm.py ....                                                                             [ 46%]
+test/test_horizon_earth_signal.py .                                                               [ 48%]
+test/test_load_beam_profile_plugin.py .                                                           [ 50%]
+test/test_map_frequency_plugin.py .                                                               [ 51%]
+test/test_map_strategy_plugin.py .                                                                [ 53%]
+test/test_noise_gen.py .                                                                          [ 55%]
+test/test_pointsources.py .                                                                       [ 57%]
+test/test_qu_opt_coord_transform_plugin.py .                                                      [ 58%]
+test/test_quaternion.py ....                                                                      [ 66%]
+test/test_reduce_frequency_plugin.py s                                                            [ 67%]
+test/test_reduce_signals_plugin.py .                                                              [ 69%]
+test/test_scanning_strategy_plugin.py .                                                           [ 71%]
+test/test_scheduler.py .                                                                          [ 73%]
+test/test_scheduler_virtual.py .                                                                  [ 75%]
+test/test_sphere.py .                                                                             [ 76%]
+test/test_static_astro_signal_provider.py .                                                       [ 78%]
+test/test_static_gsm.py ..                                                                        [ 82%]
+test/test_trig_lookup.py ....                                                                     [ 89%]
+test/test_write_calibration.py .                                                                  [ 91%]
+test/test_write_coords_plugin.py .                                                                [ 92%]
+test/test_write_rfi.py .                                                                          [ 94%]
+test/test_write_tod_fits_plugin.py s                                                              [ 96%]
+test/test_write_tod_phaseswitch_plugin.py .                                                       [ 98%]
+test/test_write_tod_plugin.py .                                                                   [100%]
+
+=========================================== warnings summary ============================================
+test/test_add_rfi.py::TestAddRFIPlugin::test_add_rfi
+  /home/rafalfs/downloads/hide-and-seek/hide/hide/plugins/add_rfi.py:60: VisibleDeprecationWarning: using a non-integer number instead of an integer will result in an error in the future
+    self.ctx.tod_vx[pos_freq: pos_freq + Z.shape[0], pos_time: pos_time + Z.shape[1]] += Z
+</pre>
+
+
+
 
 
  hide  seek 
