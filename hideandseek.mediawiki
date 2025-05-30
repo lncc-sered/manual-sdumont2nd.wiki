@@ -19,29 +19,221 @@ Instalação do Hide&Seek via ambiente Conda, localizada em: "/scratch/app/anaco
 e carregada como um módulo do Enviromental Modules com o comando abaixo:
 ```
 module load hide-and-seek/0.1
+HIDE & SEEK carregado com sucesso
 ```
 
 
-Carregamento via módulo de ambiente:
+===💻 Execução dos comando básico. ===
 
-== 🚦Testes Automatizados com pytest ==
+==== Testes Automatizados com pytest ====
 
-Esta seção explica como executar os testes da biblioteca Hide and Seek utilizando o framework [https://docs.pytest.org/en/stable/ pytest], amplamente utilizado para testes em Python.
+Esta seção explica como executar as bibliotecas de teste do Hide and Seek utilizando o framework [https://docs.pytest.org/en/stable/ pytest], amplamente utilizado para testes em Python.
 
 (pytest 2.9.2 é uma versão compatível com Python 2.7)
+(recomenda-se executar primeiro o exemplo oficial descrito abaixo para validação)
 
-=== Como rodar os testes ===
+Primeiro crie o diretório de teste "hide-seek-teste". Em seguida, clone a partir do repositório do cosmo-ethz os programas programa Hide e o SEEK. Nele você encontrará a pasta "test". Este diretório contem os arquivos necessários para realização do teste rápido de ambos os programas.
 
-    Clone o repositório do Hide and Seek:
 
-<pre> git clone https://github.com/youruser/hide-and-seek.git cd hide-and-seek </pre>
+<pre>
+mkdir hide-seek-teste
+cd hide-seek-teste
+git clone https://github.com/cosmo-ethz/hide.git
+git clone https://github.com/cosmo-ethz/seek.git
+</pre>
+Pós a clonagem entre no diretório de teste de qualquer programa baixado. Aqui vamos utilizar o diretório de teste do programa Hide :
+<pre>
+cd hide/test
+</pre>
+Ou se preferir, para sua comodidade disponibilizamos os arquivos de teste dos programas Hide e Seek nos diretórios de instalação. Como alternativa aos comando anteriores, utilize os comandos abaixo: 
 
-    Execute o pytest na raiz do projeto (onde está o arquivo test_hide_and_seek.py):
+```
+mkdir hide-seek-teste
+cd hide-seek-teste
+cp -r /scratch/app/anaconda_module/envs/hide-and-seek-0.1/hide-test . 
+cp -r /scratch/app/anaconda_module/envs/hide-and-seek-0.1/seek-test . 
 
-<pre> pytest </pre>
+```
+Nos diretórios teste diretório você verá uma série de arquivos utilizados para teste rápidos. 
+== Descrição dos Arquivos de Teste do HIDE ==
 
-Ou para mais detalhes da execução:
-<pre> pytest -v </pre>
+Arquivos de Hide-Test
+{| class="wikitable sortable"
+! Arquivo !! Função
+|-
+| <code>__init__.py</code> || Inicializa o pacote de testes, permitindo que seja tratado como um módulo Python.
+|-
+| <code>test_map_frequency_plugin.py</code> || Testa o plugin de mapeamento de frequência, que simula a varredura de frequências pelo telescópio.
+|-
+| <code>test_map_strategy_plugin.py</code> || Avalia estratégias de mapeamento, como varreduras em zigue-zague ou espiral.
+|-
+| <code>test_M9703_gain.py</code> || Verifica a aplicação de ganhos específicos do modelo M9703, utilizado na instrumentação.
+|-
+| <code>test_noise_gen.py</code> || Testa a geração de ruído instrumental e ambiental nos dados simulados.
+|-
+| <code>test_add_background.py</code> || Avalia a adição de sinais de fundo, como emissões galácticas difusas.
+|-
+| <code>test_pointsources.py</code> || Testa a simulação de fontes pontuais, como estrelas ou quasares.
+|-
+| <code>test_add_rfi.py</code> || Verifica a introdução de interferência de radiofrequência (RFI) nos dados simulados.
+|-
+| <code>test_qu_opt_coord_transform_plugin.py</code> || Testa transformações de coordenadas otimizadas para dados de polarização Q e U.
+|-
+| <code>test_quaternion.py</code> || Avalia operações com quaternions, úteis para representar rotações tridimensionais.
+|-
+| <code>test_apply_gain_plugin.py</code> || Testa a aplicação de ganhos instrumentais aos dados simulados.
+|-
+| <code>test_reduce_frequency_plugin.py</code> || Verifica a redução da resolução em frequência dos dados.
+|-
+| <code>test_astro_signal_plugin.py</code> || Testa a simulação de sinais astronômicos específicos.
+|-
+| <code>test_reduce_signals_plugin.py</code> || Avalia a redução ou filtragem de sinais nos dados simulados.
+|-
+| <code>test_background_noise_plugin.py</code> || Testa a adição de ruído de fundo nos dados.
+|-
+| <code>test_scanning_strategy_plugin.py</code> || Verifica diferentes estratégias de varredura do céu pelo telescópio.
+|-
+| <code>test_beam_providers.py</code> || Testa a modelagem do feixe do telescópio, essencial para simular a resposta angular.
+|-
+| <code>test_scheduler.py</code> || Avalia o agendamento de observações, determinando quando e onde o telescópio observa.
+|-
+| <code>test_scheduler_virtual.py</code> || Testa um agendador virtual, possivelmente para simulações sem hardware real.
+|-
+| <code>test_callisto_gain.py</code> || Verifica a aplicação de ganhos específicos do instrumento CALLISTO.
+|-
+| <code>test_sphere.py</code> || Testa operações relacionadas à esfera celeste, como projeções e coordenadas.
+|-
+| <code>test_cleanup_plugin.py</code> || Avalia a limpeza de dados simulados, removendo artefatos ou inconsistências.
+|-
+| <code>test_static_astro_signal_provider.py</code> || Testa a provisão de sinais astronômicos estáticos, que não variam com o tempo.
+|-
+| <code>test_combine_signals_plugin.py</code> || Verifica a combinação de múltiplos sinais simulados em um único conjunto de dados.
+|-
+| <code>test_static_gsm.py</code> || Testa o uso do Modelo Global de Céu (GSM) estático para simular emissões galácticas.
+|-
+| <code>test_coord_transform_plugin.py</code> || Avalia transformações de coordenadas entre diferentes sistemas de referência.
+|-
+| <code>test_trig_lookup.py</code> || Testa tabelas de consulta trigonométricas para acelerar cálculos.
+|-
+| <code>test_crosshair_strategy.py</code> || Verifica a estratégia de varredura em forma de mira (crosshair) pelo telescópio.
+|-
+| <code>test_write_calibration.py</code> || Testa a escrita de dados de calibração nos arquivos de saída.
+|-
+| <code>test_drift_scan.py</code> || Avalia a simulação de varreduras por deriva, onde o telescópio permanece fixo enquanto o céu se move.
+|-
+| <code>test_write_coords_plugin.py</code> || Testa a escrita de coordenadas nos arquivos de saída.
+|-
+| <code>test_earth_signal_plugin.py</code> || Verifica a simulação de sinais provenientes da Terra, como interferências humanas.
+|-
+| <code>test_write_rfi.py</code> || Testa a escrita de dados de interferência de radiofrequência nos arquivos de saída.
+|-
+| <code>test_full_sky.py</code> || Avalia a simulação de observações de todo o céu.
+|-
+| <code>test_write_tod_fits_plugin.py</code> || Testa a escrita de dados simulados no formato FITS, padrão em astronomia.
+|-
+| <code>test_gsm.py</code> || Verifica a integração com o Modelo Global de Céu (GSM) para simular emissões galácticas.
+|-
+| <code>test_write_tod_phaseswitch_plugin.py</code> || Testa a escrita de dados simulados com comutação de fase nos arquivos de saída.
+|-
+| <code>test_horizon_earth_signal.py</code> || Avalia a simulação de sinais da Terra no horizonte do telescópio.
+|-
+| <code>test_write_tod_plugin.py</code> || Testa a escrita de dados simulados (Time-Ordered Data) nos arquivos de saída.
+|-
+| <code>test_load_beam_profile_plugin.py</code> || Verifica o carregamento de perfis de feixe do telescópio para simulações.
+|}
+
+Arquivos do diretório hide-test/res/ 
+{| class="wikitable"
+! Arquivo !! Função
+|-
+| <code>HIMap_20150504_175242_02.fit.gz</code> || Mapa de intensidade de hidrogênio neutro simulado.
+|-
+| <code>schedule.txt</code> || Arquivo de agendamento de observações para testes.
+|}
+
+
+== Descrição dos Arquivos de Teste do SEEK ==
+
+=== Arquivos de Teste ===
+{| class="wikitable sortable"
+! Arquivo !! Função
+|-
+| <code>__init__.py</code> || Inicializa o pacote de testes, permitindo que a pasta seja tratada como módulo Python.
+|-
+| <code>test_astro_sources.py</code> || Testa a manipulação e inclusão de fontes astronômicas nos mapas.
+|-
+| <code>test_background_removal.py</code> || Verifica os algoritmos de remoção de fundo dos dados de TOD (Time-Ordered Data).
+|-
+| <code>test_calibration.py</code> || Testa a aplicação de calibração nos dados de TOD.
+|-
+| <code>test_calibration_transit.py</code> || Avalia a calibração por trânsitos de fontes conhecidas.
+|-
+| <code>test_create_maps.py</code> || Testa a geração de mapas a partir de dados de TOD processados.
+|-
+| <code>test_filter_mapper.py</code> || Avalia mapeamento com filtros aplicados aos dados.
+|-
+| <code>test_filter_variance_mapper.py</code> || Testa o mapeamento com variação estatística após aplicação de filtros.
+|-
+| <code>test_find_nested_files_plugin.py</code> || Testa um plugin para localizar arquivos aninhados dentro de diretórios.
+|-
+| <code>test_fitting.py</code> || Avalia algoritmos de ajuste (fitting) de modelos aos dados astronômicos.
+|-
+| <code>test_healpy_mapper.py</code> || Testa o mapeamento de dados usando a biblioteca HEALPix (via healpy).
+|-
+| <code>test_load_data_plugin.py</code> || Verifica a funcionalidade de carregamento de dados via plugin.
+|-
+| <code>test_make_maps.py</code> || Testa a criação de mapas a partir de dados simulados ou reais.
+|-
+| <code>test_map_file_paths_plugin.py</code> || Avalia o gerenciamento de caminhos de arquivos de mapas.
+|-
+| <code>test_map_indicies.py</code> || Testa a indexação de pixels em mapas (geralmente HEALPix).
+|-
+| <code>test_mask_artefacts.py</code> || Verifica a aplicação de máscaras para remoção de artefatos em mapas.
+|-
+| <code>test_mask_objects.py</code> || Testa a criação de máscaras para objetos específicos nos mapas.
+|-
+| <code>test_minimal.py</code> || Teste mínimo para verificar se o pipeline principal funciona com o mínimo de dados.
+|-
+| <code>test_pre_process_tod.py</code> || Testa o pré-processamento dos dados temporais (TOD).
+|-
+| <code>test_process_coords.py</code> || Verifica o processamento das coordenadas associadas aos dados.
+|-
+| <code>test_process_survey.py</code> || Testa o processamento de dados de uma campanha de observações (survey).
+|-
+| <code>test_reduce_map_indicies.py</code> || Avalia a redução ou compressão da indexação dos mapas.
+|-
+| <code>test_reduce_maps_plugin.py</code> || Testa a redução de mapas completos por meio de plugins (ex: rebinning).
+|-
+| <code>test_remove_rfi.py</code> || Verifica a remoção de interferência de radiofrequência dos dados.
+|-
+| <code>test_restructure_tod.py</code> || Testa a reestruturação ou reagrupamento dos dados TOD.
+|-
+| <code>test_simple_mapper.py</code> || Teste de um mapeador simples para validações rápidas.
+|-
+| <code>test_simple_variance_mapper.py</code> || Testa um mapeador simples que também calcula variância por pixel.
+|-
+| <code>test_sum_threshold.py</code> || Avalia algoritmos de detecção baseados em limiar de soma dos dados.
+|-
+| <code>test_tod_utils.py</code> || Testa funções utilitárias para manipular dados de TOD.
+|-
+| <code>test_write_maps.py</code> || Testa a escrita de mapas processados em arquivos de saída.
+|}
+
+=== Arquivos do diretório seek-test/res/ ===
+{| class="wikitable"
+! Arquivo/Dir !! Função
+|-
+| <code>coords/</code> || Diretório contendo dados de coordenadas usados nos testes.
+|-
+| <code>data/</code> || Conjunto de dados de exemplo utilizados pelos testes automatizados.
+|-
+| <code>simple_tod.hdf</code> || Arquivo HDF5 contendo dados de TOD simulados simples, usado em testes básicos.
+|-
+| <code>skymap/</code> || Diretório contendo mapas celestes gerados ou usados como referência durante os testes.
+|}
+
+
+ hide  seek 
 
 Este comando irá descobrir automaticamente todos os arquivos que começam com test_*.py e executar as funções que iniciam com test_.
 
