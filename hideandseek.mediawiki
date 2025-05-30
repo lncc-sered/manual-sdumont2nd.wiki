@@ -1,4 +1,4 @@
-= Hide and Seek  =
+= Hide and Seek - Cosmology Research Group ETH Zurich =
 =EM CONSTRUÇÃO
 
 '''Hide and Seek''' desenvolvido pelo grupo de Cosmologia da ETH Zurich, consiste em dois pacotes de software independentes voltados para simulação e análise de dados de levantamentos de rádio com antenas de prato único.
