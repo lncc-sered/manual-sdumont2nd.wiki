@@ -1,20 +1,32 @@
 = Hide and Seek  =
 =EM CONSTRUÇÃO
 
-'''Hide and Seek''' é uma biblioteca/teste simples para problemas de
+'''Hide and Seek''' desenvolvido pelo grupo de Cosmologia da ETH Zurich, consiste em dois pacotes de software independentes voltados para simulação e análise de dados de levantamentos de rádio com antenas de prato único.
 
-Esta versão utiliza '''Python 2.7''' e teve sua última atualização em '''Copyright 2014, ETH Zurich, Institute for Astronomy. Revision ea319207'''.
+*HIDE (HI Data Emulator): simula toda a cadeia do sistema de levantamento de rádio, permitindo modelar de forma realista como os dados seriam coletados em observações reais.
+*SEEK (Signal Extraction and Emission Kartographer): processa dados simulados (ou observados) de levantamentos de rádio de maneira reprodutível e consistente, facilitando a análise científica dos dados.
+
+Observações: Esta versão utiliza '''Python 2.7''' e teve sua última atualização em '''Copyright 2014, ETH Zurich, Institute for Astronomy. Revision ea319207'''.
 
 == Documentação Oficial ==
+[https://seek.readthedocs.io/en/latest/index.html Instruções de instalação Oficiais]
 
-    [https://pypi.org/project/hide-and-seek/ Página oficial do Hide and Seek (PyPI)]
+[https://cosmology.ethz.ch/research/software-lab/hide---seek.html#:~:text=HIDE%20forward%20models%20the%20entire%20radio%20survey%20system%20chain Página oficial do Hide&Seek ETH-Zurich]
 
-== 🚦 Testes Automatizados com pytest ==
+=== 🗂️ Local da Instalação e Carregando Module ===
+Instalação do Hide&Seek via ambiente Conda, localizada em: "/scratch/app/anaconda_module/envs/hide-and-seek-0.1"
+
+e carregada como um módulo do Enviromental Modules com o comando abaixo:
+```
+module load hide-and-seek/0.1
+```
+
+
+Carregamento via módulo de ambiente:
+
+== 🚦Testes Automatizados com pytest ==
 
 Esta seção explica como executar os testes da biblioteca Hide and Seek utilizando o framework [https://docs.pytest.org/en/stable/ pytest], amplamente utilizado para testes em Python.
-
-
-
 
 (pytest 2.9.2 é uma versão compatível com Python 2.7)
 
