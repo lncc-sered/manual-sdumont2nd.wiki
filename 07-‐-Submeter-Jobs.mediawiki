@@ -260,6 +260,17 @@ Apesar desse aviso, o teste descrito acima funcionou corretamente.
 
 ===Outros casos/combinações===
 
+* Intel OneAPI + Intel MPI
+
+A sequência de comandos, dentro do script, deve ser:
+```
+...
+module load intel_oneapi/2025.1
+EXEC="/scratch/app/npb/MPI/cg.D.64_intel1api"
+srun $EXEC 
+```
+
+
 * Intel OneAPI + OpenMPI 4
 
 A sequência de comandos, dentro do script, deve ser:
