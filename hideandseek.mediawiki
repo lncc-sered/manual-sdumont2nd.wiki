@@ -34,11 +34,15 @@ hide --strategy-start=2016-03-21-00:00:00 --strategy-end=2016-03-21-01:00:00 --v
 seek --file-prefix=./bgs_example_data --map-name=BGS_maps_test.hdf --verbose=True seek.config.process_survey_ff
 ```
 Os arquivos para execução dos comando acima pode ser encontrados na pagina oficial de tutoriais dos programas-> [https://hide.readthedocs.io/en/latest/usage.html Hide] e [https://seek.readthedocs.io/en/latest/usage.html Seek]
+
+
+==🎓 Tutorial de execução do test Rápido ==
 ==== Testes Automatizados com pytest ====
 
 Esta seção explica como executar as bibliotecas de teste do Hide and Seek utilizando o framework [https://docs.pytest.org/en/stable/ pytest], amplamente utilizado para testes em Python.
-
 (pytest 2.9.2 é uma versão compatível com Python 2.7)
+
+
 (recomenda-se executar primeiro o exemplo oficial descrito abaixo para validação)
 
 Primeiro crie o diretório de teste "hide-seek-teste". Em seguida, clone a partir do repositório do cosmo-ethz os programas programa Hide e o SEEK. Nele você encontrará a pasta "test". Este diretório contem os arquivos necessários para realização do teste rápido de ambos os programas.
