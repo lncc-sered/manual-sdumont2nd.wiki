@@ -256,6 +256,33 @@ Component: munge
 
 Apesar desse aviso, o teste descrito acima funcionou corretamente.
 
+----
+
+===Outros casos/combinações===
+
+* Intel OneAPI + OpenMPI 4
+
+A sequência de comandos, dentro do script, deve ser:
+```
+...
+module load intel_oneapi/2025.1
+module load openmpi/intel1api/4.1.6.15.1
+EXEC="/scratch/app/npb/MPI/cg.D.64_ompi4_intel1api"
+srun --mpi=pmi2 $EXEC 
+```
+
+* Intel OneAPI + OpenMPI 5
+A sequência de comandos, dentro do script, deve ser:
+```
+...
+module load intel_oneapi/2025.1
+module load openmpi/intel1api/5.0.5.1.0
+EXEC="/scratch/app/npb/MPI/cg.D.64_ompi5_intel1api"
+#EVITAR AVISO SOBRE O COMPOMENTE PSEC/MUNGE DO PMIX
+export PMIX_MCA_psec=^munge
+srun $EXEC 
+```
+
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs Início]
 ----
 
@@ -299,6 +326,8 @@ srun -c $SLURM_CPUS_PER_TASK $EXEC
 
 Submeter o job através do comando:
  sbatch rodaropenmp.srm
+
+
 
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs Início]
