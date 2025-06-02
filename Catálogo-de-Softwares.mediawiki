@@ -19,9 +19,6 @@ Versão: 1.0
 |GPU H100 e GPU GH200
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/CP2K Exemplos]
 |-
-|G16 - Gaussian
-|
-|EM CONSTRUÇÃO
 |-
 |GROMACS
 |GPU H100, GPU GH200 e APU MI300A
