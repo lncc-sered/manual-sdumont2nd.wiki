@@ -48,9 +48,9 @@ Versão: 1.0
 |GPU H100 e GPU GH200
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/Quantum-Espresso Exemplos]
 |-
-|Roseta
+|Rosetta/PyRosetta
 |
-|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/Rosetta/PyRosetta Exemplos]
+|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/rosetta-pyrosetta Exemplos]
 |-
 | TENSORFLOW
 |GPU H100 e GPU GH200
