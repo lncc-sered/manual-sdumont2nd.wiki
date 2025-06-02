@@ -49,7 +49,7 @@ Versão: 1.0
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/Quantum-Espresso Exemplos]
 |-
 |Rosetta/PyRosetta
-|
+|CPU e GPU H100
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/rosetta-pyrosetta Exemplos]
 |-
 | TENSORFLOW
