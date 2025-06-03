@@ -78,3 +78,23 @@ Tutorial utilizado: "[https://docs.rosettacommons.org/demos/latest/tutorials/den
 Para melhor compreensão deste tutorial recomendamos também a leitura dos link -> [https://docs.rosettacommons.org/demos/latest/tutorials/How_To_Read_These_Tutorials/Tutorial_Setup Como interpretar nosso tutoriais] & [https://docs.rosettacommons.org/docs/latest/getting_started/Getting-Started#introductory-rosetta-tutorials_use-on-supercomputer-clusters Iniciação ao Rosetta]
 
 A documentação completa de todos os tutoriais, Demonstrações e protocolos, bem como a aquisição dos arquivos utilizados neste tutorial estão disponíveis no link -> [https://docs.rosettacommons.org/demos/latest/Home#obtaining-tutorial-materials Rosetta Tutorials, Demos, and Protocol Captures]
+
+Para facilitar a execução do tutorial teste, crie um diretório. Em segunda clone a partir do repositório do RosettaCommons o diretório de demonstrações do Rosetta. Nele você encontrará a pasta "exemple". Este diretório contem os arquivos necessários para realização deste Tutorial Básico.
+
+```
+mkdir tutorial-rosetta
+cd tutorial-rosetta
+git clone https://github.com/RosettaCommons/demos.git
+cd demos
+```
+Ou copie o diretório "demos" que estão disponível no caminho " /scratch/app/anaconda_module/envs/rosetta_371_mpich/rosetta.binary.linux.release-371/main/demos" para sua pasta de execução do teste com os comando abaixo:
+```
+mkdir tutorial-foldseek
+cd tutorial-foldseek
+cp -r /scratch/app/anaconda_module/envs/rosetta_371_mpich/rosetta.binary.linux.release-371/main/demos .
+
+# Navegue até o diretório de 
+cd demos/tutorials/denovo_structure_prediction/input_files/
+
+```
+
