@@ -113,7 +113,7 @@ O Conteúdo do diretório input_files
 | Fragmentos de 3 resíduos.
 |-
 | aa2LZMA03_05.200_v1_3
-| Fragmentos de 3 resíduos.Usados para modelar conformações locais (e.g., ângulos diedros φ/ψ).
+| Fragmentos de 3 resíduos. Usados para modelar conformações locais (e.g., ângulos diedros φ/ψ).
 |-
 |aa2LZMA09_05.200_v1_3
 |Fragmentos de 9 resíduos. Guiam a formação de estruturação secundária (e.g., α-hélices, folhas-β)
@@ -125,8 +125,28 @@ O Conteúdo do diretório input_files
 |options.short 
 |Versão simplificada para testes rápidos.
 |-
-|-
-|
-|
-|-
 |} 
+
+Conteúdo do arquivo "options" comentado:
+
+``` 
+# Configurações principais:
+-in:file:native input_files/2LZMA.pdb    # Estrutura de referência para ROOT MEAN SQUARE DEVIATION - RMSD
+-in:file:fasta input_files/2LZMA.fasta   # Sequência alvo
+-in:file:frag3 input_files/aa2LZMA03_05.200_v1_3
+-in:file:frag9 input_files/aa2LZMA09_05.200_v1_3
+
+# Parâmetros do protocolo:
+-abinitio:relax                          # Combina Abinitio + Relax
+-abinitio:increase_cycles 10             # Aumenta ciclos de Monte Carlo
+-abinitio:rg_reweight 0.5                # Peso do raio de giração (compactação)
+-abinitio:rsd_wt_helix 0.5               # Peso para resíduos em hélices
+-abinitio:rsd_wt_loop 0.5                # Peso para resíduos em loops
+
+# Saída:
+-out:pdb                                 # Gera arquivos PDB
+-out:nstruct 1                           # Número de modelos a gerar
+-out:file:scorefile score.sc             # Arquivo de scores
+-overwrite                               # Sobrescreve arquivos existentes
+
+```
