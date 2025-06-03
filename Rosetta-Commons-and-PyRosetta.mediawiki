@@ -1,0 +1,25 @@
+=Rosetta Commons & PyRosetta=
+
+[https://rosettacommons.org/ Página oficial do Rosetta]
+Documentação e tutoriais oficiais:
+[https://docs.rosettacommons.org/demos/latest/Home#obtaining-tutorial-materials Rosetta Tutorials, Demos, and Protocol Captures]
+
+Recomenda-se começar as leituras [https://docs.rosettacommons.org/docs/latest/getting_started/Getting-Started Iniciando no Rosetta].
+Para melhor compreensão do tutorial, leia antes [https://docs.rosettacommons.org/demos/latest/tutorials/How_To_Read_These_Tutorials/Tutorial_Setup Como ler e interpretar este tutorial]
+Recomendamos também como primeiro tutorial “[https://docs.rosettacommons.org/demos/latest/tutorials/denovo_structure_prediction/Denovo_structure_prediction "De novo structure prediction" - By Sebastian Rämisch]”. Este tutorial ensinará como prever estruturas de proteínas a partir de uma sequência de aminoácidos. Você preverá a estrutura da lisozima do bacteriófago T4 usando o enovelamento de proteínas ab initio. Ao final do tutorial, os resultados serão comparados com a estrutura nativa, disponível no PDB.  
+
+
+Versão utilizada neste cluster: Rosetta 2025.22 and PyRosetta 2025.22
+
+===🗂️ Local da Instalação e Carregando Module ===
+
+Instalação do Rosetta and PyRosetta  localizada em:
+```
+/scratch/app/xxxx
+```
+Carregamento via módulo de ambiente:
+
+Utilize os comando abaixo para carregar e visualizar todos os módulos compatíveis com CPU: 
+```
+module load xxxx
+module avail 
