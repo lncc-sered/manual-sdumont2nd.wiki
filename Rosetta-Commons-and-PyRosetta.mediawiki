@@ -165,7 +165,7 @@ Etapas internas do protocolo:
 
 1 -Geração de conformações iniciais: Usa fragmentos para criar estruturas aleatórias.
 
-2- Fase de "Quebra": Monte Carlo com alta temperatura para explorar espaço conformacional.
+2- Fase de "Monte Carlo": Aplicação do algoritmo de Monte Carlo com alta temperatura para explorar espaço conformacional.
 
 3- Fase de "Refinamento": Simulated Annealing para otimizar energia.
 
@@ -187,3 +187,12 @@ Etapas internas do protocolo:
 | Formato compacto para armazenar múltiplos modelos
 |-
 |} 
+
+Entendendo o arquivo score.sc
+```
+SCORE: total_score dslf_fa13    fa_atr    fa_rep ... 
+ -215.678    0.000  -129.541    32.117 ... 
+
+```
+* total_score: Energia total do modelo (valores mais baixos = melhores).
+* rmsd: RMSD em relação à estrutura nativa (se fornecido).
