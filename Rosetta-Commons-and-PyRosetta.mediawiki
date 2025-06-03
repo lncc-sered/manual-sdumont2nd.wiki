@@ -162,9 +162,13 @@ Ainda, localizado no diretório "demos/tutorials/denovo_structure_prediction/inp
 ```
 
 Etapas internas do protocolo:
+
 1 -Geração de conformações iniciais: Usa fragmentos para criar estruturas aleatórias.
+
 2- Fase de "Quebra": Monte Carlo com alta temperatura para explorar espaço conformacional.
+
 3- Fase de "Refinamento": Simulated Annealing para otimizar energia.
+
 4- Relaxamento rápido: Minimização de energia com restrições
 
 
