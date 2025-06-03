@@ -95,5 +95,38 @@ cp -r /scratch/app/anaconda_module/envs/rosetta_371_mpich/rosetta.binary.linux.r
 
 # Navegue até o diretório de 
 cd demos/tutorials/denovo_structure_prediction/input_files/
+# Liste o conteúdo do diretório input_files
+ls
+2LZMA.fasta  2LZMA.pdb  aa2LZMA03_05.200_v1_3  aa2LZMA09_05.200_v1_3  options  options.short
 ```
+O Conteúdo do diretório input_files
 
+📥 Tabela 1 – Arquivos de Entrada
+{| class="wikitable"
+! Arquivo
+! Descrição
+|-
+| 2LZMA.fasta
+| Sequência da proteína em formato FASTA.
+|-
+| 2LZMA.pdb
+| Fragmentos de 3 resíduos.
+|-
+| aa2LZMA03_05.200_v1_3
+| Fragmentos de 3 resíduos.Usados para modelar conformações locais (e.g., ângulos diedros φ/ψ).
+|-
+|aa2LZMA09_05.200_v1_3
+|Fragmentos de 9 resíduos. Guiam a formação de estruturação secundária (e.g., α-hélices, folhas-β)
+|-
+|options 
+|Arquivo de configuração principal
+|-
+|-
+|options.short 
+|Versão simplificada para testes rápidos.
+|-
+|-
+|
+|
+|-
+|} 
