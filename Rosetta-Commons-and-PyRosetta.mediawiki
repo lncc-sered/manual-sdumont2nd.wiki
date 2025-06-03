@@ -3,25 +3,78 @@
 
 [https://rosettacommons.org/ Página oficial do Rosetta]
 Documentação e tutoriais oficiais:
-[https://docs.rosettacommons.org/demos/latest/Home#obtaining-tutorial-materials Rosetta Tutorials, Demos, and Protocol Captures]
+[https://docs.rosettacommons.org/demos/latest/Home#obtaining-tutorial-materials Rosetta Tutorials, Demos, and Protocol Captures].
+
+[https://docs.rosettacommons.org/docs/latest/getting_started/Rosetta-canon Principais publicações e Referências.]
 
 Recomenda-se começar as leituras [https://docs.rosettacommons.org/docs/latest/getting_started/Getting-Started Iniciando no Rosetta].
 
-Para melhor compreensão do tutorial, leia antes [https://docs.rosettacommons.org/demos/latest/tutorials/How_To_Read_These_Tutorials/Tutorial_Setup Como ler e interpretar este tutorial]
-Recomendamos também como primeiro tutorial [https://docs.rosettacommons.org/demos/latest/tutorials/denovo_structure_prediction/Denovo_structure_prediction "De novo structure prediction" - By Sebastian Rämisch]”. Este tutorial ensinará como prever estruturas de proteínas a partir de uma sequência de resíduos de aminoácidos. Você preverá a estrutura da lisozima do bacteriófago T4 usando o enovelamento de proteínas ab initio. Ao final do tutorial, os resultados serão comparados com a estrutura nativa, disponível no PDB.  
+A diferença entre Rosetta e PyRosetta
+
+Tanto Rosetta quanto PyRosetta são suítes de software abrangentes para projeto e modelagem de estruturas macromoleculares. Ambas utilizam uma biblioteca de ferramentas de modelagem macromolecular escritas em C++. Rosetta fornece uma interface para essas bibliotecas com executáveis ​​de linha de comando compilados, enquanto PyRosetta fornece acesso por meio de uma interface em linguagem de programação Python. 
+Tanto Rosetta quanto PyRosetta são capazes de alcançar resultados semelhantes de projeto e modelagem. A escolha de qual usar depende da preferência pessoal. A interface padrão do Rosetta é ideal para quem busca incorporar a modelagem macromolecular em um fluxo de trabalho orientado à linha de comando, enquanto PyRosetta é a escolha ideal para quem prefere usar um fluxo de trabalho de script Python ou precisa da flexibilidade que uma interface de biblioteca mais direta pode oferecer.  
+
+Foram instaladas duas versões diferentes do Rosetta no SDumont2nd:
+{| class="wikitable" style="text-align:center; font-size:small;"
+|- style="font-weight:bold; background-color:#c0c0c0;"
+!Versão 
+!Descrição 
+|-
+|2025.22_py3.12_mpich
+|Versão empacotada pelo Conda com base no commit exato do repositório Git release/2025.22. Utiliza como base o Python 3.12.
+|-
+|371_release_py3.9_mpich
+|Número da release publicada no portal RosettaCommons, sem ligação direta (pelo nome) ao hash Git ou data. É um sistema de numeração próprio. Utiliza como base o Python 3.9. 
+|-
+|}
 
 
-Versão utilizada neste cluster: Rosetta 2025.22 and PyRosetta 2025.22
-
-===🗂️ Local da Instalação e Carregando Module ===
+==🗂️ Local da Instalação e Carregando Module ==
 
 Instalação do Rosetta and PyRosetta  localizada em:
 ```
-/scratch/app/xxxx
+# Rosetta 2025.22
+/scratch/app/anaconda_module/envs/rosetta_and_pyrosetta/2025.22_mpich
+
+# Rosetta Release 371
+/scratch/app/anaconda_module/envs/rosetta_371_mpich
 ```
+
+Carregamento via módulo de ambiente:
+"
+Utilize os comando abaixo para visualizar todos os módulos compatíveis com CPU: 
+```
+module avail 
+
+-------------------------------------- /scratch/app/modulefiles ---------------------------------------
+   amd-compilers/5.0.0         hide-and-seek/0.1
+   amd-libraries/5.0.0         intel_oneapi/2025.0
+   amd-uprof/5.0               intel_oneapi/2025.1                           (D)
+   anaconda3/2024.10           mpich/4.3.0
+   arch_apu_amd/current        nvhpc/25.1
+   arch_arm/current            orca/6.0_openmpi-4.1.6_avx2
+   arch_cpu_amd/current        paraview/5.13.3
+   arch_gpu/current      >>>>>>rosetta_and_pyrosetta/371_release_py3.9_mpich <<<<<<<
+   arch_gpu_sc/current   >>>>>>rosetta_and_pyrosetta/2025.22_py3.12_mpich    <<<<<<<
+   cmake/4.0                   siesta/5.2_openmpi-5.0
+   fftw/3.3_openmpi-4.1_gnu    tensorflow/2.19.0
+
+
+-------------------------------------------------------------------------------------------
+```
+
+Após localiza-lo, carregue uma das versões, rosetta_and_pyrosetta/371_release_py3.9_mpich ou rosetta_and_pyrosetta/2025.22_py3.12_mpich com um dos comando abaixo:
+
 Carregamento via módulo de ambiente:
 
-Utilize os comando abaixo para carregar e visualizar todos os módulos compatíveis com CPU: 
+No exemplo abaixo carregamos a versão 371_release: 
 ```
-module load xxxx
-module avail 
+module load rosetta_and_pyrosetta/371_release_py3.9_mpich
+
+==🎓 Tutorial rápido para Execução teste Rosetta ==
+
+Tutorial utilizado: "[https://docs.rosettacommons.org/demos/latest/tutorials/denovo_structure_prediction/Denovo_structure_prediction De novo structure prediction]" Escrito por Sebastian Rämisch - raemisch@scripps.edu
+
+Para melhor compreensão deste tutorial recomendamos também a leitura dos link -> [https://docs.rosettacommons.org/demos/latest/tutorials/How_To_Read_These_Tutorials/Tutorial_Setup Como interpretar nosso tutoriais] & [https://docs.rosettacommons.org/docs/latest/getting_started/Getting-Started#introductory-rosetta-tutorials_use-on-supercomputer-clusters Iniciação ao Rosetta]
+
+A documentação completa de todos os tutoriais, Demonstrações e protocolos, bem como a aquisição dos arquivos utilizados neste tutorial estão disponíveis no link -> [https://docs.rosettacommons.org/demos/latest/Home#obtaining-tutorial-materials Rosetta Tutorials, Demos, and Protocol Captures]
