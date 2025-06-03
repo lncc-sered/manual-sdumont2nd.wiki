@@ -70,9 +70,9 @@ Carregamento via módulo de ambiente:
 No exemplo abaixo carregamos a versão 371_release: 
 ```
 module load rosetta_and_pyrosetta/371_release_py3.9_mpich
+```
 
 ==🎓 Tutorial rápido para Execução teste Rosetta ==
-
 Tutorial utilizado: "[https://docs.rosettacommons.org/demos/latest/tutorials/denovo_structure_prediction/Denovo_structure_prediction De novo structure prediction]" Escrito por Sebastian Rämisch - raemisch@scripps.edu
 
 Para melhor compreensão deste tutorial recomendamos também a leitura dos link -> [https://docs.rosettacommons.org/demos/latest/tutorials/How_To_Read_These_Tutorials/Tutorial_Setup Como interpretar nosso tutoriais] & [https://docs.rosettacommons.org/docs/latest/getting_started/Getting-Started#introductory-rosetta-tutorials_use-on-supercomputer-clusters Iniciação ao Rosetta]
@@ -95,6 +95,5 @@ cp -r /scratch/app/anaconda_module/envs/rosetta_371_mpich/rosetta.binary.linux.r
 
 # Navegue até o diretório de 
 cd demos/tutorials/denovo_structure_prediction/input_files/
-
 ```
 
