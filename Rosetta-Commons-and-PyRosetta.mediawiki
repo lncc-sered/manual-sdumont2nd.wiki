@@ -15,6 +15,8 @@ Tanto Rosetta quanto PyRosetta são suítes de software abrangentes para projeto
 Tanto Rosetta quanto PyRosetta são capazes de alcançar resultados semelhantes de projeto e modelagem. A escolha de qual usar depende da preferência pessoal. A interface padrão do Rosetta é ideal para quem busca incorporar a modelagem macromolecular em um fluxo de trabalho orientado à linha de comando, enquanto PyRosetta é a escolha ideal para quem prefere usar um fluxo de trabalho de script Python ou precisa da flexibilidade que uma interface de biblioteca mais direta pode oferecer.  
 
 Foram instaladas duas versões diferentes do Rosetta no SDumont2nd:
+
+==📥 Tabela 1 - Versões do modulo rosetta_and_pyrosetta==
 {| class="wikitable" style="text-align:center; font-size:small;"
 |- style="font-weight:bold; background-color:#c0c0c0;"
 !Versão 
@@ -40,7 +42,7 @@ Instalação do Rosetta and PyRosetta  localizada em:
 /scratch/app/anaconda_module/envs/rosetta_371_mpich
 ```
 
-Carregamento via módulo de ambiente:
+===Carregamento via módulo de ambiente===
 "
 Utilize os comando abaixo para visualizar todos os módulos compatíveis com CPU: 
 ```
@@ -65,8 +67,6 @@ module avail
 
 Após localiza-lo, carregue uma das versões, rosetta_and_pyrosetta/371_release_py3.9_mpich ou rosetta_and_pyrosetta/2025.22_py3.12_mpich com um dos comando abaixo:
 
-Carregamento via módulo de ambiente:
-
 No exemplo abaixo carregamos a versão 371_release: 
 ```
 module load rosetta_and_pyrosetta/371_release_py3.9_mpich
@@ -81,6 +81,8 @@ A documentação completa de todos os tutoriais, Demonstrações e protocolos, b
 
 Para facilitar a execução do tutorial teste, crie um diretório. Em segunda clone a partir do repositório do RosettaCommons o diretório de demonstrações do Rosetta. Nele você encontrará a pasta "exemple". Este diretório contem os arquivos necessários para realização deste Tutorial Básico.
 
+
+==== 1. Preparação do Sistema ====
 ```
 mkdir tutorial-rosetta
 cd tutorial-rosetta
@@ -101,7 +103,7 @@ ls
 ```
 O Conteúdo do diretório input_files
 
-📥 Tabela 1 – Arquivos de Entrada
+📥 Tabela 2 – Arquivos de Entrada
 {| class="wikitable"
 ! Arquivo
 ! Descrição
@@ -150,3 +152,34 @@ Conteúdo do arquivo "options" comentado:
 -overwrite                               # Sobrescreve arquivos existentes
 
 ```
+
+==== 2. Execução do protocolo Ab_initio_Relax ====
+
+Ainda, localizado no diretório "demos/tutorials/denovo_structure_prediction/input_files/" execute o comando abaixo:
+
+```
+../../../main/source/bin/AbinitioRelax.default.linuxclangrelease @options
+```
+
+Etapas internas do protocolo:
+1 -Geração de conformações iniciais: Usa fragmentos para criar estruturas aleatórias.
+2- Fase de "Quebra": Monte Carlo com alta temperatura para explorar espaço conformacional.
+3- Fase de "Refinamento": Simulated Annealing para otimizar energia.
+4- Relaxamento rápido: Minimização de energia com restrições
+
+
+📥 Tabela 3 – Arquivos de Saída
+{| class="wikitable"
+! Arquivo
+! Descrição
+|-
+| score.sc ou score.fsc
+| Sequência da proteína em formato FASTA.
+|-
+| output_0001.pdb (ou output.pdb):
+| Estrutura 3D prevista em formato PDB.
+|-
+| output.silent (se habilitado)
+| Formato compacto para armazenar múltiplos modelos
+|-
+|} 
