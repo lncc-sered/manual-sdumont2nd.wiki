@@ -163,12 +163,19 @@ Ainda, localizado no diretório "demos/tutorials/denovo_structure_prediction/inp
 # Comando sendo executado em 1 Thread
 AbinitioRelax.default.linuxclangrelease @options
 
-# Comando sendo executado em 8 Treads 
+# Comando sendo executado em 8 Treads
+parallel -j 8 AbinitioRelax.static.linuxgccrelease @options
+
+# Ou Alternativamente utilize o MPI
 mpiexec -np 8 AbinitioRelax.static.linuxgccrelease @options
-# alternativamente 
+ou
 mpirun -np 8 AbinitioRelax.static.linuxgccrelease @options
 
 ```
+Por que usar "@"options no comando?
+
+O símbolo @ antes do arquivo de opções indica que o Rosetta deve ler as opções do arquivo em vez de passá-las diretamente na linha de comando.
+
 Ao rodar o comando você verá os cálculos serem iniciados observando o retorno em seu terminal semelhante ao exemplo abaixo:
 
 ```
@@ -226,7 +233,7 @@ Raman S, Vernon R, Thompson J, Tyka M, Sadreyev R, Pei J, Kim D, Kellogg E, DiMa
 
 Após a execução do protocolo serão gerados os seguintes arquivos de saída:
 
-📥 Tabela 3 – Arquivos de Saída
+📥 Tabela 4 – Arquivos de Saída
 {| class="wikitable"
 ! Arquivo
 ! Descrição
@@ -242,11 +249,158 @@ Após a execução do protocolo serão gerados os seguintes arquivos de saída:
 |-
 |} 
 
-Entendendo o arquivo score.sc
+====Entendendo o arquivo score.sc====
+Esse arquivo contém uma tabela com as pontuações (scores) e métricas calculadas para cada modelo gerado pelo Rosetta. Cada linha (exceto o cabeçalho) corresponde a um modelo diferente (output_0001.pdb, output_0002.pdb, etc...).
+
+Os Cabeçalho (nomes das colunas) abaixo são descritos na tabela-5:
 ```
-SCORE: total_score dslf_fa13    fa_atr    fa_rep ... 
- -215.678    0.000  -129.541    32.117 ... 
+#Cabeçalhos disponíveis no arquivo score.fsc
+score fa_atr fa_rep fa_sol fa_intra_rep fa_intra_sol_xover4 lk_ball_wtd fa_elec pro_close hbond_sr_bb hbond_lr_bb hbond_bb_sc hbond_sc dslf_fa13 omega fa_dun p_aa_pp yhh_planarity ref rama_prepro Filter_Stage2_aBefore Filter_Stage2_bQuarter Filter_Stage2_cHalf Filter_Stage2_dEnd co rms maxsub clashes_total clashes_bb time description
+
+#Formato real do arquivo com valores reais por coluna (resumido). 
+SCORE: total_score dslf_fa13    fa_atr    ... 
+ -215.678    0.000  -129.541    32.117    ... 
+```
+
+
+📥 Tabela 4 – Colunas do arquivo "score.fsc" (Extremamente resumido)
+{| class="wikitable"
+|+ '''Descrição das Colunas de Saída do Rosetta (Score File)'''
+|-
+! Coluna !! Descrição
+|-
+| '''score''' || Energia total do modelo (soma ponderada dos termos abaixo). Valores mais negativos são melhores.
+|-
+| '''fa_atr''' || Termo de atração de van der Waals (forças de atração entre átomos).
+|-
+| '''fa_rep''' || Termo de repulsão de van der Waals (penaliza átomos muito próximos).
+|-
+| '''fa_sol''' || Energia de solvatação (custo de expor átomos hidrofóbicos ao solvente).
+|-
+| '''fa_intra_rep''' || Repulsão intra-residual (dentro do mesmo resíduo).
+|-
+| '''fa_intra_sol_xover4''' || Termo de solvatação intra-residual com cruzamento (detalhes técnicos).
+|-
+| '''lk_ball_wtd''' || Energia relacionada à interação hidrofóbica e hidrofílica (modelo Lazaridis-Karplus).
+|-
+| '''fa_elec''' || Energia eletrostática (interações carregadas).
+|-
+| '''pro_close''' || Penalidade por geometria incorreta em resíduos de prolina (fechamento do anel).
+|-
+| '''hbond_sr_bb''' || Energia de pontes de hidrogênio de curto alcance entre backbones.
+|-
+| '''hbond_lr_bb''' || Energia de pontes de hidrogênio de longo alcance entre backbones.
+|-
+| '''hbond_bb_sc''' || Energia de pontes de hidrogênio entre backbone e sidechain.
+|-
+| '''hbond_sc''' || Energia de pontes de hidrogênio entre sidechains.
+|-
+| '''dslf_fa13''' || Energia relacionada a ligações dissulfeto (pontes de enxofre).
+|-
+| '''omega''' || Penalidade para ângulo omega (trans/cis) dos resíduos peptídicos.
+|-
+| '''fa_dun''' || Energia baseada na distribuição Dunbrack para rotâmeros (conformações de sidechains).
+|-
+| '''p_aa_pp''' || Probabilidade de aminoácidos em conformação específica (propensão de aminoácidos).
+|-
+| '''yhh_planarity''' || Penalidade por não planaridade em anéis aromáticos de tirosina/histidina.
+|-
+| '''ref''' || Termo de referência para aminoácidos (ajustes estatísticos).
+|-
+| '''rama_prepro''' || Termo de Ramachandran para ângulos φ/ψ, penalizando conformações proibidas.
+|-
+| '''Filter_Stage2_*''' || Termos específicos de filtros usados em estágios do protocolo (geralmente zero se não usados).
+|-
+| '''co''' || Cobertura de contato (se calculada).
+|-
+| '''rms''' || RMSD (Root Mean Square Deviation) em relação à estrutura nativa (se fornecida). Medido em angstroms (Å).
+|-
+| '''maxsub''' || Métrica de similaridade estrutural (máximo subconjunto estrutural).
+|-
+| '''clashes_total''' || Número total de colisões atômicas (átomos muito próximos).
+|-
+| '''clashes_bb''' || Colisões específicas no backbone.
+|-
+| '''time''' || Tempo gasto para gerar o modelo (segundos).
+|-
+| '''description''' || Nome ou identificador do modelo.
+|}
 
 ```
-* total_score: Energia total do modelo (valores mais baixos = melhores).
-* rmsd: RMSD em relação à estrutura nativa (se fornecido).
+cat score.fsc 
+SCORE:     score     fa_atr     fa_rep     fa_sol    fa_intra_rep    fa_intra_sol_xover4    lk_ball_wtd    fa_elec    pro_close    hbond_sr_bb    hbond_lr_bb    hbond_bb_sc    hbond_sc    dslf_fa13      omega     fa_dun    p_aa_pp    yhh_planarity        ref    rama_prepro    Filter_Stage2_aBefore    Filter_Stage2_bQuarter    Filter_Stage2_cHalf    Filter_Stage2_dEnd    co        rms     maxsub    clashes_total    clashes_bb       time description
+SCORE:  -239.833   -621.231     75.953    405.028           1.254                 18.300        -15.515   -173.118        0.882        -68.994          0.000        -11.371      -8.739        0.000     10.348    115.208    -13.975            0.013     41.326          4.798                    0.000                     0.000                  0.000                 0.000 14.469      6.367     85.000            0.000         0.000    151.000  S_00000001
+SCORE:  -239.136   -623.135     82.781    393.315           1.299                 20.461        -22.633   -162.926        0.442        -60.915         -1.513         -8.714     -14.653        0.000      8.346    121.744    -15.597            0.009     41.326          1.229                    0.000                     0.000                  0.000                 0.000 18.621      6.973     93.000            0.000         0.000    157.000  S_00000002
+SCORE:  -238.105   -603.718     74.920    398.117           1.288                 19.707        -20.974   -187.141        0.594        -65.135         -2.057        -17.553      -9.983        0.000      6.990    128.820     -9.271            0.061     41.326          5.905                    0.000                     0.000                  0.000                 0.000 11.812      4.723     97.000            0.000         0.000    156.000  S_00000003
+```
+Interpretando os principais valores acima:
+*score total = -239.833: Energia total do modelo, valor negativo indica estabilidade. Modelos com scores mais baixos são preferíveis.
+*fa_atr = -621.231: Forte contribuição atrativa (boa interação hidrofóbica).
+*fa_rep = 75.953: Penalidade por átomos muito próximos, idealmente deve ser baixa.
+*fa_sol = 405.028: Energia de solvatação, geralmente positiva (custo).
+*rms = 6.367 Å: Desvio RMSD medido em angstroms (Å) em relação à estrutura nativa — menor é melhor (tipicamente < 2 Å indica boa predição).
+*clashes_total = 0.000: Sem colisões atômicas detectadas, ótimo.
+OBS:Rosetta utiliza majoritariamente uma unidade própria chamada Rosetta Energy Units (REU) para os valores de energia em suas funções de score, incluindo termos como atração, repulsão, solvatação, eletrostática, etc. Essas unidades são arbitrárias e calibradas para que valores mais baixos (mais negativos) correspondam a estruturas mais estáveis, mas não correspondem diretamente a unidades físicas padrão como kcal/mol. Para mais informações sobre unidades de medidas leia -> [https://docs.rosettacommons.org/docs/latest/rosetta_basics/Units-in-Rosetta Units-in-Rosetta], [https://docs.rosettacommons.org/demos/latest/tutorials/scoring/scoring Scoring], [https://meilerlab.org/wp-content/uploads/2022/02/Rosetta_Energy_Function.pdf Rosetta_Energy_Function] e também o artigo [https://pmc.ncbi.nlm.nih.gov/articles/PMC11970896/ Tuning ProteinMPNN to reduce protein visibility via MHC Class I through direct preference optimization]
+
+
+Dicas práticas
+
+Ordene o arquivo pelo score total para identificar os melhores modelos:
+```
+grep -v SCORE score.fsc | sort -nk2
+```
+
+
+Para realizar analises mais profunda dos dados, gerar gráficos analiticos e verificação da confiabilidade dos leia o item 3 do Tutorial no link -> [https://docs.rosettacommons.org/demos/latest/tutorials/denovo_structure_prediction/Denovo_structure_prediction Denovo_structure_prediction]. 
+Nele você irá encontrar forma de criar graficos "RMSD x Score", Ramachandran entre outros. 
+
+===📚 Documentação Adicional===
+Leia também as perguntas frequentes no link -> [https://docs.rosettacommons.org/docs/latest/getting_started/FAQ Frequently Asked Questions - FAQ]
+
+Ou 
+
+Com o módulo carregado, acesse ajuda com o comando abaixo: 
+```
+module help rosetta_and_pyrosetta/371_release_py3.9_mpich 
+
+--------------- Module Specific Help for "rosetta_and_pyrosetta/371_release_py3.9_mpich" ---------------
+
+===============================================
+Ambiente Rosetta e PyRosetta 2025.22 com MPICH
+===============================================
+
+Este modulo configura o ambiente para uso de:
+ - Rosetta (versao 2025.22)
+ - PyRosetta (Python 3.12)
+ - CS-Rosetta
+ - TALOS-N
+ - MPICH para computacao paralela
+
+=== EXEMPLOS DE USO (PARALELIZACAO) ===
+
+1. Execucao em 1 NO com 8 CPUs:
+   # Metodo 1: Usando GNU Parallel (multiprocessos)
+   parallel -j 8 AbinitioRelax.static.linuxgccrelease @options
+
+   # Metodo 2: Usando MPI (1 no)
+   mpiexec -np 8 AbinitioRelax.static.linuxgccrelease @options
+   # ou
+   mpirun -np 8 AbinitioRelax.static.linuxgccrelease @options
+
+2. Execucao em MULTIPLOS NOS (SLURM - nos lncc-cpu_amd):
+   # Metodo 1: Usando SLURM diretamente (substitua N por num. de tarefas):
+   srun -p lncc-cpu_amd -N 2 --ntasks-per-node=96 \
+     mpirun AbinitioRelax.static.linuxgccrelease @options
+
+   # Metodo 2: Gerando hostfile dinamico (exemplo para 2 nos com 96 CPUs cada):
+   srun -p lncc-cpu_amd -N 2 --ntasks-per-node=96 \
+     bash -c 'hostname | sort | uniq -c | awk "{print \$2 \" slots=\"\$1}" > hosts.txt'
+   # Verifique o arquivo gerado:
+   cat hosts.txt  # Exemplo de saida:
+   # sdumont2nd1000 slots=96
+   # sdumont2nd1001 slots=96
+   # Execute com MPI:
+   mpirun -hostfile hosts.txt -np 192 AbinitioRelax.static.linuxgccrelease @options
+
+   # Metodo 3: Usando todos os nos disponiveis na particao:
+
