@@ -378,18 +378,22 @@ ROSETTA_BIN="AbinitioRelax.static.linuxgccrelease"
 OPTIONS_FILE="options"
 OUTPUT="output.silent"
 
-# Executa com MPI (1 nó)
+### Escolha uma dos comando abaixo. A depender da configuração de hardware que você dejesa utilizar. 
+
+# 1 - Executa com MPI em um Nó (Caso utiliza as váriavies opcionais acima).
 srun -n $SLURM_NTASKS mpirun $ROSETTA_BIN @$OPTIONS_FILE -out:file:silent $OUTPUT
-# Ou execute diretamente para usar 96 Threads 
+
+# 2 - Ou execute diretamente para usar 96 Threads 
 parallel -j 96 AbinitioRelax.static.linuxgccrelease @options
-# Execução em 1 nó com 8 CPUs
+
+# 3 - Execução em 1 nó com 8 CPUs
 mpiexec -np 8 AbinitioRelax.static.linuxgccrelease @options
-# ou
+# Ou
 mpirun -np 8 AbinitioRelax.static.linuxgccrelease @options
 
-
-## Ou para execução em múltiplos nós (ex: 2 nós com 96 CPUs cada, total 192 CPUs)
+## 4 - Também, para execução em múltiplos nós (ex: 2 nós com 96 CPUs cada, total 192 CPUs)
 mpiexec -hostfile hosts.txt -np 96 AbinitioRelax.static.linuxgccrelease @option
+
 ## Alternativamente para (ex: 2 nós com 96 CPUs cada, total 192 CPUs)
 mpirun -hostfile hosts.txt -np 192 AbinitioRelax.static.linuxgccrelease @options"
 ```
