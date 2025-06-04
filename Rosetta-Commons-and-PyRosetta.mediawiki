@@ -157,10 +157,16 @@ Conteúdo do arquivo "options" comentado:
 
 ==== 2. Execução do protocolo Ab_initio_Relax ====
 
-Ainda, localizado no diretório "demos/tutorials/denovo_structure_prediction/input_files/" execute o comando abaixo:
+Ainda, localizado no diretório "demos/tutorials/denovo_structure_prediction/input_files/" execute um dos comandos abaixo. Escolha se quer realizar o teste utilizando somente uma Thread (Somente um núcleo de cpu) ou em Multi-Thread (EM paralelo ou Multiplas CPUS):
 
 ```
+# Comando sendo executado em 1 Thread
 AbinitioRelax.default.linuxclangrelease @options
+
+# Comando sendo executado em 8 Treads 
+mpiexec -np 8 AbinitioRelax.static.linuxgccrelease @options
+# alternativamente 
+mpirun -np 8 AbinitioRelax.static.linuxgccrelease @options
 
 ```
 Ao rodar o comando você verá os cálculos serem iniciados observando o retorno em seu terminal semelhante ao exemplo abaixo:
@@ -185,9 +191,10 @@ core.chemical.GlobalResidueTypeSet: Total time to initialize 0.04 seconds.
 protocols.abinitio.AbrelaxApplication: read fasta sequence: 107 residues
 ITKDEAEKLFNQDVDAAVRGILRNAKLKPVYDSLDAVRRCALINMVFQMGETGVAGFTNSLRMLQQKRWDEAAVNLAKSRWYNQTPNRAKRVITTFRTGTWDAYKNL
 ```
+
 O processo irá continuar até que o número de estruturas solicitado na função "nstruct" interna do arquivo "options" sejam geradas. 
 
-Ao termino do processo você verá a mensagem como  no exemplo abaixo:
+Ao termino do processo você verá a mensagem como no exemplo abaixo, indicando quais modulos do Rosetta foram utilizado e as referências para Citação:
 ```
 The following Rosetta modules were used during this run of Rosetta, and should be cited:
 
