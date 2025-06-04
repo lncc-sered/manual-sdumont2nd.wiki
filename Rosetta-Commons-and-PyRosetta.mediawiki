@@ -368,21 +368,139 @@ Script Básico em apenas um node computacional (rosetta_abinitio.sbatch)
 #SBATCH --output=rosetta_%j.log   # Arquivo de log
 
 # Carrega os módulos necessários
-module load rosetta_and_pyrosetta/2025.22_mpich
+module load rosetta_and_pyrosetta/VERSÃO DESEJADA 
 
 # Diretório de trabalho
 cd $SLURM_SUBMIT_DIR
 
-# Variáveis de execução
+# Variáveis de execução (Opicional)
 ROSETTA_BIN="AbinitioRelax.static.linuxgccrelease"
 OPTIONS_FILE="options"
 OUTPUT="output.silent"
 
 # Executa com MPI (1 nó)
 srun -n $SLURM_NTASKS mpirun $ROSETTA_BIN @$OPTIONS_FILE -out:file:silent $OUTPUT
+# Ou execute diretamente para usar 96 Threads 
+parallel -j 96 AbinitioRelax.static.linuxgccrelease @options
+# Execução em 1 nó com 8 CPUs
+mpiexec -np 8 AbinitioRelax.static.linuxgccrelease @options
+# ou
+mpirun -np 8 AbinitioRelax.static.linuxgccrelease @options
+# Ou para execução em múltiplos nós (ex: 2 nós com 96 CPUs cada, total 192 CPUs)
+mpiexec -hostfile hosts.txt -np 96 AbinitioRelax.static.linuxgccrelease @option
+
 ```
 
-Para usar 2 nós com 96 CPUs cada (total 192 CPUs):
+📥 Tabela 6 – Comparação entre os métodos de paralelização
+{| class="wikitable"
+! Método
+! Comando
+! Vantagens
+! Quando Usar
+|-
+|GNU Parallel
+|parallel -j 8 ...
+|Simples, saídas separadas
+|Jobs independentes em 1 nó.
+|-
+|MPI (mpirun)
+|mpirun -np 16 -hostfile ...
+|Escalável para multi-nós
+|Cálculos acoplados ou grandes.
+|-
+|SLURM Direct
+|srun -N 2 mpirun ...
+|Integração nativa com filas SLURM
+|Clusters gerenciados por SLURM.
+|-
+|} 
+
+Como mostrado no script acima para execussão em mutiplos node é necessário o uso de um arquivo contendo os nomes dos nodes que serão utilizados. 
+Recomendamos a verificação de quais nodes estão com status ocioso (idle) para agilizar o processo de submissão. 
+
+```
+# Para criar um arquivo hosts.txt contendo os nomes dos dois primeiros node de cpu (independentmente do estatos de uso)
+info -p lncc-cpu_amd -h -o "%n" | head -n 2 | awk '{print $1 " slots=96"}' > hosts.txt
+
+# Para criar um arquivo hosts.txt contendo os nomes de dois primerios nodes de cpu com estatos ocioso (idle status)
+sinfo -p lncc-cpu_amd -h -t idle -o "%n" | grep -v "sdumont2nd2019" | head -n 2 > hosts.txt
+```
+
+
+Para verificar o nomes nome dos nodes do SDumont2nd disponível utilize o comando "sinfo" abaixo. Ele retornara todos os nós e seus estatos como no exemplo abaixo:
+```
+sinfo 
+PARTITION          AVAIL  TIMELIMIT  NODES  STATE NODELIST
+gh200                 up   infinite      1    mix sdumont2nd3001
+gh200                 up   infinite      1   idle sdumont2nd3000
+h100                  up   infinite      4    mix sdumont2nd[2000-2003]
+lncc-cpu_amd          up   infinite     48   resv sdumont2nd[1000-1022,1025-1049]
+lncc-cpu_amd_dev      up      20:00     50   resv sdumont2nd[1000-1049]
+ict-cpu_amd           up   infinite     34   resv sdumont2nd[1025-1049,1051-1059]
+cpu_amd_dev           up      20:00     10   resv sdumont2nd[1050-1059]
+petrobr-cpu_amd       up   infinite      9   resv sdumont2nd[1051-1059]
+lncc-h100             up   infinite      4    mix sdumont2nd[2000-2003]
+lncc-h100             up   infinite      6  alloc sdumont2nd[2004-2007,2009-2010]
+lncc-h100             up   infinite      8   idle sdumont2nd[2008,2011-2017]
+lncc-h100_shared      up   infinite      2  fail* sdumont2nd[2019,2036]
+lncc-h100_shared      up   infinite      3    mix sdumont2nd[2037-2039]
+lncc-h100_shared      up   infinite     20   idle sdumont2nd[2020-2035,2040-2043]
+lncc-h100_dev         up      20:00      2  fail* sdumont2nd[2019,2036]
+lncc-h100_dev         up      20:00      3    mix sdumont2nd[2037-2039]
+lncc-h100_dev         up      20:00     21   idle sdumont2nd[2018,2020-2035,2040-2043]
+ict-h100              up   infinite      3  fail* sdumont2nd[2019,2036,2061]
+ict-h100              up   infinite      3    mix sdumont2nd[2037-2039]
+ict-h100              up   infinite     36   idle sdumont2nd[2020-2035,2040-2043,2045-2060]
+petrobr-h100          up   infinite      1  fail* sdumont2nd2061
+petrobr-h100          up   infinite     16   idle sdumont2nd[2045-2060]
+h100_dev              up      20:00      1  fail* sdumont2nd2061
+h100_dev              up      20:00     17   idle sdumont2nd[2044-2060]
+lncc-gh200            up   infinite      1 drain* sdumont2nd3009
+lncc-gh200            up   infinite      7  alloc sdumont2nd[3002-3008]
+lncc-gh200_shared     up   infinite     15   idle sdumont2nd[3011-3025]
+lncc-gh200_dev        up      20:00     16   idle sdumont2nd[3010-3025]
+ict-gh200             up   infinite     24   idle sdumont2nd[3011-3025,3027-3035]
+petrobr-gh200         up   infinite      9   idle sdumont2nd[3027-3035]
+gh200_dev             up      20:00     10   idle sdumont2nd[3026-3035]
+lncc-mi300a           up   infinite      2  alloc sdumont2nd[4000-4001]
+lncc-mi300a           up   infinite      3   idle sdumont2nd[4002-4004]
+lncc-mi300a_shared    up   infinite      7   idle sdumont2nd[4006-4012]
+lncc-mi300a_dev       up      20:00      8   idle sdumont2nd[4005-4012]
+ict-mi300a            up   infinite      2    mix sdumont2nd[4014-4015]
+ict-mi300a            up   infinite      9   idle sdumont2nd[4006-4012,4016-4017]
+petrobr-mi300a        up   infinite      2    mix sdumont2nd[4014-4015]
+petrobr-mi300a        up   infinite      2   idle sdumont2nd[4016-4017]
+mi300a_dev            up      20:00      2    mix sdumont2nd[4014-4015]
+mi300a_dev            up      20:00      3   idle sdumont2nd[4013,4016-4017]
+lncc-grace            up   infinite      4   idle sdumont2nd[8000-8003]
+
+```
+Interpretando o resultado do comando "sinfo"
+
+{| class="wikitable"
+! Coluna !! Significado
+|-
+| '''PARTITION''' || Nome da '''partição SLURM'''. Um agrupamento lógico de nós, geralmente por finalidade, usuário ou hardware.
+|-
+| '''AVAIL''' || Indica se a partição está '''ativa''' (''up'') ou indisponível (''down'', ''drain'', etc.).
+|-
+| '''TIMELIMIT''' || Tempo máximo permitido para jobs nesta partição. Ex: ''20:00'' = 20 horas, ''infinite'' = sem limite.
+|-
+| '''NODES''' || Número total de '''nós listados nesta linha''', com o estado indicado na coluna STATE.
+|-
+| '''STATE''' || Estado atual dos nós:
+* '''idle''': nós livres para uso
+* '''mix''': nós parcialmente utilizados
+* '''alloc''': nós totalmente alocados
+* '''resv''': nós reservados
+* '''drain''' ou '''drain*''': nós em manutenção
+* '''fail''' ou '''fail*''': nós com falhas
+|-
+| '''NODELIST''' || Lista dos '''nós correspondentes'''. Pode ser um nó único (ex: ''sdumont2nd3001'') ou um intervalo (ex: ''sdumont2nd[1000-1049]'').
+|}
+ 
+ 
+Com o comando sinfo você verá todos os nodes disponíveis no SDumont2nd. 
 ```
 #!/bin/bash
 #SBATCH --nodes=2
@@ -408,7 +526,7 @@ srun -p lncc-cpu_amd -N 1 --ntasks-per-node=96 mpirun AbinitioRelax.static.linux
 srun -p lncc-cpu_amd -N 2 --ntasks-per-node=96 mpirun AbinitioRelax.static.linuxgccrelease @options
 ```
 
-===📚 Documentação Adicional===
+==📚 Documentação Adicional==
 Leia também as perguntas frequentes no link -> [https://docs.rosettacommons.org/docs/latest/getting_started/FAQ Frequently Asked Questions - FAQ]
 
 Ou 
