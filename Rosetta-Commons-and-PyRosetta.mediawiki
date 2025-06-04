@@ -132,8 +132,10 @@ O Conteúdo do diretório input_files
 Conteúdo do arquivo "options" comentado:
 
 ``` 
-# Configurações principais:
--in:file:native input_files/2LZMA.pdb    # Estrutura de referência para ROOT MEAN SQUARE DEVIATION - RMSD
+: >>>OBS: caso você execute o tutorial dentro da pasta "input_files" apague o caminho completo abaixo e deixe somente os arquivos ao lado das funções native, fasta, frag3 e frag9.<<<
+
+# Configurações principais
+-in:file:native input_files/2LZMA.pdb    # Estrutura de referência para analise comparativa como por exemplo ROOT MEAN SQUARE DEVIATION - RMSD
 -in:file:fasta input_files/2LZMA.fasta   # Sequência alvo
 -in:file:frag3 input_files/aa2LZMA03_05.200_v1_3
 -in:file:frag9 input_files/aa2LZMA09_05.200_v1_3
@@ -158,8 +160,47 @@ Conteúdo do arquivo "options" comentado:
 Ainda, localizado no diretório "demos/tutorials/denovo_structure_prediction/input_files/" execute o comando abaixo:
 
 ```
-../../../main/source/bin/AbinitioRelax.default.linuxclangrelease @options
+AbinitioRelax.default.linuxclangrelease @options
+
 ```
+Ao rodar o comando você verá os cálculos serem iniciados observando o retorno em seu terminal semelhante ao exemplo abaixo:
+
+```
+[rafaelfs@sdumont2nd5 input_files]$ AbinitioRelax.static.linuxgccrelease @options
+********  (C) Copyright Rosetta Commons Member Institutions.  ***************
+* Use of Rosetta for commercial purposes may require purchase of a license. *
+********  See LICENSE.md or email license@uw.edu for more details. **********
+core.init: Checking for fconfig files in pwd and ./rosetta/flags 
+core.init: Rosetta version: rosetta.binary.linux.release-371 r371 2024.09+release.06b3cf8 06b3cf8ad0940d628690d0ed6fa2009d72ad2b44 https://www.rosettacommons.org 2024-03-01T01:30:53.796737
+core.init: command: AbinitioRelax.static.linuxgccrelease @options
+basic.random.init_random_generator: 'RNG device' seed mode, using '/dev/urandom', seed=-231803809 seed_offset=0 real_seed=-231803809
+basic.random.init_random_generator: RandomGenerator:init: Normal mode, seed=-231803809 RG_type=mt19937
+core.init: Resolved executable path: /scratch/app/anaconda_module/envs/rosetta_371_mpich/rosetta.binary.linux.release-371/main/source/build/src/release/linux/5.4/64/x86/gcc/4.8/static/AbinitioRelax.static.linuxgccrelease
+core.init: Looking for database based on location of executable: /scratch/app/anaconda_module/envs/rosetta_371_mpich/rosetta.binary.linux.release-371/main/database/
+core.chemical.GlobalResidueTypeSet: Finished initializing fa_standard residue type set.  Created 985 residue types
+core.chemical.GlobalResidueTypeSet: Total time to initialize 0.7 seconds.
+core.import_pose.import_pose: File 'input_files/2LZMA.pdb' automatically determined to be of type PDB
+core.chemical.GlobalResidueTypeSet: Finished initializing centroid residue type set.  Created 69 residue types
+core.chemical.GlobalResidueTypeSet: Total time to initialize 0.04 seconds.
+protocols.abinitio.AbrelaxApplication: read fasta sequence: 107 residues
+ITKDEAEKLFNQDVDAAVRGILRNAKLKPVYDSLDAVRRCALINMVFQMGETGVAGFTNSLRMLQQKRWDEAAVNLAKSRWYNQTPNRAKRVITTFRTGTWDAYKNL
+```
+O processo irá continuar até que o número de estruturas solicitado na função "nstruct" interna do arquivo "options" sejam geradas. 
+
+Ao termino do processo você verá a mensagem como  no exemplo abaixo:
+```
+The following Rosetta modules were used during this run of Rosetta, and should be cited:
+
+AbinitioRelax Application's citation(s):
+Simons KT, Bonneau R, Ruczinski I, and Baker D.  (1999).  Ab initio protein structure prediction of CASP III targets using ROSETTA.  Proteins Suppl 3:171-6.  doi: 10.1002/(sici)1097-0134(1999)37:3+<171::aid-prot21>3.3.co;2-q.
+
+Bonneau R, Tsai J, Ruczinski I, Chivian D, Rohl C, Strauss CE, and Baker D.  (2001).  Rosetta in CASP4: progress in ab initio protein structure prediction.  Proteins Suppl 5:119-26.  doi: 10.1002/prot.1170.
+
+Raman S, Vernon R, Thompson J, Tyka M, Sadreyev R, Pei J, Kim D, Kellogg E, DiMaio F, Lange O, Kinch L, Sheffler W, Kim BH, Das R, Grishin NV, and Baker D.  (2009).  Structure prediction for CASP8 with all-atom refinement using Rosetta.  Proteins 77 Suppl 9:89-99.  doi: 10.1002/prot.22540.
+[rafaelfs@sdumont2nd5 input_files]$ 
+
+```
+
 
 Etapas internas do protocolo:
 
