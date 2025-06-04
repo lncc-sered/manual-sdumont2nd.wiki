@@ -167,6 +167,35 @@ Um resumo deste tutorial está disponível também no modo ajuda interno do mód
 
 ``` 
 module help siesta/5.2_openmpi-5.0 
+
+-------------------------- Module Specific Help for "siesta/5.2_openmpi-5.0" ---------------------------
+	SIESTA 5.2.2 com suporte a OpenMPI
+
+	Configura o ambiente para o SIESTA instalado via Conda
+	Caminho dos binarios: /scratch/app/anaconda_module/envs/siesta_5.2.2_openmpi/bin
+
+
+Uso básico:
+  1. Crie seu diretório de trabalho com os arquivos:
+     - Input principal:      nome.fdf
+     - Pseudopotenciais:     *.psml (ex: C.psml, H.psml)
+
+  2. Execute o programa:
+     siesta < nome.fdf > nome.out
+
+  3. Apos a execução, arquivos gerados incluem:
+     - nome.out ............. Saída principal (log)
+     - nome.XV .............. Posições finais dos átomos
+     - nome.FA .............. Forças sobre os átomos
+     - nome.EIG ............. Autovalores (níveis de energia)
+     - *.ion / *.psml ....... Pseudopotenciais utilizados
+
+Exemplo de execução disponível em /scratch/app/anaconda_module/envs/siesta_5.2.2_openmpi/Tutorial/:
+  siesta < ch4.fdf > ch4.out
+
+Referencia oficial e tutoriais:
+  https://docs.siesta-project.org/
+
 ```
 
 <!-- 
