@@ -200,7 +200,7 @@ Raman S, Vernon R, Thompson J, Tyka M, Sadreyev R, Pei J, Kim D, Kellogg E, DiMa
 
 ==== Entendendo as Etapas internas do protocolo "extremamente resumidas":====
 
-📥 Tabela 3 – Arquivos de Entrada
+📥 Tabela 3 – Resumo do protocolo "AbinitioRelax"
 {| class="wikitable"
 ! Etapa
 ! Objetivo
@@ -210,56 +210,21 @@ Raman S, Vernon R, Thompson J, Tyka M, Sadreyev R, Pei J, Kim D, Kellogg E, DiMa
 |Construir modelos iniciais com fragmentos.
 |Inserção estocástica de fragmentos (3/9-mer)
 |-
-| Fase de "(High-temperature Monte Carlo"
-| Explorar amplamente espaço conformacional
-| Monte Carlo com alta temperatura (simulated annealing)
+|Fase de "(High-temperature Monte Carlo"
+|Explorar amplamente espaço conformacional
+|Monte Carlo com alta temperatura (simulated annealing)
 |-
-| Fase de "Refinamento": Simulated Annealing para otimizar energia.
-| Otimizar energia local e global
-| Monte Carlo com temperatura decrescente, energia detalhada
+|Fase de "Refinamento": Simulated Annealing para otimizar energia.
+|Otimizar energia local e global
+|Monte Carlo com temperatura decrescente, energia detalhada
 |-
 |Relaxamento rápido (FastRelax)
 |Refinar modelo full-atom, minimizar energia
 |Repacking + minimização com gradiente (FastRelax)
 |-
-|options 
-|Arquivo de configuração principal
-|-
 |} 
-1. Geração de conformações iniciais (Fragment Insertion)
 
-* Objetivo: Criar modelos iniciais da proteína a partir da sequência, usando fragmentos estruturais conhecidos.
-
-* Como funciona: O protocolo utiliza arquivos de fragmentos de 3 e 9 resíduos extraídos de estruturas experimentais (PDB). Em cada passo, um fragmento é inserido na cadeia polipeptídica, substituindo os ângulos torsionais locais (φ, ψ) daquela região. Essa substituição gera uma nova conformação parcial da proteína, que é avaliada por uma função de energia simplificada (centroid mode, onde os átomos laterais são representados por um único ponto).
-
-* Algoritmo: Essa etapa é uma amostragem estocástica, onde fragmentos são escolhidos pseudo-aleatoriamente e inseridos para explorar conformações locais plausíveis. O uso de fragmentos guia a construção de estruturas que respeitam padrões secundários conhecidos, facilitando a convergência para conformações realistas.
-
-2- Fase de "(High-temperature Monte Carlo": Aplicação do algoritmo de Monte Carlo com alta temperatura para explorar espaço conformacional.
-* Objetivo: Explorar amplamente o espaço conformacional para evitar ficar preso em mínimos locais.
-
-* Como funciona: Aplica-se um algoritmo de Monte Carlo com uma temperatura alta inicial, permitindo aceitar mudanças que aumentem a energia (pioram a estrutura), para escapar de mínimos locais. Em cada ciclo, um movimento (como a inserção de fragmentos) é proposto e a energia da nova conformação é calculada. A aceitação da nova conformação segue o critério de Metropolis: aceita sempre se a energia diminuir; aceita com probabilidade decrescente se a energia aumentar, proporcional a exp⁡(−ΔE/kT)exp(−ΔE/kT).
-
-* Algoritmo: A temperatura é gradualmente reduzida (simulated annealing), diminuindo a probabilidade de aceitar conformações de energia maior à medida que o protocolo avança. Essa fase é crítica para garantir uma amostragem ampla e evitar convergência prematura.
-
-
-3- Fase de "Refinamento": Simulated Annealing para otimizar energia.
-* Objetivo: Otimizar a energia da estrutura obtida, refinando detalhes locais e globais.
-* Como funciona:Continua o processo de Monte Carlo com temperatura decrescente, agora focando em movimentos mais finos e ajustes locais. Movimentos incluem substituições de fragmentos e pequenas alterações nos ângulos torsionais. A função de energia usada é mais detalhada e inclui termos que avaliam interações atômicas, solvatacão, pontes de hidrogênio, etc.
-
-* Algoritmo: Simulated annealing permite que o sistema encontre mínimos mais profundos da função de energia, refinando a estrutura em direção a conformações mais estáveis e realistas.
-
-4- Relaxamento rápido (FastRelax)
-
-* Objetivo: Refinar o modelo em nível atômico completo para corrigir imperfeições e minimizar energia total.
-
-* Como funciona: A proteína é representada em modo full-atom (todos os átomos explícitos).O protocolo alterna entre:
-        ** Repacking das cadeias laterais: escolhe rotâmeros (conformações de cadeias laterais) que minimizam colisões e melhoram interações.
-        ** Minimização energética: otimiza os ângulos torsionais do backbone e sidechains usando métodos de gradiente (como conjugate gradient).
-        ** O peso dos termos de energia é ajustado progressivamente para evitar colisões fortes e garantir suavização do modelo.
-
-* Algoritmo: O FastRelax é uma versão otimizada e mais rápida do relaxamento tradicional, mantendo boa qualidade de refinamento com menor custo computacional. Corrige problemas locais, melhora a geometria e reduz energia total, preparando o modelo para análises ou experimentos posteriores.
-
-
+Após a execução do protocolo serão gerados os seguintes arquivos de saída:
 
 📥 Tabela 3 – Arquivos de Saída
 {| class="wikitable"
