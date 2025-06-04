@@ -42,7 +42,7 @@ Instalação do Rosetta and PyRosetta  localizada em:
 /scratch/app/anaconda_module/envs/rosetta_371_mpich
 ```
 
-===Carregamento via módulo de ambiente===
+===🚀Carregamento via módulo de ambiente===
 "
 Utilize os comando abaixo para visualizar todos os módulos compatíveis com CPU: 
 ```
@@ -205,7 +205,7 @@ Raman S, Vernon R, Thompson J, Tyka M, Sadreyev R, Pei J, Kim D, Kellogg E, DiMa
 ```
 
 
-==== Entendendo as Etapas internas do protocolo "extremamente resumidas":====
+==== 3 Entendendo as Etapas internas do protocolo "extremamente resumidas":====
 
 📥 Tabela 3 – Resumo do protocolo "AbinitioRelax"
 {| class="wikitable"
@@ -249,7 +249,7 @@ Após a execução do protocolo serão gerados os seguintes arquivos de saída:
 |-
 |} 
 
-====Entendendo o arquivo score.sc====
+====4 Entendendo o arquivo score.sc====
 Esse arquivo contém uma tabela com as pontuações (scores) e métricas calculadas para cada modelo gerado pelo Rosetta. Cada linha (exceto o cabeçalho) corresponde a um modelo diferente (output_0001.pdb, output_0002.pdb, etc...).
 
 Os Cabeçalho (nomes das colunas) abaixo são descritos na tabela-5:
@@ -343,7 +343,7 @@ Interpretando os principais valores acima:
 OBS:Rosetta utiliza majoritariamente uma unidade própria chamada Rosetta Energy Units (REU) para os valores de energia em suas funções de score, incluindo termos como atração, repulsão, solvatação, eletrostática, etc. Essas unidades são arbitrárias e calibradas para que valores mais baixos (mais negativos) correspondam a estruturas mais estáveis, mas não correspondem diretamente a unidades físicas padrão como kcal/mol. Para mais informações sobre unidades de medidas leia -> [https://docs.rosettacommons.org/docs/latest/rosetta_basics/Units-in-Rosetta Units-in-Rosetta], [https://docs.rosettacommons.org/demos/latest/tutorials/scoring/scoring Scoring], [https://meilerlab.org/wp-content/uploads/2022/02/Rosetta_Energy_Function.pdf Rosetta_Energy_Function] e também o artigo [https://pmc.ncbi.nlm.nih.gov/articles/PMC11970896/ Tuning ProteinMPNN to reduce protein visibility via MHC Class I through direct preference optimization]
 
 
-Dicas práticas
+Dica prática:
 
 Ordene o arquivo pelo score total para identificar os melhores modelos:
 ```
@@ -386,9 +386,12 @@ parallel -j 96 AbinitioRelax.static.linuxgccrelease @options
 mpiexec -np 8 AbinitioRelax.static.linuxgccrelease @options
 # ou
 mpirun -np 8 AbinitioRelax.static.linuxgccrelease @options
-# Ou para execução em múltiplos nós (ex: 2 nós com 96 CPUs cada, total 192 CPUs)
-mpiexec -hostfile hosts.txt -np 96 AbinitioRelax.static.linuxgccrelease @option
 
+
+## Ou para execução em múltiplos nós (ex: 2 nós com 96 CPUs cada, total 192 CPUs)
+mpiexec -hostfile hosts.txt -np 96 AbinitioRelax.static.linuxgccrelease @option
+## Alternativamente para (ex: 2 nós com 96 CPUs cada, total 192 CPUs)
+mpirun -hostfile hosts.txt -np 192 AbinitioRelax.static.linuxgccrelease @options"
 ```
 
 📥 Tabela 6 – Comparação entre os métodos de paralelização
@@ -425,14 +428,19 @@ Recomendamos a verificação de quais nodes estão com status ocioso (idle) para
 
 ```
 # Para criar um arquivo hosts.txt contendo os nomes dos dois primeiros node de cpu (independentmente do estatos de uso)
-info -p lncc-cpu_amd -h -o "%n" | head -n 2 | awk '{print $1 " slots=96"}' > hosts.txt
+sinfo -p lncc-cpu_amd -h -o "%n" | head -n 2 | awk '{print $1 " slots=96"}' > hosts.txt
 
 # Para criar um arquivo hosts.txt contendo os nomes de dois primerios nodes de cpu com estatos ocioso (idle status)
 sinfo -p lncc-cpu_amd -h -t idle -o "%n" | grep -v "sdumont2nd2019" | head -n 2 > hosts.txt
 ```
+Exemplo de como deve ser um arquivo hosts.txt apos o pipeline do comando "sinfo" acima:
+```
+cat  hosts.txt 
+sdumont2nd1000 slots=96
+sdumont2nd1001 slots=96
+```
 
-
-Para verificar o nomes nome dos nodes do SDumont2nd disponível utilize o comando "sinfo" abaixo. Ele retornara todos os nós e seus estatos como no exemplo abaixo:
+Para verificar o nomes nome de todos os nodes do SDumont2nd disponível, utilize o comando "sinfo" abaixo. Ele retornara também os estatos de cada node, como no exemplo abaixo:
 ```
 sinfo 
 PARTITION          AVAIL  TIMELIMIT  NODES  STATE NODELIST
@@ -506,29 +514,6 @@ Interpretando o resultado do comando "sinfo"
  
  
 Com o comando sinfo você verá todos os nodes disponíveis no SDumont2nd. 
-```
-#!/bin/bash
-#SBATCH --nodes=2
-#SBATCH --ntasks-per-node=96
-#SBATCH -p lncc-cpu_amd
-#SBATCH -J rosetta_multi_node
-
-# Gera o hostfile dinâmico
-srun bash -c 'hostname | sort | uniq -c | awk "{print \$2 \" slots=\"\$1}" > hosts.txt'
-
-# Executa com MPI distribuído
-mpirun -hostfile hosts.txt -np $SLURM_NTASKS AbinitioRelax.static.linuxgccrelease @options
-```
-
-Comandos Diretos (srun)
-
-Se preferir executar diretamente sem script:
-```
-# 1 nó (96 CPUs)
-srun -p lncc-cpu_amd -N 1 --ntasks-per-node=96 mpirun AbinitioRelax.static.linuxgccrelease @options
-
-# 2 nós (192 CPUs)
-srun -p lncc-cpu_amd -N 2 --ntasks-per-node=96 mpirun AbinitioRelax.static.linuxgccrelease @options
 ```
 
 ==📚 Documentação Adicional==
