@@ -521,14 +521,14 @@ Leia também as perguntas frequentes no link -> [https://docs.rosettacommons.org
 
 Ou acesse a sessão de ajuda rápida dentro de cada modulo do Rosetta com o comando abaixo:
 
-```
+<pre>
 module help rosetta_and_pyrosetta/371_release_py3.9_mpich 
 
 ------------------------------------ Module Specific Help for "rosetta_and_pyrosetta/371_release_py3.9_mpich" ------------------------------------
 
-===============================================
+###############################################
 Ambiente Rosetta 371 Release e PyRosetta 2025.22 com MPICH
-===============================================
+###############################################
 
 Este modulo configura o ambiente para uso de:
  - Rosetta (versao 371 release)
@@ -541,7 +541,7 @@ Este modulo configura o ambiente para uso de:
     * TALOS-N: Predicao de estrutura secundaria
  - MPICH para computacao paralela
 
-=== EXEMPLOS DE USO (PARALELIZACAO) ===
+### EXEMPLOS DE USO (PARALELIZACAO) ###
 
 1. EXECUCAO SERIAL (1 thread):
    AbinitioRelax.default.linuxclangrelease @options
@@ -572,7 +572,7 @@ Este modulo configura o ambiente para uso de:
    # Filtrando nos especificos (ex: evitar nos problemÃ¡ticos)
    sinfo -p lncc-cpu_amd -h -t idle -o "%n" | grep -v "sdumont2nd2019" | head -n 4 > hosts.txt
 
-=== CONFIGURACOES RECOMENDADAS ===
+### CONFIGURACOES RECOMENDADAS ###
  - Para jobs paralelos, inclua em 'options':
    -nstruct 1000     # Numero total de estruturas
    -jd2:ntrials 1    # Tentativas por trabalho
@@ -581,7 +581,7 @@ Este modulo configura o ambiente para uso de:
  - Para MPI:
    -mpi_trajectory 1 # Habilita saida por processo MPI
 
-=== COMPARACAO DE METODOS ==
+### COMPARACAO DE METODOS ###
  | Metodo          | Comando                      | Quando Usar                  |
  |-----------------|------------------------------|------------------------------|
  | GNU Parallel    | parallel -j 8 ...            | Jobs independentes em 1 no   |
@@ -589,7 +589,7 @@ Este modulo configura o ambiente para uso de:
  | SLURM (srun)    | srun -N 2 mpirun...          | Clusters gerenciados         |
  
 
-=== DIRETORIOS IMPORTANTES ===
+### DIRETORIOS IMPORTANTES ###
  - Binarios: /scratch/app/anaconda_module/envs/rosetta_371_mpich/rosetta.binary.linux.release-371/main/source/bin/
  - Binarios do ambientes: /scratch/app/anaconda_module/envs/rosetta_371_mpich/bin/
  - Bibliotecas Python: /scratch/app/anaconda_module/envs/rosetta_371_mpich/lib/python3.12/site-packages/
@@ -601,5 +601,4 @@ Dica: Verifique nodes disponiveis com: sinfo -p lncc-cpu_amd -h -t idle -o "%n %
 
 Documentacao adicional disponivel nos diretorios das ferramentas.
  https://docs.rosettacommons.org/docs/latest/getting_started/FAQ#frequently-asked-questions
-
-```
+</pre>
