@@ -103,7 +103,7 @@ ls
 ```
 O Conteúdo do diretório input_files
 
-📥 Tabela 2 – Arquivos de Entrada
+=====📥 Tabela 2 – Arquivos de Entrada=====
 {| class="wikitable"
 ! Arquivo
 ! Descrição
@@ -207,7 +207,7 @@ Raman S, Vernon R, Thompson J, Tyka M, Sadreyev R, Pei J, Kim D, Kellogg E, DiMa
 
 ==== 3 Entendendo as Etapas internas do protocolo "extremamente resumidas":====
 
-📥 Tabela 3 – Resumo do protocolo "AbinitioRelax"
+=====📥 Tabela 3 – Resumo do protocolo "AbinitioRelax"=====
 {| class="wikitable"
 ! Etapa
 ! Objetivo
@@ -233,7 +233,7 @@ Raman S, Vernon R, Thompson J, Tyka M, Sadreyev R, Pei J, Kim D, Kellogg E, DiMa
 
 Após a execução do protocolo serão gerados os seguintes arquivos de saída:
 
-📥 Tabela 4 – Arquivos de Saída
+=====📥 Tabela 4 – Arquivos de Saída=====
 {| class="wikitable"
 ! Arquivo
 ! Descrição
@@ -263,7 +263,7 @@ SCORE: total_score dslf_fa13    fa_atr    ...
 ```
 
 
-📥 Tabela 4 – Colunas do arquivo "score.fsc" (Extremamente resumido)
+=====📥 Tabela 5 – Colunas do arquivo "score.fsc" (Extremamente resumido)=====
 {| class="wikitable"
 |+ '''Descrição das Colunas de Saída do Rosetta (Score File)'''
 |-
@@ -394,7 +394,7 @@ mpiexec -hostfile hosts.txt -np 96 AbinitioRelax.static.linuxgccrelease @option
 mpirun -hostfile hosts.txt -np 192 AbinitioRelax.static.linuxgccrelease @options"
 ```
 
-📥 Tabela 6 – Comparação entre os métodos de paralelização
+=====📥 Tabela 6 – Comparação entre os métodos de paralelização=====
 {| class="wikitable"
 ! Método
 ! Comando
