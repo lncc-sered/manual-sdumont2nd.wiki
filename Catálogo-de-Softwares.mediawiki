@@ -50,7 +50,7 @@ Versão: 1.0
 |-
 |Rosetta/PyRosetta
 |CPU
-|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/rosetta-pyrosetta Exemplos]
+|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/Rosetta-Commons-and-PyRosetta Exemplos]
 |-
 | TENSORFLOW
 |GPU H100 e GPU GH200
