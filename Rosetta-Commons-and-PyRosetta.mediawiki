@@ -354,6 +354,60 @@ grep -v SCORE score.fsc | sort -nk2
 Para realizar analises mais profunda dos dados, gerar gráficos analiticos e verificação da confiabilidade dos leia o item 3 do Tutorial no link -> [https://docs.rosettacommons.org/demos/latest/tutorials/denovo_structure_prediction/Denovo_structure_prediction Denovo_structure_prediction]. 
 Nele você irá encontrar forma de criar graficos "RMSD x Score", Ramachandran entre outros. 
 
+==➡️ Execução via script SLURM (srun ou .sbatch)==
+Para executar o Rosetta em ambientes gerenciados pelo SLURM (como o SDumont), você pode usar scripts sbatch ou comandos srun. Abaixo está um exemplo configurável para execução paralela:
+
+Script Básico em apenas um node computacional (rosetta_abinitio.sbatch)
+```
+#!/bin/bash
+#SBATCH --nodes=1                  # Número de nós
+#SBATCH --ntasks-per-node=96       # CPUs por nó (ajuste para lncc-cpu_amd)
+#SBATCH --time=24:00:00           # Tempo máximo (HH:MM:SS)
+#SBATCH -p lncc-cpu_amd           # Partição (use a mesma do sinfo)
+#SBATCH -J rosetta_denovo         # Nome do job
+#SBATCH --output=rosetta_%j.log   # Arquivo de log
+
+# Carrega os módulos necessários
+module load rosetta_and_pyrosetta/2025.22_mpich
+
+# Diretório de trabalho
+cd $SLURM_SUBMIT_DIR
+
+# Variáveis de execução
+ROSETTA_BIN="AbinitioRelax.static.linuxgccrelease"
+OPTIONS_FILE="options"
+OUTPUT="output.silent"
+
+# Executa com MPI (1 nó)
+srun -n $SLURM_NTASKS mpirun $ROSETTA_BIN @$OPTIONS_FILE -out:file:silent $OUTPUT
+```
+
+Para usar 2 nós com 96 CPUs cada (total 192 CPUs):
+```
+#!/bin/bash
+#SBATCH --nodes=2
+#SBATCH --ntasks-per-node=96
+#SBATCH -p lncc-cpu_amd
+#SBATCH -J rosetta_multi_node
+
+# Gera o hostfile dinâmico
+srun bash -c 'hostname | sort | uniq -c | awk "{print \$2 \" slots=\"\$1}" > hosts.txt'
+
+# Executa com MPI distribuído
+mpirun -hostfile hosts.txt -np $SLURM_NTASKS AbinitioRelax.static.linuxgccrelease @options
+```
+
+Comandos Diretos (srun)
+
+Se preferir executar diretamente sem script:
+```
+# 1 nó (96 CPUs)
+srun -p lncc-cpu_amd -N 1 --ntasks-per-node=96 mpirun AbinitioRelax.static.linuxgccrelease @options
+
+# 2 nós (192 CPUs)
+srun -p lncc-cpu_amd -N 2 --ntasks-per-node=96 mpirun AbinitioRelax.static.linuxgccrelease @options
+```
+
 ===📚 Documentação Adicional===
 Leia também as perguntas frequentes no link -> [https://docs.rosettacommons.org/docs/latest/getting_started/FAQ Frequently Asked Questions - FAQ]
 
@@ -403,4 +457,4 @@ Este modulo configura o ambiente para uso de:
    mpirun -hostfile hosts.txt -np 192 AbinitioRelax.static.linuxgccrelease @options
 
    # Metodo 3: Usando todos os nos disponiveis na particao:
-
+```
