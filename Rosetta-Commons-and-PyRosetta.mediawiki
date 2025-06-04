@@ -399,19 +399,24 @@ mpiexec -hostfile hosts.txt -np 96 AbinitioRelax.static.linuxgccrelease @option
 ! Quando Usar
 |-
 |GNU Parallel
-|parallel -j 8 ...
+|parallel -j <NÚMERO_DE_PROCESSOS> ...
 |Simples, saídas separadas
 |Jobs independentes em 1 nó.
 |-
 |MPI (mpirun)
-|mpirun -np 16 -hostfile ...
+|mpirun -np <NÚMERO_DE_PROCESSOS> -hostfile ...
 |Escalável para multi-nós
 |Cálculos acoplados ou grandes.
 |-
 |SLURM Direct
-|srun -N 2 mpirun ...
+|srun -N <NÚMERO_DE_PROCESSOS>  mpirun ...
 |Integração nativa com filas SLURM
 |Clusters gerenciados por SLURM.
+|-
+|MPIEXEC
+|mpiexec -np <NÚMERO_DE_PROCESSOS> 
+|Padronizado (funciona em qualquer implementação MPI) Mas requer um "hostfile"
+|Quando precisão na alocação de processos é crítica.
 |-
 |} 
 
@@ -529,50 +534,87 @@ srun -p lncc-cpu_amd -N 2 --ntasks-per-node=96 mpirun AbinitioRelax.static.linux
 ==📚 Documentação Adicional==
 Leia também as perguntas frequentes no link -> [https://docs.rosettacommons.org/docs/latest/getting_started/FAQ Frequently Asked Questions - FAQ]
 
-Ou 
+Ou acesse a sessão de ajuda rápida dentro de cada modulo do Rosetta com o comando abaixo:
 
-Com o módulo carregado, acesse ajuda com o comando abaixo: 
 ```
 module help rosetta_and_pyrosetta/371_release_py3.9_mpich 
 
---------------- Module Specific Help for "rosetta_and_pyrosetta/371_release_py3.9_mpich" ---------------
+------------------------------------ Module Specific Help for "rosetta_and_pyrosetta/371_release_py3.9_mpich" ------------------------------------
 
 ===============================================
-Ambiente Rosetta e PyRosetta 2025.22 com MPICH
+Ambiente Rosetta 371 Release e PyRosetta 2025.22 com MPICH
 ===============================================
 
 Este modulo configura o ambiente para uso de:
- - Rosetta (versao 2025.22)
- - PyRosetta (Python 3.12)
+ - Rosetta (versao 371 release)
+    * Rosetta: Suite completa para modelagem de proteinas
+ - PyRosetta (2025.22 com Python 3.12)
+    * PyRosetta: Interface Python para Rosetta
  - CS-Rosetta
+    * CS-Rosetta: Integracao de dados de RMN
  - TALOS-N
+    * TALOS-N: Predicao de estrutura secundaria
  - MPICH para computacao paralela
 
 === EXEMPLOS DE USO (PARALELIZACAO) ===
 
-1. Execucao em 1 NO com 8 CPUs:
-   # Metodo 1: Usando GNU Parallel (multiprocessos)
-   parallel -j 8 AbinitioRelax.static.linuxgccrelease @options
+1. EXECUCAO SERIAL (1 thread):
+   AbinitioRelax.default.linuxclangrelease @options
 
-   # Metodo 2: Usando MPI (1 no)
+2. PARALELIZACAO EM 1 NO:
+   # Metodo 1: GNU Parallel (jobs independentes)
+   parallel -j 8 AbinitioRelax.static.linuxgccrelease @options -out:file:silent output_{}.silent ::: {1..8}
+
+   # Metodo 2: MPI (1 no com 8 processos)
    mpiexec -np 8 AbinitioRelax.static.linuxgccrelease @options
    # ou
    mpirun -np 8 AbinitioRelax.static.linuxgccrelease @options
 
-2. Execucao em MULTIPLOS NOS (SLURM - nos lncc-cpu_amd):
-   # Metodo 1: Usando SLURM diretamente (substitua N por num. de tarefas):
+3. EXECUCAO EM MULTIPLOS NOS (SLURM):
+   # Metodo 1: Usando apenas nos IDLE (recomendado)
+   sinfo -p lncc-cpu_amd -h -t idle -o "%n" | head -n 2 | awk '{print $1 " slots=96"}' > hosts.txt
+   mpirun -hostfile hosts.txt -np 192 AbinitioRelax.static.linuxgccrelease @options
+
+   # Metodo 2: SLURM com alocacao automatica
    srun -p lncc-cpu_amd -N 2 --ntasks-per-node=96 \
      mpirun AbinitioRelax.static.linuxgccrelease @options
 
-   # Metodo 2: Gerando hostfile dinamico (exemplo para 2 nos com 96 CPUs cada):
-   srun -p lncc-cpu_amd -N 2 --ntasks-per-node=96 \
-     bash -c 'hostname | sort | uniq -c | awk "{print \$2 \" slots=\"\$1}" > hosts.txt'
-   # Verifique o arquivo gerado:
-   cat hosts.txt  # Exemplo de saida:
-   # sdumont2nd1000 slots=96
-   # sdumont2nd1001 slots=96
-   # Execute com MPI:
+   # Metodo 3: Hostfile dinamico com SLURM
+   srun -p lncc-cpu_amd -N 2 bash -c 'hostname | sort | uniq -c | awk "{print \$2 \" slots=\"\$1}"' > hosts.txt
    mpirun -hostfile hosts.txt -np 192 AbinitioRelax.static.linuxgccrelease @options
 
-   # Metodo 3: Usando todos os nos disponiveis na particao:
+4. EXECUCAO AVANCADA:
+   # Filtrando nos especificos (ex: evitar nos problemÃ¡ticos)
+   sinfo -p lncc-cpu_amd -h -t idle -o "%n" | grep -v "sdumont2nd2019" | head -n 4 > hosts.txt
+
+=== CONFIGURACOES RECOMENDADAS ===
+ - Para jobs paralelos, inclua em 'options':
+   -nstruct 1000     # Numero total de estruturas
+   -jd2:ntrials 1    # Tentativas por trabalho
+   -out:file:silent output.silent
+   -out:file:scorefile scores.sc
+ - Para MPI:
+   -mpi_trajectory 1 # Habilita saida por processo MPI
+
+=== COMPARACAO DE METODOS ==
+ | Metodo          | Comando                      | Quando Usar                  |
+ |-----------------|------------------------------|------------------------------|
+ | GNU Parallel    | parallel -j 8 ...            | Jobs independentes em 1 no   |
+ | MPI (mpiexec)   | mpiexec -np 192 -hostfile... | Controle preciso de recursos |
+ | SLURM (srun)    | srun -N 2 mpirun...          | Clusters gerenciados         |
+ 
+
+=== DIRETORIOS IMPORTANTES ===
+ - Binarios: /scratch/app/anaconda_module/envs/rosetta_371_mpich/rosetta.binary.linux.release-371/main/source/bin/
+ - Binarios do ambientes: /scratch/app/anaconda_module/envs/rosetta_371_mpich/bin/
+ - Bibliotecas Python: /scratch/app/anaconda_module/envs/rosetta_371_mpich/lib/python3.12/site-packages/
+ - CS-Rosetta: /scratch/app/anaconda_module/envs/rosetta_371_mpich/rosetta.binary.linux.release-371/main/csRosetta
+ - TALOS-N: /scratch/app/anaconda_module/envs/rosetta_371_mpich/rosetta.binary.linux.release-371/main/talosn
+ 
+
+Dica: Verifique nodes disponiveis com: sinfo -p lncc-cpu_amd -h -t idle -o "%n %C"
+
+Documentacao adicional disponivel nos diretorios das ferramentas.
+ https://docs.rosettacommons.org/docs/latest/getting_started/FAQ#frequently-asked-questions
+
 ```
