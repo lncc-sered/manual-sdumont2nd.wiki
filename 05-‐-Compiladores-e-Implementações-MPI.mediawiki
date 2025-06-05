@@ -12,9 +12,9 @@ Inclui os compiladores C/C++/GFortran
 
 O Intel oneAPI HPC Toolkit é um conjunto de ferramentas de desenvolvimento incluindo Intel® oneAPI DPC++/C++ Compiler, Intel® C++ Compiler, Intel® Fortran Compiler, Intel® MPI Library, Intel® Inspector, Intel® Trace Analyzer and Collector, Intel® Cluster Checker.
 
-'''Disponível através do módulo intel_oneapi/2025.0'''
+'''Disponível através do módulo intel_oneapi/2025.1'''
 
- module load intel_oneapi/2025.0
+ module load intel_oneapi/2025.1
 
 Site oficial:
 https://www.intel.com/content/www/us/en/docs/oneapi-hpc-toolkit/get-started-guide-linux/2025-1/overview.html
@@ -32,30 +32,30 @@ https://www.intel.com/content/www/us/en/developer/articles/guide/download-docume
 
 ```
 Carrega o módulo
-$ module load intel-oneapi/2025.0
+$ module load intel-oneapi/2025.1
 
 $ icx --version
-Intel(R) oneAPI DPC++/C++ Compiler 2025.0.4 (2025.0.4.20241205)
+Intel(R) oneAPI DPC++/C++ Compiler 2025.1.4 (2025.1.4.20241205)
 Target: x86_64-unknown-linux-gnu
 Thread model: posix
-InstalledDir: /opt/intel/oneapi/2025.0/compiler/2025.0/bin/compiler
-Configuration file: /opt/intel/oneapi/2025.0/compiler/2025.0/bin/compiler/../icx.cfg
+InstalledDir: /opt/intel/oneapi/2025.1/compiler/2025.1/bin/compiler
+Configuration file: /opt/intel/oneapi/2025.1/compiler/2025.1/bin/compiler/../icx.cfg
 
 $ icc --version
 -bash: icc: comando não encontrado << erro esperado, pois o compilador não está disponível nessa versão!
 
 $ icpx --version
-Intel(R) oneAPI DPC++/C++ Compiler 2025.0.4 (2025.0.4.20241205)
+Intel(R) oneAPI DPC++/C++ Compiler 2025.1.4 (2025.1.4.20241205)
 Target: x86_64-unknown-linux-gnu
 Thread model: posix
-InstalledDir: /opt/intel/oneapi/2025.0/compiler/2025.0/bin/compiler
-Configuration file: /opt/intel/oneapi/2025.0/compiler/2025.0/bin/compiler/../icpx.cfg
+InstalledDir: /opt/intel/oneapi/2025.1/compiler/2025.1/bin/compiler
+Configuration file: /opt/intel/oneapi/2025.1/compiler/2025.1/bin/compiler/../icpx.cfg
 
 $ icpc --version
 -bash: icpc: comando não encontrado << erro esperado, pois o compilador não está disponível nessa versão!
 
 $ ifx --version
-ifx (IFX) 2025.0.4 20241205
+ifx (IFX) 2025.1.4 20241205
 Copyright (C) 1985-2024 Intel Corporation. All rights reserved.
 
 $ ifort --version
@@ -135,18 +135,18 @@ warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 *'''openmpi/intel1api'''/''versão'' -> Utilizando compiladores Intel oneAPI
 ** É necessário carregar, '''anteriormente''', o módulo dos compiladores Intel oneAPI. Ex:
 ```
-$ module load intel_oneapi/2025.0
+$ module load intel_oneapi/2025.1
 $ module load openmpi/intel1api/4.1.6.15.1
 
 $ mpicc --show
 icx -I/opt/mpi/openmpi/4.1.6.15.1/include -I/opt/mpi/openmpi/4.1.6.15.1/fortran-intel1api/include -g -m64 -L/usr/lib64 -L/opt/mpi/openmpi/4.1.6.15.1/lib -L/opt/mpi/openmpi/4.1.6.15.1/fortran-intel1api/lib -lmpi
 
 $ mpicc --version
-Intel(R) oneAPI DPC++/C++ Compiler 2025.0.4 (2025.0.4.20241205)
+Intel(R) oneAPI DPC++/C++ Compiler 2025.1.4 (2025.1.4.20241205)
 Target: x86_64-unknown-linux-gnu
 Thread model: posix
-InstalledDir: /scratch/app/intel_oneapi/2025/compiler/2025.0/bin/compiler
-Configuration file: /scratch/app/intel_oneapi/2025/compiler/2025.0/bin/compiler/../icx.cfg
+InstalledDir: /scratch/app/intel_oneapi/2025/compiler/2025.1/bin/compiler
+Configuration file: /scratch/app/intel_oneapi/2025/compiler/2025.1/bin/compiler/../icx.cfg
 ```
 
 
@@ -173,7 +173,7 @@ InstalledDir: /opt/AMD/aocc-compiler-5.0.0/bin
 ==MPI Intel OneAPI 2025==
 
 Carregar o módulo
- $ module load intel_oneapi/2025.0
+ $ module load intel_oneapi/2025.1
 
 Compiladores MPI
 *'''<tt>mpiicx</tt>''', '''<tt>mpiicpx</tt>''' e '''<tt>mpiifx</tt>''': Compiladores Intel
