@@ -1,4 +1,4 @@
-=Nós SDumont Expansão (BullSequana XH3000)=
+=Nós Computacionais (BullSequana XH3000)=
 [[images/BullSequanaXH3000.jpg]]
 
 Conjunto de equipamentos, adquiridos em 2024, baseados na tecnologia BullSequana. Este ambiente é composto de 6x Racks BullSequana XH3000 (que atinge um total de 2,0 Pflops RPeak - Theoretical peak) com processadores Intel, AMD, ARM, GPU NVIDIA, APU AMD, Armazenamento Lustre e conectividade de Alto desempenho (Infiniband NDR de 400Gb/s).
