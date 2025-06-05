@@ -1,52 +1,5 @@
 =ORCA=
 
-'''EM CONSTRUÇÃO'''
-
-<!-- 
-[https://www.faccts.de/orca/ Página oficial, com documentação]
-
-== Versão 5.0.4 ==
-
-Teste utilizando o exemplo [https://www.faccts.de/docs/orca/5.0/tutorials/prop/single_point.html#hartree-fock-hf Hartree-Fock (HF)]. 
-
-O arquivo de entrada <tt>HF.inp</tt>, abaixo, foi modificado para executar com 96 processos.
-
-
-```
-!HF DEF2-SVP
-%pal
-     nprocs 96
-end
-* xyz 0 1
-O         -3.56626        1.77639        0.00000
-H         -2.59626        1.77639        0.00000
-H         -3.88959        1.36040       -0.81444
-*
-```
-
-Script <tt>sub_orca_5.0.4.srm</tt>:
-
-```
-#!/bin/bash
-#SBATCH --nodes=2                 #Numero de Nós
-#SBATCH --ntasks-per-node=48      #Numero de tarefas por Nó
-#SBATCH --ntasks=96               #Numero total de tarefas MPI
-#SBATCH -p sequana_cpu_dev        #Fila (partition) a ser utilizada
-#SBATCH -J teste_orca_504         #Nome job
-
-#Exibe os nós alocados para o Job
-echo $SLURM_JOB_NODELIST
-nodeset -e $SLURM_JOB_NODELIST
-
-#Configura o modulo
-module load orca/5.0.4
-
-EXEC=$(which orca)
-$EXEC HF.inp
-```
-
-----
-
 == Versão 6.0.1 ==
 
 Teste utilizando o exemplo [https://www.faccts.de/docs/orca/6.0/tutorials/multi/basics.html#starting-with-multiscale-models-qm-xtb-oniom Multiscale models - QM/XTB ONIOM]. 
@@ -97,7 +50,7 @@ Script <tt>sub_orca_6.0.1.srm</tt>:
 #SBATCH --nodes=2                 #Numero de Nós
 #SBATCH --ntasks-per-node=48      #Numero de tarefas por Nó
 #SBATCH --ntasks=96               #Numero total de tarefas MPI
-#SBATCH -p sequana_cpu_dev        #Fila (partition) a ser utilizada
+#SBATCH -p lncc-cpu_dev           #Fila (partition) a ser utilizada
 #SBATCH -J teste_orca_601         #Nome job
 
 #Exibe os nós alocados para o Job
@@ -105,13 +58,11 @@ echo $SLURM_JOB_NODELIST
 nodeset -e $SLURM_JOB_NODELIST
 
 #Configura o modulo
-module load orca/6.0.1_avx2
+module load orca/6.0_openmpi-4.1.6_avx2
 
 EXEC=$(which orca)
 $EXEC QM_XTB.inp
 ```
-
---> 
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07.01-%E2%80%90-Jobs-para-aplica%C3%A7%C3%B5es-conhecidas Início]
 ----
