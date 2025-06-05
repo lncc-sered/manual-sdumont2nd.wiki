@@ -181,8 +181,24 @@ ou
  [meu.login@sdumontX ~]$ source activate $SCRATCH/conda-env
  [meu.login@sdumontX ~]$ sbatch SCRIPT-DE-SUBMISSAO.srm
 
+==Ambiente com CPU ARM64==
+
+'''ATENÇÃO''': Como o ambiente da arquitetura GH200 possui processador ARM64, para utilizar o Anaconda correspondente, é necessário carregar, primeiro, o módulo <tt>arch_arm</tt>. A sequência é a seguinte (que só funcionará dentro de um nó com esse processador - GH200 ou Grace-Grace):
+
+```
+$ module load arch_arm
+$ module load anaconda3/2024.10
+$ conda create --prefix $SCRATCH/conda-env/arm python=3.8
+$ source activate $SCRATCH/conda-env
+$ pip3 install <NOME-DO-PACOTE> 
+# ou
+$ conda install <NOME-DO-PACOTE>
+```
+
+
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/09-%E2%80%90-FAQ Início]
 ----
+
 
 =Jobs com Python e MPI4PY=
 
