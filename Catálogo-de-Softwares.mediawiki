@@ -41,7 +41,7 @@ Versão: 1.0
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/NAMD Exemplos]
 |-
 |ORCA
-|
+| CPU AMD GENOA
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/ORCA Exemplos]
 |-
 |Quantum Espresso
