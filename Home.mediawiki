@@ -37,6 +37,7 @@ O próprio usuário pode realizar a instalação do software a sua área de SCRA
 
 O apoio na instalação de softwares que não fazem parte do catálogo será realizado sem garantias de funcionamento, ficando a cargo do usuário indicar todas as referências, fontes de dados e rotinas de testes para validação. O Helpdesk irá analisar a solicitação para confirmar a compatibilidade com o sistema do SDumont2nd. Para o registro desse tipo de solicitação é necessário nos enviar as informações abaixo durante a abertura do chamado:
 
+* Ambiente computacional desejado (conforme descrito [https://github.com/lncc-sered/manual-sdumont2nd/wiki/02-%E2%80%90-Caracter%C3%ADsticas#user-content-Ns_Computacionais_BullSequana_XH3000 aqui])
 * Nome do software:
 * Versão desejada:
 * Compilador:
