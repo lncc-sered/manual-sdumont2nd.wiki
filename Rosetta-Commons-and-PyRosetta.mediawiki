@@ -31,6 +31,21 @@ Foram instaladas duas versões diferentes do Rosetta no SDumont2nd:
 |-
 |}
 
+Para sua comodidade, todas as versões do Rosetta instalados contém adicionalmente os seguintes programas listado abaixo:  
+ - Rosetta: Suite completa para modelagem de proteinas
+ - PyRosetta (interface Python para Rosetta)
+ - CS-Rosetta: Integracao de dados de RMN
+ - TALOS-N: Predicao de estrutura secundaria
+ - OpenMPI (4.1.6) para computacao paralela
+ - **Bibliotecas Python Adicionais ja inclusas neste modulo:**
+    * **Biopython**: Manipulacao de sequencias e estruturas biologicas
+    * **Matplotlib**: Plotagem e visualizacao de dados
+    * **SciPy**: Computacao cientifica e matematica avancada
+    * **scikit-learn**: Ferramentas de aprendizado de maquina
+    * **Pandas**: Analise e manipulacao de dados estruturados
+    * **JupyterLab**: Ambiente interativo para desenvolvimento e execucao de notebooks Python
+ - **OpenBabel (3.1.1)**: Conversao e manipulacao de formatos quimicos
+
 
 ==🗂️ Local da Instalação e Carregando Module ==
 
