@@ -632,10 +632,11 @@ Dica: Verifique nodes disponiveis com: sinfo -p lncc-cpu_amd -h -t idle -o "%n %
 
 
 USO NAO OFICIAL DO ROSETTA E PYROSETTA EM GPU
-No Linux, o Open MPI é desenvolvido com reconhecimento da nvidia para execucao juntamente com a linguagem CUDA, mas esta desabilitado por padrão. 
-Pois o Rosetta não é nativamente compilado para utilizar CUDA e GPUs nvidia. Porem, em alguns casos é possível utilizar aceleração por GPU em scripts
-do Rosetta e Pyrosetta. Busce na comunidade cientifica sobre uso de GPU e verifique se e realmente justificavel seu uso, já que nao existe ainda uma
-compilação especifica para o uso em GPUs.
+No Linux, o Open MPI é desenvolvido com reconhecimento da nvidia para execucao juntamente com a linguagem CUDA,
+mas esta desabilitado por padrão. Pois o Rosetta não é nativamente compilado para utilizar CUDA e GPUs nvidia.
+Porem, em alguns casos é possível utilizar aceleração por GPU em scripts do Rosetta e Pyrosetta.
+Busce na comunidade cientifica sobre uso de GPU e verifique se e realmente justificavel seu uso,
+já que nao existe ainda uma compilação especifica para o uso em GPUs.
 Para habilita-lo, defina a variável de ambiente: 
   "OMPI_MCA_opal_cuda_support=true"
 antes de iniciar seus processos MPI. Da mesma forma, você pode definir o parâmetro MCA na linha de comando:
