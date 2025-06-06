@@ -15,7 +15,43 @@ Todos os exemplos utilizam 1 nó e 1 GPU por nó.
 
 == Compilada ==
 
-'''Em construção'''
+
+=== CPU AMD GENOA ===
+
+* Versão 3.0.1, com binários pré-compilados: singlenode-multicore
+
+Script <tt>sub_namd_cpu_multicore.srm</tt>:
+
+```
+#!/bin/bash
+#SBATCH --nodes=1
+#SBATCH --ntasks=192
+#SBATCH -p lncc-cpu_amd_dev
+#SBATCH -J namd+apoa1+cpu
+
+#Exibe os nos alocados para o Job
+echo $SLURM_JOB_NODELIST
+nodeset -e $SLURM_JOB_NODELIST
+
+cd $SLURM_SUBMIT_DIR
+
+#Carrega o ambiente
+module load arch_cpu_amd
+module load namd/3.0_multicore
+
+export EXEC=$(which namd3)
+ 
+$EXEC +p${SLURM_NTASKS} apoa1.namd
+
+```
+
+O desempenho obtido para esse teste foi de: 
+ PERFORMANCE: 500  averaging 10.082 ns/day, 0.00856969 sec/step with standard deviation 0.00597542
+
+
+
+# OBS: O argumento <tt>+p</tt> é usado para especificar o número de núcleos (cores ou tarefas) a serem usados, devendo ser configurado de acordo com o número de tarefas do job (<tt>--ntasks</tt> ou <tt>--ntasks-per-node</tt>), bastando utilizar a variável de ambiente <tt>${SLURM_NTASKS}</tt> conforme o exemplo.
+
 
 ----
 
