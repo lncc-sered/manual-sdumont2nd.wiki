@@ -52,6 +52,43 @@ O desempenho obtido para esse teste foi de:
 
 # OBS: O argumento <tt>+p</tt> é usado para especificar o número de núcleos (cores ou tarefas) a serem usados, devendo ser configurado de acordo com o número de tarefas do job (<tt>--ntasks</tt> ou <tt>--ntasks-per-node</tt>), bastando utilizar a variável de ambiente <tt>${SLURM_NTASKS}</tt> conforme o exemplo.
 
+----
+
+* Versão 3.0.1, com binários pré-compilados: multinode-multicore
+
+Script <tt>sub_namd_cpu_multinode+multicore.srm</tt>:
+
+```
+#!/bin/bash
+#SBATCH --nodes=2
+#SBATCH --ntasks-per-node=96
+#SBATCH -p lncc-cpu_amd_dev
+#SBATCH -J namd+apoa1+cpu
+
+#Exibe os nos alocados para o Job
+echo $SLURM_JOB_NODELIST
+nodeset -e $SLURM_JOB_NODELIST
+
+cd $SLURM_SUBMIT_DIR
+
+#Carrega o ambiente
+module load arch_cpu_amd
+module load namd/3.0_multinode
+
+export EXEC=$(which namd3)
+ 
+charmrun +p$SLURM_NTASKS ++mpiexec ++remote-shell mpiexec $EXEC apoa1.namd
+
+```
+
+O desempenho obtido para esse teste foi de: 
+ PERFORMANCE: 500  averaging 0.852321 ns/day, 0.10137 sec/step with standard deviation 0.0672974
+
+
+
+
+# OBS¹: O argumento <tt>+p</tt> é usado para especificar o número de núcleos (cores ou tarefas) a serem usados, devendo ser configurado de acordo com o número de tarefas do job (<tt>--ntasks</tt> ou <tt>--ntasks-per-node</tt>), bastando utilizar a variável de ambiente <tt>${SLURM_NTASKS}</tt> conforme o exemplo.
+# OBS²: O desempenho obtido com essa execução foi '''menor''' do que o observado com a execução "singlenode-multicore". Então, recomendamos utilizar essa versão '''apenas''' em casos específicos. Ajustes dos parâmetros de execução para melhorar o desempenho ficam à cargo do usuário!
 
 ----
 
