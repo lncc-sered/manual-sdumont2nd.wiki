@@ -2,6 +2,7 @@
 =EM CONSTRUÇÃO=
 
 [https://rosettacommons.org/ Página oficial do Rosetta]
+
 Documentação e tutoriais oficiais:
 [https://docs.rosettacommons.org/demos/latest/Home#obtaining-tutorial-materials Rosetta Tutorials, Demos, and Protocol Captures].
 
@@ -22,10 +23,10 @@ Foram instaladas duas versões diferentes do Rosetta no SDumont2nd:
 !Versão 
 !Descrição 
 |-
-|2025.22_py3.12_mpich
+|2025.23_py3.12_mpich
 |Versão empacotada pelo Conda com base no commit exato do repositório Git release/2025.22. Utiliza como base o Python 3.12.
 |-
-|371_release_py3.9_mpich
+|371_release_py3.9_openmpi
 |Número da release publicada no portal RosettaCommons, sem ligação direta (pelo nome) ao hash Git ou data. É um sistema de numeração próprio. Utiliza como base o Python 3.9. 
 |-
 |}
