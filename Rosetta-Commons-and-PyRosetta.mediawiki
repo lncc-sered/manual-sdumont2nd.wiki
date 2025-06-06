@@ -40,7 +40,7 @@ Instalação do Rosetta and PyRosetta  localizada em:
 /scratch/app/anaconda_module/envs/rosetta_and_pyrosetta/2025.22_mpich
 
 # Rosetta Release 371
-/scratch/app/anaconda_module/envs/rosetta_371_mpich
+/scratch/app/anaconda_module/envs/rosetta_and_pyrosetta/371_openmpi
 ```
 
 ===🚀Carregamento via módulo de ambiente===
@@ -57,7 +57,7 @@ module avail
    arch_apu_amd/current        nvhpc/25.1
    arch_arm/current            orca/6.0_openmpi-4.1.6_avx2
    arch_cpu_amd/current        paraview/5.13.3
-   arch_gpu/current      >>>>>>rosetta_and_pyrosetta/371_release_py3.9_mpich <<<<<<<
+   arch_gpu/current      >>>>>>rosetta_and_pyrosetta/371_release_py3.9_openmpi <<<<<<<
    arch_gpu_sc/current   >>>>>>rosetta_and_pyrosetta/2025.22_py3.12_mpich    <<<<<<<
    cmake/4.0                   siesta/5.2_openmpi-5.0
    fftw/3.3_openmpi-4.1_gnu    tensorflow/2.19.0
@@ -70,7 +70,7 @@ Após localiza-lo, carregue uma das versões, rosetta_and_pyrosetta/371_release_
 
 No exemplo abaixo carregamos a versão 371_release: 
 ```
-module load rosetta_and_pyrosetta/371_release_py3.9_mpich
+module load rosetta_and_pyrosetta/371_release_py3.9_openmpi
 ```
 
 ==🎓 Tutorial rápido para Execução teste Rosetta ==
@@ -94,7 +94,7 @@ Ou copie o diretório "demos" que estão disponível no caminho " /scratch/app/a
 ```
 mkdir tutorial-foldseek
 cd tutorial-foldseek
-cp -r /scratch/app/anaconda_module/envs/rosetta_371_mpich/rosetta.binary.linux.release-371/main/demos .
+cp -r /scratch/app/anaconda_module/envs/rosetta_and_pyrosetta/371_openmpi/rosetta.binary.linux.release-371/main/demos .
 
 # Navegue até o diretório de 
 cd demos/tutorials/denovo_structure_prediction/input_files/
@@ -532,7 +532,7 @@ module help rosetta_and_pyrosetta/371_release_py3.9_mpich
 ------------------------------------ Module Specific Help for "rosetta_and_pyrosetta/371_release_py3.9_mpich" ------------------------------------
 
 ###############################################
-Ambiente Rosetta 371 Release e PyRosetta 2025.22 com MPICH
+Ambiente Rosetta 371 Release e PyRosetta 2025.23 com MPICH
 ###############################################
 
 Este modulo configura o ambiente para uso de:
@@ -595,11 +595,11 @@ Este modulo configura o ambiente para uso de:
  
 
 ### DIRETORIOS IMPORTANTES ###
- - Binarios: /scratch/app/anaconda_module/envs/rosetta_371_mpich/rosetta.binary.linux.release-371/main/source/bin/
- - Binarios do ambientes: /scratch/app/anaconda_module/envs/rosetta_371_mpich/bin/
- - Bibliotecas Python: /scratch/app/anaconda_module/envs/rosetta_371_mpich/lib/python3.12/site-packages/
- - CS-Rosetta: /scratch/app/anaconda_module/envs/rosetta_371_mpich/rosetta.binary.linux.release-371/main/csRosetta
- - TALOS-N: /scratch/app/anaconda_module/envs/rosetta_371_mpich/rosetta.binary.linux.release-371/main/talosn
+ - Binarios: /scratch/app/anaconda_module/envs/rosetta_and_pyrosetta/371_openmpi/rosetta.binary.linux.release-371/main/source/bin/
+ - Binarios do ambientes: /scratch/app/anaconda_module/envs/rosetta_and_pyrosetta/371_openmpi/bin/
+ - Bibliotecas Python: /scratch/app/anaconda_module/envs/rosetta_and_pyrosetta/371_openmpi/lib/python3.9/site-packages/
+ - CS-Rosetta: /scratch/app/anaconda_module/envs/rosetta_and_pyrosetta/371_openmpi/rosetta.binary.linux.release-371/main/csRosetta
+ - TALOS-N: /scratch/app/anaconda_module/envs/rosetta_and_pyrosetta/371_openmpi/rosetta.binary.linux.release-371/main/talosn
  
 
 Dica: Verifique nodes disponiveis com: sinfo -p lncc-cpu_amd -h -t idle -o "%n %C"
