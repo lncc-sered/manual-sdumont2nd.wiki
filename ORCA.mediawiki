@@ -22,7 +22,13 @@ cd tutorial-ORCA
 
 === 🗂️ Local da Instalação e Carregando Module ===
 Instalação do ORCA 6.0.1 está localizada em dois diretórios diferentes, a depender to tipo de arquitetura do processador que deseja utilizar:
+```
+/scratch/app/orca/6.0_gnu_openmpi-4.1.6_avx2
+/scratch/app/orca/6.0_gnu_openmpi-4.1.6
+/scratch/app/arm/orca/6.0_arm64_openmpi-4.1.8
+```
 
+====⚙️ Tabela 1 - Versões do ORCA recomendadas por Processador do Sdumont2nd====
 {| class="wikitable"
 !Versão do modulo do ORCA recomendada 
 !Processadores do Sdumont2nd
@@ -47,8 +53,13 @@ Instalação do ORCA 6.0.1 está localizada em dois diretórios diferentes, a de
 |6.0_gnu_openmpi-4.1.6_avx2
 |APU AMD Instinct MI300A
 |x86-64
-|Núcleos Zen4 x86-64 com AVX2; integração com HBM3 via ROCm
-|}
+|Suporte a AVX2 para melhor performance em CPUs Zen 4; integração com HBM3 via ROCm
+|} 
+Siglas da tabela 1
+*AVX2 (Advanced Vector Extensions 2) - É um conjunto avançado de instruções para processadores x86-64
+*HBM2 (High Bandwidth Memory 2) - É uma tecnologia de memória de alta largura. Usada em CPUs e aceleradores que precisam processar grandes volumes de dados rapidamente, como em clusters de alta performance.
+*HBM3 via ROCm - HBM3 é a terceira geração da memória de alta largura de banda.
+**ROCm (Radeon Open Compute) é a plataforma de software da AMD para computação heterogênea, que gerencia o uso eficiente da memória HBM3 em suas GPUs e APUs, como o AMD Instinct MI300A.Essa combinação permite acelerar cargas de trabalho científicas e de inteligência artificial, facilitando o uso otimizado da memória unificada entre CPU e GPU
 
 e carregada como um módulo do Enviromental Modules com o comando abaixo:
 
