@@ -1,4 +1,6 @@
 =ORCA=
+=EM CONSTRUÇÃO=
+
 [https://www.faccts.de/docs/orca/6.0/manual/ Página oficial do ORCA from FACCTs]
 FACCTs é uma empresa spin-off da Sociedade Max Planck, fundada em 2016, que tem como missão levar inovações acadêmicas para a indústria, fornecendo ferramentas de simulação rápidas e precisas para pesquisa e desenvolvimento (P&D) nas áreas química, de materiais e farmacêutica. O principal produto da FACCTs é o pacote de software de química quântica ORCA, que possui mais de 20 anos de desenvolvimento. O ORCA é utilizado por cientistas para resolver problemas complexos usando modelos físicos baseados na resolução da equação de Schrödinger, abrangendo métodos avançados de teoria do funcional da densidade (DFT) e métodos de função de onda correlacionada.
 
