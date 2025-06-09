@@ -61,10 +61,44 @@ Siglas da tabela 1
 *HBM3 via ROCm - HBM3 é a terceira geração da memória de alta largura de banda.
 **ROCm (Radeon Open Compute) é a plataforma de software da AMD para computação heterogênea, que gerencia o uso eficiente da memória HBM3 em suas GPUs e APUs, como o AMD Instinct MI300A.Essa combinação permite acelerar cargas de trabalho científicas e de inteligência artificial, facilitando o uso otimizado da memória unificada entre CPU e GPU
 
-e carregada como um módulo do Enviromental Modules com o comando abaixo:
+Após escolher qual versão dos módulos do ORCA deseja utilizar, carregue o ORCA com o comando exemplo abaixo, seguindo o padrão "module load orca/VERSÃO"
 
 ```
-module load siesta/5.2_openmpi-5.0
+#Para processadores Intel Xeon SHR -> Ver TABELA -1  
+module load orca/6.0_openmpi-4.1.6
+
+#OU para processadores APU AMD Instinct MI300A e AMD Genoa-X 9684 -> Ver TABELA -1 
+module load orca/6.0_openmpi-4.1.6_avx2  
+
+```
+
+Case queira utilizar a versão para arquiteturas ARM. Primeiro carregue o modulo de ambientes que contém os módulos para arquitetura ARM, utilizando o comando a baixo:
+
+```
+module load arch_arm
+Loading ARM64 CPU architecture (Grace-Grace or Grace-Hopper) architecture Software environment
+```
+Feito isso, utilize o comando module avail para localizar todos os módulos de ambiente com suporte a arquitetura ARM com mostrado no exemplo abaixo:
+``` 
+[rafaelfs@sdumont2nd5 orca_6_0_1_linux_x86-64_shared_openmpi416]$ module avail 
+
+--------------------------------- /scratch/app/modulefiles_extra/arm ----------------------------------
+   anaconda3/2024.10 (D)    foldseek/10_arm        orca/6.0_openmpi-4.1.8 (D)
+   cmake/4.0         (D)    nvhpc/25.1      (D)
+
+```
+
+Agora, carregue o modulo do ORCA com suporte a ARM com o comando abaixo:
+
+```
+module load orca/6.0_openmpi-4.1.8 
+
+#Visualize todos os módulos já carregados com o comando "module list" abaixo:
+
+module list 
+
+Currently Loaded Modules:
+  1) arch_arm/current   2) orca/6.0_openmpi-4.1.8
 ```
 
 Instalação localizada em:
