@@ -12,7 +12,7 @@ Tutorial utilizado:
 Os testes utilizando os exemplos disponíveis no tutorial oficial do ORCA 6.0. 
 [https://www-faccts-de.translate.goog/docs/orca/6.0/tutorials/prop/solvator.html?_x_tr_sl=en&_x_tr_tl=pt&_x_tr_hl=pt&_x_tr_pto=tc Modelos de solvatação implícita da Ureia (CO(NH₂)₂) ]
 
-(recomenda-se executar primeiro o exemplo utilizando o "solvatador" para solvatação implícita da Molécula de Ureia (CO(NH₂)₂) )
+(recomenda-se executar primeiro o tutorial do link acima, para solvatação implícita da Molécula de Ureia (CO(NH₂)₂) como forma de validação)
 
 Crie um diretório para realizar seus testes, como no exemplo abaixo:
 
@@ -105,9 +105,41 @@ Currently Loaded Modules:
   1) arch_arm/current   2) orca/6.0_openmpi-4.1.8
 ```
 
+==🚀 Iniciando os teste com solvatação da Ureia==
+Dentro do diretório criado anteriormente "tutorial-ORCA" para execução dos testes crie o arquivo de entrada do orca "ureia.inp". 
 
+1. Preparação da Geometria da Ureia (Fase Gasosa)
 
+O primeiro passo é otimizar a geometria da ureia na fase gasosa (vácuo). Esta geometria otimizada será usada como ponto de partida para o cálculo de solvatação.
 
+Arquivo de Entrada: urea_gas.inp
+```! RKS B3LYP def2-SVP Opt Freq
+! Análise de População e Carga LoF
+! SCFCALC
+! GRID4
+%pal nprocs 8 end
+%maxcore 1000
+
+%mdci
+    mdcisize 1000
+    end
+
+%tddft
+  nroots 3
+  tda false
+  end
+
+*xyz 0 1
+N     -0.893297127  -0.000305609   0.000105151
+C      0.407981249  -0.000078028  -0.000014294
+O      1.047466184   1.074712053  -0.000067644
+N      1.047466184  -1.074712053   0.000067644
+H     -1.229158913  -0.875225126   0.000213158
+H     -1.229158913   0.874981774   0.000049281
+H      0.655977114   1.979603215  -0.000115049
+H      0.655977114  -1.979603215   0.000115049
+*
+``` 
 
 
 Baixar o exemplo e preparar diretório de execução:
