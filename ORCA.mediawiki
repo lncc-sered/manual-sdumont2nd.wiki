@@ -24,27 +24,27 @@ cd tutorial-ORCA
 Instalação do ORCA 6.0.1 está localizada em dois diretórios diferentes, a depender to tipo de arquitetura do processador que deseja utilizar:
 
 {| class="wikitable"
-!Versão ORCA recomendada 
+!Versão do modulo do ORCA recomendada 
 !Processadores do Sdumont2nd
 !Arquitetura 
 !Resumo motivacional
 |-
-|ORCA 6.0.1 Linux x86-64 (AVX2) Installer
+|6.0_gnu_openmpi-4.1.6_avx2
 |AMD Genoa-X 9684 (EPYC Genoa)
 |x86-64
 |Suporte a AVX2 para melhor performance em CPUs Zen 4
 |-
-| ORCA 6.0.1 Linux x86-64 Installer (padrão)
+|6.0_gnu_openmpi-4.1.6
 |Intel Xeon SHR 48C HBM2
 |x86-64
 |Compatível com x86-64 padrão; HBM2
 |-
-|ORCA 6.0.1 Linux Arm64 .tar.xz Archive
+|6.0_arm64_openmpi-4.1.8
 |Grace ARM64 Neoverse V2 (72c)
 |ARM64
 |Build específico para ARM64 Neoverse V2
 |-
-|ORCA 6.0.1 Linux x86-64 (AVX2) Installer
+|6.0_gnu_openmpi-4.1.6_avx2
 |APU AMD Instinct MI300A
 |x86-64
 |Núcleos Zen4 x86-64 com AVX2; integração com HBM3 via ROCm
