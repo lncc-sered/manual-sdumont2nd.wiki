@@ -50,7 +50,7 @@ Instalação do ORCA 6.0.1 está localizada em dois diretórios diferentes, a de
 |Compatível com x86-64 padrão; HBM2
 |-
 |6.0_arm64_openmpi-4.1.8
-|Grace ARM64 Neoverse V2 (72c)
+|Grace ARM64 Neoverse V2
 |ARM64
 |Build específico para ARM64 Neoverse V2
 |-
@@ -113,7 +113,8 @@ Dentro do diretório criado anteriormente "tutorial-ORCA" para execução dos te
 O primeiro passo é otimizar a geometria da ureia na fase gasosa (vácuo). Esta geometria otimizada será usada como ponto de partida para o cálculo de solvatação.
 
 Arquivo de Entrada: urea_gas.inp
-```! RKS B3LYP def2-SVP Opt Freq
+<pre>
+! RKS B3LYP def2-SVP Opt Freq
 ! Análise de População e Carga LoF
 ! SCFCALC
 ! GRID4
@@ -138,8 +139,8 @@ H     -1.229158913  -0.875225126   0.000213158
 H     -1.229158913   0.874981774   0.000049281
 H      0.655977114   1.979603215  -0.000115049
 H      0.655977114  -1.979603215   0.000115049
-*
-``` 
+* 
+</pre>
 
 
 Baixar o exemplo e preparar diretório de execução:
