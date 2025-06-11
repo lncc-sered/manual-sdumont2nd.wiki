@@ -106,12 +106,19 @@ Currently Loaded Modules:
   1) arch_arm/current   2) orca/6.0_openmpi-4.1.8
 ```
 
-==🚀 Iniciando os teste com solvatação da Ureia==
-Dentro do diretório criado anteriormente "tutorial-ORCA" para execução dos testes crie o arquivo de entrada do orca "ureia.inp". 
+==🚀 Iniciando o Tutorial Teste com solvatação da Ureia==
+Este tutorial teste tem como objetivo validar a instalação do ORCA, auxiliar os usuários do Sdumont2nd a executar o programa utilizando o sistema de gerenciamento de filas SLURM. Após executar o tutorial teste leia o item [https://github.com/lncc-sered/manual-sdumont2nd/wiki/ORCA/_edit#user-content-_Execuo_via_script_SLUMR_srun_ou_sbatch ➡️ Execução via script SLUMR (srun ou .sbatch)].
+Este tutorial foi dividido em 3 etapas:
+* 1. Preparação da Geometria da Ureia (Fase Gasosa)
+* 2. Cálculo de Solvatação da Ureia em Água
+* 3. Comparando os dados de "ureia_gas.xyz" e "ureia_solvation.xyz" (Para calculo de Energia de Solvatação)
 
 ===1. Preparação da Geometria da Ureia (Fase Gasosa)===
 
 O primeiro passo é otimizar a geometria da ureia na fase gasosa (vácuo). Esta geometria otimizada será usada como ponto de partida para o cálculo de solvatação.
+
+Dentro do diretório criado anteriormente "tutorial-ORCA" para execução dos testes crie o arquivo de entrada do orca "ureia.inp".
+
 
 Arquivo de Entrada: urea_gas.inp
 <pre>
@@ -121,15 +128,6 @@ Arquivo de Entrada: urea_gas.inp
 ! GRID4
 %pal nprocs 96 end
 %maxcore 1000
-
-%mdci
-    mdcisize 1000
-    end
-
-%tddft
-  nroots 3
-  tda false
-  end
 
 *xyz 0 1
 N     -0.893297127  -0.000305609   0.000105151
@@ -144,8 +142,14 @@ H      0.655977114  -1.979603215   0.000115049
 </pre>
 OBS: Não utilize caracteres especiais no arquivo ".inp" como por exemplo (ç, ^, ~). Seu programa será imperrompido pela seguinte mensagem: ( Please remove all non-ASCII characters from your input file). Indicando que há caracteres não ASCII no seu arquivo urea_gas.inp. Mesmo caracteres comentados (que não será executados pelo programa). 
 
-===Definindo os recursos a serem utilizados===
+====Definindo os recursos a serem utilizados====
 Dentro do arquivo ureia_gas.inp é possível observa as linhas abaixo:
+```
+%pal nprocs 96 end
+%maxcore 1000
+```
+Ao lado do paramentro "nprocs" é definidio o número de Threads desejada para o processo. E ao lado do parametro "%maxcore" a quantidade de memoria RAM desejada. Porem existe uma relação entre elas. Para entender melhor leia a tabela 2 abaixo: 
+
 ====⚙️ Tabela 2 - Definindo recursos computacionais no arquivo ureia_gas.inp====
 {| class="wikitable"
 !Configuração
