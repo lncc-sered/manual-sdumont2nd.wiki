@@ -15,7 +15,7 @@ A diferença entre Rosetta e PyRosetta
 Tanto Rosetta quanto PyRosetta são suítes de software abrangentes para projeto e modelagem de estruturas macromoleculares. Ambas utilizam uma biblioteca de ferramentas de modelagem macromolecular escritas em C++. Rosetta fornece uma interface para essas bibliotecas com executáveis ​​de linha de comando compilados, enquanto PyRosetta fornece acesso por meio de uma interface em linguagem de programação Python. 
 Tanto Rosetta quanto PyRosetta são capazes de alcançar resultados semelhantes de projeto e modelagem. A escolha de qual usar depende da preferência pessoal. A interface padrão do Rosetta é ideal para quem busca incorporar a modelagem macromolecular em um fluxo de trabalho orientado à linha de comando, enquanto PyRosetta é a escolha ideal para quem prefere usar um fluxo de trabalho de script Python ou precisa da flexibilidade que uma interface de biblioteca mais direta pode oferecer.  
 
-Foram instaladas duas versões diferentes do Rosetta no SDumont2nd:
+Foram instaladas três versões diferentes do Rosetta no SDumont2nd:
 
 ==📥 Tabela 1 - Versões do modulo rosetta_and_pyrosetta==
 {| class="wikitable" style="text-align:center; font-size:small;"
@@ -23,6 +23,10 @@ Foram instaladas duas versões diferentes do Rosetta no SDumont2nd:
 !Versão 
 !Descrição 
 !Data da liberação
+|-
+|2025.22_py3.12_openmpi
+|Versão empacotada pelo Conda com base no commit exato do repositório Git release/2025.22. Utiliza como base o Python 3.12.
+|06/06/2025
 |-
 |2025.23_py3.12_openmpi
 |Versão empacotada pelo Conda com base no commit exato do repositório Git release/2025.23. Utiliza como base o Python 3.12.
