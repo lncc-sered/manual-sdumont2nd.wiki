@@ -413,18 +413,20 @@ A energia de solvatação (ΔEsolv​) é a diferença entre a energia da moléc
 ΔE_solv​=E_solução ​− E_gasosa
 
 Vamos calcular com seus números:
-
-ΔEsolv​=(−224.967705256678 Eh)−(−224.942006964523 Eh)
-ΔEsolv​=−0.025698292155 Eh
+```
+ΔEsolv​= (−224.967705256678 Eh) − (−224.942006964523 Eh)
+ΔEsolv​= −0.025698292155 Eh
+```
 
 A unidade Hartree (Eh), também conhecida como energia de Hartree, é a unidade de energia no sistema de unidades atômicas.
 Para facilitar as analises, vamos converter esse valor de Hartrees para uma unidade mais comum e intuitiva como kcal/mol, usamos o fator de conversão: 
 
 Seu valor de CODATA (Committee on Data for Science and Technology) recomendado é:
+```
 1 Eh=4.3597447222060×10−18 J
 1 Eh≈27.211 eV (elétron-volts)
 1 Eh≈627.509 kcal/mol (quilocalorias por mol)
-
+```
 Usaremos este valor. ->  1 Hartree=627.509 kcal/mol.
 
 ΔEsolv​=−0.025698292155 Eh×627.509 kcal/mol/Eh
