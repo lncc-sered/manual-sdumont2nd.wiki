@@ -22,7 +22,7 @@ cd tutorial-ORCA
 
 ```
 
-=== 🗂️ Local da Instalação e Carregando Module ===
+== 🗂️ Local da Instalação e Carregando Module ==
 Instalação do ORCA 6.0.1 está localizada em dois diretórios diferentes, a depender to tipo de arquitetura do processador que deseja utilizar:
 ```
 1 - /scratch/app/orca/6.0_gnu_openmpi-4.1.6_avx2
@@ -32,7 +32,7 @@ Instalação do ORCA 6.0.1 está localizada em dois diretórios diferentes, a de
 3 - /scratch/app/arm/orca/6.0_arm64_openmpi-4.1.8
 ```
 
-====⚙️ Tabela 1 - Versões do ORCA recomendadas por Processador do Sdumont2nd====
+===⚙️ Tabela 1 - Versões do ORCA recomendadas por Processador do Sdumont2nd===
 {| class="wikitable"
 !Versão do modulo do ORCA recomendada 
 !Processadores do Sdumont2nd
@@ -143,12 +143,12 @@ H      0.655977114  -1.979603215   0.000115049
 </pre>
 OBS: Não utilize caracteres especiais no arquivo ".inp" como por exemplo (ç, ^, ~). Seu programa será imperrompido pela seguinte mensagem: ( Please remove all non-ASCII characters from your input file). Indicando que há caracteres não ASCII no seu arquivo urea_gas.inp. Mesmo caracteres comentados (que não será executados pelo programa). 
 
-Definindo os recursos a serem utilizados 
+===Definindo os recursos a serem utilizados===
 Dentro do arquivo ureia_gas.inp é possível observa as linhas abaixo:
 ====⚙️ Tabela 2 - Definindo recursos computacionais no arquivo ureia_gas.inp====
 {| class="wikitable"
-!Versão do modulo do ORCA recomendada 
 !Configuração
+!Significado
 |-
 |%maxcore 1000
 |Cada thread (tarefa paralela) pode usar até 1000 MB (≈1 GB) de RAM.
@@ -161,6 +161,13 @@ Dentro do arquivo ureia_gas.inp é possível observa as linhas abaixo:
 |-
 |} 
 Por esse motivo, para o uso responsável dos recursos e para otimização de seu trabalho, tenha conhecimento do quanto de recursos seu "job" necessita e o quanto de recurso estão disponíveis nos nodes computacionais do Sdumont2nd. Para mais informações sobre os recursos disponíveis acesse o link -> [https://github.com/lncc-sered/manual-sdumont2nd/wiki/02-%E2%80%90-Caracter%C3%ADsticas Características do Sdumon2nd] 
+
+Tendo em Mão o arquivo "ureia_gas.inp" execute o comando abaixo para realizar o preparo da geometria da Ureia Fase Gasosa:
+
+```
+orca ureia_gas.inp > ureia_gas.out
+```
+
 
 Após executar o comando você pera acompanhar o progresso do processamento com o comando "tail -f ureia_gas.out". Você vera a escrita em tempo real do arquivo ureia_gas.out, como no exemplo abaixo:
 ```
@@ -212,7 +219,7 @@ TOTAL RUN TIME: 0 days 0 hours 11 minutes 37 seconds 869 msec
 Ao termino do programa você verá as informações de desempenho individual de cada um dos módulos do ORCA executados, seguido da mensagem (****ORCA TERMINATED NORMALLY****). Encerre o comando "tail -f ureia_gas.inp" com a combinação de teclas "ctrl+c", isso não ira encerras eu processo ORCA.
 
  
-====⚛️Tabela 3 - Arquivos de saída básicos e ureia_gas.inp====
+====⚛️ Tabela 3 - Arquivos de saída básicos e ureia_gas.inp (Extremamente Resumida)====
 {| class="wikitable"
 !Nome do Arquivo 
 !Tipo de Arquivo
@@ -315,6 +322,101 @@ Para sua comodidade aqui está a lista das siglas e seus significados, baseados 
 *HOMO: Highest Occupied Molecular Orbital (Orbital Molecular Ocupado de Mais Alta Energia).
 *LUMO: Lowest Unoccupied Molecular Orbital (Orbital Molecular Desocupado de Mais Baixa Energia).
 *MPI: Message Passing Interface. Um padrão para a comunicação entre processos paralelos, frequentemente usado em softwares científicos de alto desempenho para distribuir tarefas entre múltiplos núcleos de processador.
+
+==➡️ Execução via script SLUMR (srun ou .sbatch)==
+
+Abaixo estão dispostos os scripts SLURM para cada versão do ORCA, adaptados às partições do seu cluster conforme é possível observar através do comando o sinfo:
+1. ORCA 6.0 AVX2 (x86-64)
+Caminho: /scratch/app/orca/6.0_gnu_openmpi-4.1.6_avx2
+Partição: lncc-cpu_amd
+Script: orca_avx2.sbatch
+```
+bash
+#!/bin/bash
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=96
+#SBATCH --ntasks=96
+#SBATCH -p lncc-cpu_amd
+#SBATCH -J orca_avx2
+#SBATCH -o orca_avx2_%j.out
+#SBATCH -e orca_avx2_%j.err
+
+echo "Nós alocados: $SLURM_JOB_NODELIST"
+nodeset -e $SLURM_JOB_NODELIST
+
+cd $SLURM_SUBMIT_DIR
+
+module purge
+module load openmpi/4.1.6
+export PATH=/scratch/app/orca/6.0_gnu_openmpi-4.1.6_avx2:$PATH
+
+EXEC=orca
+INPUT=urea.inp
+OUTPUT=urea_avx2.out
+
+mpirun -np $SLURM_NTASKS $EXEC $INPUT > $OUTPUT
+
+2. ORCA 6.0 Padrão (x86-64)
+
+Caminho: /scratch/app/orca/6.0_gnu_openmpi-4.1.6
+Partição: lncc-cpu_amd
+Script: orca_std.sbatch
+
+bash
+#!/bin/bash
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=64
+#SBATCH --ntasks=64
+#SBATCH -p lncc-cpu_amd
+#SBATCH -J orca_std
+#SBATCH -o orca_std_%j.out
+#SBATCH -e orca_std_%j.err
+
+echo "Nós alocados: $SLURM_JOB_NODELIST"
+nodeset -e $SLURM_JOB_NODELIST
+
+cd $SLURM_SUBMIT_DIR
+
+module purge
+module load openmpi/4.1.6
+export PATH=/scratch/app/orca/6.0_gnu_openmpi-4.1.6:$PATH
+
+EXEC=orca
+INPUT=urea.inp
+OUTPUT=urea_std.out
+
+mpirun -np $SLURM_NTASKS $EXEC $INPUT > $OUTPUT
+
+3. ORCA 6.0 ARM64
+
+Caminho: /scratch/app/arm/orca/6.0_arm64_openmpi-4.1.8
+Partição: lncc-grace
+Script: orca_arm.sbatch
+
+bash
+#!/bin/bash
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=72
+#SBATCH --ntasks=72
+#SBATCH -p lncc-grace
+#SBATCH -J orca_arm
+#SBATCH -o orca_arm_%j.out
+#SBATCH -e orca_arm_%j.err
+
+echo "Nós alocados: $SLURM_JOB_NODELIST"
+nodeset -e $SLURM_JOB_NODELIST
+
+cd $SLURM_SUBMIT_DIR
+
+module purge
+module load openmpi/4.1.8
+export PATH=/scratch/app/arm/orca/6.0_arm64_openmpi-4.1.8:$PATH
+
+EXEC=orca
+INPUT=urea.inp
+OUTPUT=urea_arm.out
+
+mpirun -np $SLURM_NTASKS $EXEC $INPUT > $OUTPUT
 
 Baixar o exemplo e preparar diretório de execução:
 
