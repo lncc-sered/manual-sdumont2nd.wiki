@@ -541,6 +541,59 @@ orca ureia.inp > ureia_std.out
 
 
 ==📚 Documentação Adicional == 
+Duvidas adicionais leia a documentação oficial em -> [https://www.faccts.de/orca/ ORCA]
+
+Ou acesse a sessão de ajuda rápida dentro de cada modulo do ORCA com o comando abaixo: 
+```
+module help orca/6.0_openmpi-4.1.6_avx2 
+
+------------------------ Module Specific Help for "orca/6.0_openmpi-4.1.6_avx2" ------------------------
+
+---------------------------------------------------------------------------------------------------------
+-----------
+Modulo: orca/6.0_openmpi-4.1.6_avx2
+Descricao: Configura o ambiente para ORCA 6.0.1, compilado com GNU e otimizado para CPUs com AVX2, utiliz
+ando OpenMPI 4.1.6 para paralelizacao.
+Localizacao: Instalacao somente-leitura em /scratch/app/orca/6.0_gnu_openmpi-4.1.6_avx2
+---------------------------------------------------------------------------------------------------------
+-----------
+Este modulo adiciona os executaveis do ORCA ao seu PATH e as bibliotecas necessarias ao LD_LIBRARY_PATH.
+Tambem configura variaveis de ambiente para datasets e scripts auxiliares do ORCA.
+
+Modo de Uso Basico:
+1. Para carregar o modulo:
+   $ module load orca/6.0_openmpi-4.1.6_avx2
+
+2. Para executar um calculo do ORCA (ex: urea_gas.inp):
+   Devido a uma caracteristica do ORCA para execucoes paralelas, e necessario especificar o caminho COMPL
+ETO do executavel 'orca':
+   $ /scratch/app/orca/6.0_gnu_openmpi-4.1.6_avx2/orca urea_gas.inp > urea_gas.out
+
+   Para monitorar a execucao:
+   $ tail -f urea_gas.out
+
+3. Configuracao de Paralelizacao no arquivo .inp:
+   Para utilizar '96' nucleos, inclua as seguintes linhas no seu arquivo .inp:
+   ! Palavras-chave do calculo (ex: RKS B3LYP def2-SVP Opt Freq)
+   %pal nprocs 96 end
+   %maxcore 3000 (ou o valor desejado em MB)
+
+   ATENCAO: O numero de nucleos ('nprocs') deve ser compativel com os recursos disponiveis na sua maquina
+/cluster.
+
+4. Variaveis de Ambiente Definidas:
+   - PATH: Inclui /scratch/app/orca/6.0_gnu_openmpi-4.1.6_avx2
+   - LD_LIBRARY_PATH: Inclui /scratch/app/orca/6.0_gnu_openmpi-4.1.6_avx2/lib
+   - SHARED_ORCA_DATASETS: Aponta para o diretorio de dados compartilhados do ORCA.
+   - SHARED_ORCA_SCRIPTS: Aponta para o diretorio de scripts auxiliares do ORCA.
+
+5. Dependencias:
+   Este modulo carrega automaticamente 'openmpi/amd/4.1.6.15.1' para garantir o funcionamento correto da 
+paralelizacao.
+
+6. Suporte e Documentacao:
+   Consulte a documentacao oficial do ORCA 6.0 para detalhes sobre os metodos e palavras-chave.
+```
 
 
 
