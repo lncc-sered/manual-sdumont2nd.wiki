@@ -115,10 +115,10 @@ O primeiro passo é otimizar a geometria da ureia na fase gasosa (vácuo). Esta 
 Arquivo de Entrada: urea_gas.inp
 <pre>
 ! RKS B3LYP def2-SVP Opt Freq
-! Análise de População e Carga LoF
+! Analise de Populacao e Carga LoF
 ! SCFCALC
 ! GRID4
-%pal nprocs 8 end
+%pal nprocs 96 end
 %maxcore 1000
 
 %mdci
@@ -141,7 +141,27 @@ H      0.655977114   1.979603215  -0.000115049
 H      0.655977114  -1.979603215   0.000115049
 * 
 </pre>
+OBS: Não utilize caracteres especiais no arquivo ".inp" como por exemplo (ç, ^, ~). Seu programa será imperrompido pela seguinte mensagem: ( Please remove all non-ASCII characters from your input file). Indicando que há caracteres não ASCII no seu arquivo urea_gas.inp. Mesmo caracteres comentados (que não será executados pelo programa). 
 
+Definindo os recursos a serem utilizados 
+Dentro do arquivo ureia_gas.inp é possível observa as linhas abaixo:
+====⚙️ Tabela 2 - Definindo recursos computacionais no arquivo ureia_gas.inp====
+{| class="wikitable"
+!Versão do modulo do ORCA recomendada 
+!Configuração
+!Significado
+|-
+|%maxcore 1000
+|Cada thread (tarefa paralela) pode usar até 1000 MB (≈1 GB) de RAM.
+|-
+|Memória total usada 
+|Depende do número de threads: %maxcore × nº de threads.
+|-
+|Exemplo utilizado
+|Se você utilizar "%pal nprocs 96 end" (96 Threads) com "%maxcore 1000", o total de RAM utilizado será 96GB.
+|-
+|} 
+Por esse motivo, para o uso responsável e para otimização de seu trabalho, tenha conhecimento do quanto de recursos seu "job" necessita e o quanto de recurso estão disponíveis nos nodes computacionais do Sdumont2nd. Para mais informações sobre os recursos disponíveis acesse o link -> [https://github.com/lncc-sered/manual-sdumont2nd/wiki/02-%E2%80%90-Caracter%C3%ADsticas Características do Sdumon2nd] 
 
 Baixar o exemplo e preparar diretório de execução:
 
