@@ -31,6 +31,7 @@ Instalação do ORCA 6.0.1 está localizada em dois diretórios diferentes, a de
 
 3 - /scratch/app/arm/orca/6.0_arm64_openmpi-4.1.8
 ```
+OBS: Ao carregar um module do orca todos os módulos dependentes são carregados automaticamente. 
 
 ===⚙️ Tabela 1 - Versões do ORCA recomendadas por Processador do Sdumont2nd===
 {| class="wikitable"
@@ -108,7 +109,7 @@ Currently Loaded Modules:
 ==🚀 Iniciando os teste com solvatação da Ureia==
 Dentro do diretório criado anteriormente "tutorial-ORCA" para execução dos testes crie o arquivo de entrada do orca "ureia.inp". 
 
-1. Preparação da Geometria da Ureia (Fase Gasosa)
+===1. Preparação da Geometria da Ureia (Fase Gasosa)===
 
 O primeiro passo é otimizar a geometria da ureia na fase gasosa (vácuo). Esta geometria otimizada será usada como ponto de partida para o cálculo de solvatação.
 
@@ -323,104 +324,101 @@ Para sua comodidade aqui está a lista das siglas e seus significados, baseados 
 *LUMO: Lowest Unoccupied Molecular Orbital (Orbital Molecular Desocupado de Mais Baixa Energia).
 *MPI: Message Passing Interface. Um padrão para a comunicação entre processos paralelos, frequentemente usado em softwares científicos de alto desempenho para distribuir tarefas entre múltiplos núcleos de processador.
 
+===2. Cálculo de Solvatação da Ureia em Água ===
+
 ==➡️ Execução via script SLUMR (srun ou .sbatch)==
 
 Abaixo estão dispostos os scripts SLURM para cada versão do ORCA, adaptados às partições do seu cluster conforme é possível observar através do comando o sinfo:
-1. ORCA 6.0 AVX2 (x86-64)
+
+1.ORCA 6.0 AVX2 (x86-64)
 Caminho: /scratch/app/orca/6.0_gnu_openmpi-4.1.6_avx2
 Partição: lncc-cpu_amd
 Script: orca_avx2.sbatch
+
 ```
-bash
 #!/bin/bash
-#SBATCH --nodes=1
-#SBATCH --ntasks-per-node=96
-#SBATCH --ntasks=96
-#SBATCH -p lncc-cpu_amd
-#SBATCH -J orca_avx2
-#SBATCH -o orca_avx2_%j.out
-#SBATCH -e orca_avx2_%j.err
+#SBATCH --nodes=1              # Usa 1 nó computacional
+#SBATCH --ntasks-per-node=96   # 96 tarefas MPI por nó (total de núcleos CPU)
+#SBATCH --ntasks=96            # Total de tarefas MPI (96 = 1 nó × 96 tarefas/nó)
+#SBATCH -p lncc-cpu_amd        # Partição para CPUs AMD
+#SBATCH -J orca_avx2           # Nome do job no SLURM
+#SBATCH -o orca_avx2_%j.out    # Arquivo de saída padrão (com ID do job)
+#SBATCH -e orca_avx2_%j.err    # Arquivo de erros (com ID do job)
 
-echo "Nós alocados: $SLURM_JOB_NODELIST"
-nodeset -e $SLURM_JOB_NODELIST
+echo "Nós alocados: $SLURM_JOB_NODELIST"  # Exibe os nós atribuídos
+nodeset -e $SLURM_JOB_NODELIST            # Formata a lista de nós
 
-cd $SLURM_SUBMIT_DIR
+cd $SLURM_SUBMIT_DIR  # Muda para o diretório de submissão do job
 
-module purge
-module load openmpi/4.1.6
-export PATH=/scratch/app/orca/6.0_gnu_openmpi-4.1.6_avx2:$PATH
+module purge  # Limpa módulos carregados anteriormente
+module load orca/6.0_openmpi-4.1.6_avx2  # Carrega ORCA com OpenMPI otimizado para AVX2
 
-EXEC=orca
-INPUT=urea.inp
-OUTPUT=urea_avx2.out
-
-mpirun -np $SLURM_NTASKS $EXEC $INPUT > $OUTPUT
+# Executa o ORCA com redirecionamento de saída
+$EXEC $INPUT > $OUTPUT
+#Ou digite o comando implicitamente abaixo
+orca ureia_gas.inp > ureia_gas.out
+```
 
 2. ORCA 6.0 Padrão (x86-64)
 
 Caminho: /scratch/app/orca/6.0_gnu_openmpi-4.1.6
 Partição: lncc-cpu_amd
 Script: orca_std.sbatch
-
-bash
+```
 #!/bin/bash
-#SBATCH --nodes=1
-#SBATCH --ntasks-per-node=64
-#SBATCH --ntasks=64
-#SBATCH -p lncc-cpu_amd
-#SBATCH -J orca_std
-#SBATCH -o orca_std_%j.out
-#SBATCH -e orca_std_%j.err
+#SBATCH --nodes=1              # Usa 1 nó computacional
+#SBATCH --ntasks-per-node=72   # 96 tarefas MPI por nó (total de núcleos CPU)
+#SBATCH --ntasks=72            # Total de tarefas MPI (96 = 1 nó × 96 tarefas/nó)
+#SBATCH -p lncc-cpu_amd        # Partição para CPUs  
+#SBATCH -J orca_avx2           # Nome do job no SLURM
+#SBATCH -o orca_avx2_%j.out    # Arquivo de saída padrão (com ID do job)
+#SBATCH -e orca_avx2_%j.err    # Arquivo de erros (com ID do job)
 
-echo "Nós alocados: $SLURM_JOB_NODELIST"
-nodeset -e $SLURM_JOB_NODELIST
+echo "Nós alocados: $SLURM_JOB_NODELIST"  # Exibe os nós atribuídos
+nodeset -e $SLURM_JOB_NODELIST            # Formata a lista de nós
 
-cd $SLURM_SUBMIT_DIR
+cd $SLURM_SUBMIT_DIR  # Muda para o diretório de submissão do job
 
-module purge
-module load openmpi/4.1.6
-export PATH=/scratch/app/orca/6.0_gnu_openmpi-4.1.6:$PATH
+module purge  # Limpa módulos carregados anteriormente
+module load orca/6.0_openmpi-4.1.6   # ORCA com OpenMPI padrão
 
-EXEC=orca
-INPUT=urea.inp
-OUTPUT=urea_std.out
-
-mpirun -np $SLURM_NTASKS $EXEC $INPUT > $OUTPUT
-
+# Executa o ORCA com redirecionamento de saída
+$EXEC $INPUT > $OUTPUT
+#Ou digite o comando implicitamente abaixo
+orca ureia_gas.inp > ureia_gas.out
+```
 3. ORCA 6.0 ARM64
 
 Caminho: /scratch/app/arm/orca/6.0_arm64_openmpi-4.1.8
 Partição: lncc-grace
 Script: orca_arm.sbatch
-
-bash
+```
 #!/bin/bash
-#SBATCH --nodes=1
-#SBATCH --ntasks-per-node=72
-#SBATCH --ntasks=72
-#SBATCH -p lncc-grace
-#SBATCH -J orca_arm
-#SBATCH -o orca_arm_%j.out
-#SBATCH -e orca_arm_%j.err
+#SBATCH --nodes=1              # 1 nó ARM Grace
+#SBATCH --ntasks-per-node=72   # 72 tarefas (núcleos Neoverse V2)
+#SBATCH --ntasks=72            # Total de tarefas MPI
+#SBATCH -p lncc-grace          # Partição específica para ARM Grace
+#SBATCH -J orca_arm            # Nome do job
+#SBATCH -o orca_arm_%j.out     # Saída
+#SBATCH -e orca_arm_%j.err     # Erros
 
-echo "Nós alocados: $SLURM_JOB_NODELIST"
-nodeset -e $SLURM_JOB_NODELIST
+echo "Nós alocados: $SLURM_JOB_NODELIST"  # Exibe os nós atribuídos
+nodeset -e $SLURM_JOB_NODELIST            # Formata a lista de nós
 
-cd $SLURM_SUBMIT_DIR
-
-module purge
-module load openmpi/4.1.8
-export PATH=/scratch/app/arm/orca/6.0_arm64_openmpi-4.1.8:$PATH
+cd $SLURM_SUBMIT_DIR  # Muda para o diretório de submissão do job (OPICIONAL)
+ 
+module load arch_arm                # Carrega ambiente para arquitetura ARM
+module load orca/6.0_openmpi-4.1.8  # ORCA compilado para ARM64
 
 EXEC=orca
-INPUT=urea.inp
-OUTPUT=urea_arm.out
+INPUT=ureia.inp
+OUTPUT=ureia_arm.out
 
-mpirun -np $SLURM_NTASKS $EXEC $INPUT > $OUTPUT
-
-Baixar o exemplo e preparar diretório de execução:
-
-
+#Comando utilizando variáveis
+$EXEC $INPUT > $OUTPUT
+#Ou digite o comando implicitamente abaixo
+orca ureia.inp > ureia_std.out
+```
 
 
 == Versão 6.0.1 ==
