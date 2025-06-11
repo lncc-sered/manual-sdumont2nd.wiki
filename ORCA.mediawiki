@@ -392,30 +392,30 @@ Coordinates from ORCA-job ureia_solvation E -224.967705256678
 ====⚛️ Tabela 4 - Entendendo os Valores Encontrados (Extremamente Resumida)====
 {| class="wikitable"
 !Arquivo 
-!Valor Energia Eh
+!Valor Energia(Eh)
 !Interpretação
 |-
 |ureia_gas.xyz
-|E_gasosa​= −224.942006964523
+|E_gasosa ​= −224.942006964523
 |Valor da energia eletrônica total da ureia na fase gasosa (em Hartrees). Representa a energia da molécula no vácuo, em sua geometria otimizada.
 |-
 |ureia_solvation.xyz
-|E_solução​= −224.967705256678
+|E_solução ​= −224.967705256678
 |Valor da energia eletrônica total da ureia na fase de solução (em Hartrees), ou seja, com a presença do modelo de solvente (água) e com a geometria otimizada para esse ambiente.
 |-
 |} 
 
 
-Calculando a Energia de Solvatação
+=====Calculando a Energia de Solvatação=====
 
 A energia de solvatação (ΔEsolv​) é a diferença entre a energia da molécula na fase de solução e a energia da molécula na fase gasosa.
 
-ΔE_solv​=E_solução ​− E_gasosa
+ΔE_solv​ = E_solução ​− E_gasosa
 
 Vamos calcular com seus números:
 ```
-ΔEsolv​= (−224.967705256678 Eh) − (−224.942006964523 Eh)
-ΔEsolv​= −0.025698292155 Eh
+ΔEsolv ​= (−224.967705256678 Eh) − (−224.942006964523 Eh)
+ΔEsolv​ = −0.025698292155 Eh
 ```
 
 A unidade Hartree (Eh), também conhecida como energia de Hartree, é a unidade de energia no sistema de unidades atômicas.
@@ -423,17 +423,20 @@ Para facilitar as analises, vamos converter esse valor de Hartrees para uma unid
 
 Seu valor de CODATA (Committee on Data for Science and Technology) recomendado é:
 ```
-1 Eh=4.3597447222060×10−18 J
-1 Eh≈27.211 eV (elétron-volts)
-1 Eh≈627.509 kcal/mol (quilocalorias por mol)
+1 Eh = 4.3597447222060×10−18 J
+1 Eh ≈ 27.211 eV (elétron-volts)
+1 Eh ≈ 627.509 kcal/mol (quilocalorias por mol)
 ```
-Usaremos este valor. ->  1 Hartree=627.509 kcal/mol.
+Usaremos este valor. ->  1 Hartree = 627.509 kcal/mol.
 
-ΔEsolv​=−0.025698292155 Eh×627.509 kcal/mol/Eh
-ΔEsolv​≈−16.126 kcal/mol
+ΔEsolv = −0.025698292155 Eh×627.509 kcal/mol/Eh
+ΔEsolv​ ≈ −16.126 kcal/mol
 
-Com isto o tutoral teste foi finalizado com sucesso:
-Você completou o tutorial de solvatação da ureia com o ORCA! Você executou os cálculos em ambas as fases e calculou a energia de solvatação.
+Interpretação do Resultado
+* Um valor negativo para a energia de solvatação (−16.126 kcal/mol) indica que o processo de solvatação é exotérmico, ou seja, a ureia é mais estável (tem menor energia) na solução aquosa do que na fase gasosa. Isso faz sentido, pois a ureia é uma molécula polar e forma fortes interações de ligação de hidrogênio com a água. Esse valor representa a energia liberada quando uma molécula de ureia é transferida da fase gasosa para a água.
+
+Com isto o tutorial teste foi finalizado com sucesso:
+Você completou o tutorial de solvatação da ureia com o ORCA e executou os cálculos em ambas as fases, calculando a energia de solvatação.
 
 Se você quiser explorar mais, você pode:
 
@@ -535,6 +538,13 @@ $EXEC $INPUT > $OUTPUT
 #Ou digite o comando implicitamente abaixo
 orca ureia.inp > ureia_std.out
 ```
+
+
+==📚 Documentação Adicional == 
+
+
+
+
 
 
 == Versão 6.0.1 ==
