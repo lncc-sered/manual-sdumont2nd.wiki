@@ -325,6 +325,120 @@ Para sua comodidade aqui está a lista das siglas e seus significados, baseados 
 *MPI: Message Passing Interface. Um padrão para a comunicação entre processos paralelos, frequentemente usado em softwares científicos de alto desempenho para distribuir tarefas entre múltiplos núcleos de processador.
 
 ===2. Cálculo de Solvatação da Ureia em Água ===
+Preparar o Arquivo de Entrada para Solvatação: urea_solvation.inp
+Você precisará das coordenadas espaciais otimizadas da molecula de Uréia, que foram criadas no passo anterior. Que podem ser encontradas no arquivo "ureia_gas.xyz ou no final do arquivo ureia_gas.out (procure por FINAL OPTIMIZED GEOMETRY).
+
+Arquivo de Entrada: ureia_solvation.inp
+
+```
+! RKS B3LYP def2-SVP Opt Freq
+! CPCM(Water)
+%pal nprocs 96 end
+%maxcore 3000
+
+*xyz 0 1
+  N          -0.86064850849117      0.03162874334169      0.00012677795867
+  C           0.52121228880622     -0.06306001378768      0.00002041563391
+  O           1.16439190342629      1.13500394924583     -0.00010058328899
+  N           1.22859189134129     -1.11805755762664      0.00003420462788
+  H          -1.41826320365381     -0.81035371198372      0.00019491163691
+  H          -1.35569721827739      0.91274489136270      0.00004276494861
+  H           0.53773121738355      1.86795678081861     -0.00009243502781
+  H           0.64593452146502     -1.95649007037079      0.00012723951082
+```
+
+Explicação das Modificações no urea_solvation.inp:
+* ! CPCM(Water): Esta é a palavra-chave mais importante aqui. Ela ativa o modelo de solvatação CPCM (Conductor-like Polarizable Continuum Model) e especifica que o solvente é água. O ORCA usa parâmetros internos para a água, como sua constante dielétrica.
+* As coordenadas XYZ: Foram copiadas as coordenas otimizadas geradas na etapa 1 do tutorial teste e coladas abaixo a linha 6 "*xyz 0 1". Você deve substituí-las pelas coordenadas otimizadas do seu arquivo ureia_gas.xyz ou ureia_gas.out. Certifique-se de que a geometria aqui é a otimizada na fase gasosa.
+* Opt Freq: Mantive Opt e Freq para que o ORCA reotimize a geometria da ureia na presença da água e calcule as frequências vibracionais nesse ambiente de solução. Isso é fundamental para um cálculo de energia de solvatação mais preciso.
+*%pal nprocs 96 end e %maxcore 3000: Mantive a configuração compatíves com os recusos dispóniveis para utilização do node escolhido.
+
+Tendo o arquivo de entrada " ureia_solvation.inp" preparado. Execute o comando seguindo a mesma logica da etapa 1:
+```
+orca ureia_solvation.inp > ureia_solvation.out
+```
+E visualise o progresso de seus calculos com o comando "tail -f", como no exemplo abaixo:
+
+```
+tail -f ureia_solvation.out
+
+
+
+***********************************************************************
+           *        Program running with 96 parallel MPI-processes    *
+           *              working on a common directory               *
+           ************************************************************
+-------------------------------------------------------------------------------
+                                 ORCA GUESS
+                   Start orbitals & Density for SCF / CASSCF
+-------------------------------------------------------------------------------
+
+```
+===3 Comparando os dados de "ureia_gas.xyz" e "ureia_solvation.xyz"===
+Como os arquivos "ureia_gas.xyz" e "ureia_solvation.xyz" são os estados conformacionais "mais otimizadas" após os calculos realizados. É possível nele também encontrar os valores de energia total para cada estrutura final. 
+
+É possível encontrar esses valores de energia em lendo o cabeçalho de cada um dos arquivos "ureia_gas.xyz" e "ureia_solvation.xyz", como no exemplo abaixo:
+
+```    
+[rafaelfs@sdumont2nd5 ureia_solvation]$ cat ureia_gas.xyz 
+Coordinates from ORCA-job ureia_gas E -224.942006964523
+...
+
+[rafaelfs@sdumont2nd5 ureia_solvation]$ cat ureia_solvation.xyz 
+Coordinates from ORCA-job ureia_solvation E -224.967705256678
+...
+```
+
+====⚛️ Tabela 4 - Entendendo os Valores Encontrados (Extremamente Resumida)====
+{| class="wikitable"
+!Arquivo 
+!Valor Energia Eh
+!Interpretação
+|-
+|ureia_gas.xyz
+|E_gasosa​= −224.942006964523
+|Valor da energia eletrônica total da ureia na fase gasosa (em Hartrees). Representa a energia da molécula no vácuo, em sua geometria otimizada.
+|-
+|ureia_solvation.xyz
+|E_solução​= −224.967705256678
+|Valor da energia eletrônica total da ureia na fase de solução (em Hartrees), ou seja, com a presença do modelo de solvente (água) e com a geometria otimizada para esse ambiente.
+|-
+|} 
+
+
+Calculando a Energia de Solvatação
+
+A energia de solvatação (ΔEsolv​) é a diferença entre a energia da molécula na fase de solução e a energia da molécula na fase gasosa.
+
+ΔE_solv​=E_solução ​− E_gasosa
+
+Vamos calcular com seus números:
+
+ΔEsolv​=(−224.967705256678 Eh)−(−224.942006964523 Eh)
+ΔEsolv​=−0.025698292155 Eh
+
+A unidade Hartree (Eh), também conhecida como energia de Hartree, é a unidade de energia no sistema de unidades atômicas.
+Para facilitar as analises, vamos converter esse valor de Hartrees para uma unidade mais comum e intuitiva como kcal/mol, usamos o fator de conversão: 
+
+Seu valor de CODATA (Committee on Data for Science and Technology) recomendado é:
+1 Eh=4.3597447222060×10−18 J
+1 Eh≈27.211 eV (elétron-volts)
+1 Eh≈627.509 kcal/mol (quilocalorias por mol)
+
+Usaremos este valor. ->  1 Hartree=627.509 kcal/mol.
+
+ΔEsolv​=−0.025698292155 Eh×627.509 kcal/mol/Eh
+ΔEsolv​≈−16.126 kcal/mol
+
+Com isto o tutoral teste foi finalizado com sucesso:
+Você completou o tutorial de solvatação da ureia com o ORCA! Você executou os cálculos em ambas as fases e calculou a energia de solvatação.
+
+Se você quiser explorar mais, você pode:
+
+* Comparar este valor com dados experimentais (para ureia em água, a energia de solvatação experimental pode variar, mas −12 a -16 kcal/mol é uma faixa esperada).
+* Analisar outros detalhes nos arquivos .out: Como as frequências vibracionais (para confirmar que são mínimos verdadeiros, sem frequências imaginárias) e outras propriedades calculadas pelo ORCA.
+* Experimentar outros solventes ou modelos de solvatação (como o SMD, se o ORCA da sua versão suportar).
+
 
 ==➡️ Execução via script SLUMR (srun ou .sbatch)==
 
