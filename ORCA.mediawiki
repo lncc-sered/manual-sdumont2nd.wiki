@@ -2,7 +2,7 @@
 =EM CONSTRUÇÃO=
 
 [https://www.faccts.de/docs/orca/6.0/manual/ Página oficial do ORCA from FACCTs]
-FACCTs é uma empresa spin-off da Sociedade Max Planck, fundada em 2016, que tem como missão levar inovações acadêmicas para a indústria, fornecendo ferramentas de simulação rápidas e precisas para pesquisa e desenvolvimento (P&D) nas áreas química, de materiais e farmacêutica. O principal produto da FACCTs é o pacote de software de química quântica ORCA, que possui mais de 20 anos de desenvolvimento. O ORCA é utilizado por cientistas para resolver problemas complexos usando modelos físicos baseados na resolução da equação de Schrödinger, abrangendo métodos avançados de teoria do funcional da densidade (DFT) e métodos de função de onda correlacionada.
+FACCTs é uma empresa spin-off da Sociedade Max Planck, fundada em 2016, que tem como missão levar inovações acadêmicas para a indústria, fornecendo ferramentas de simulação rápidas e precisas para pesquisa e desenvolvimento (P&D) nas áreas química, de materiais e farmacêutica. O principal produto da FACCTs é o pacote de software de química quântica ORCA, que possui mais de 20 anos de desenvolvimento. O ORCA é utilizado por cientistas para resolver problemas complexos usando modelos físicos baseados na resolução da equação de Schrödinger, abrangendo métodos avançados de teoria do funcional da densidade (DFT) e métodos de função de onda correlacionada. 
 
 Documentação da versão 6.0 e tutoriais disponíveis em:
 [https://www-faccts-de.translate.goog/docs/orca/6.0/tutorials/index.html?_x_tr_sl=en&_x_tr_tl=pt&_x_tr_hl=pt&_x_tr_pto=tc TUTORIAIS DO ORCA 6.0]
@@ -309,7 +309,7 @@ Ao termino do programa você verá as informações de desempenho individual de 
 |Oferece um resumo rápido dos resultados mais importantes do cálculo em um formato mais fácil de ler e automatizar do que o ureia_gas.out completo.
 |-
 |} 
-Siglas da Tabela e Seus Significados
+Siglas da Tabela 3 e Seus Significados
 
 Para sua comodidade aqui está a lista das siglas e seus significados, baseados na explicação dos arquivos do ORCA:
 *RKS: Restricted Kohn-Sham. Refere-se a um tipo de cálculo da Teoria do Funcional da Densidade (DFT) onde os elétrons de spin alfa e beta são restritos a ocupar os mesmos orbitais espaciais. É usado para sistemas de camada fechada (todos os elétrons emparelhados).
@@ -380,9 +380,9 @@ tail -f ureia_solvation.out
 
 ```
 ===3 Comparando os dados de "ureia_gas.xyz" e "ureia_solvation.xyz"===
-Como os arquivos "ureia_gas.xyz" e "ureia_solvation.xyz" são os estados conformacionais "mais otimizadas" após os calculos realizados. É possível nele também encontrar os valores de energia total para cada estrutura final. 
-
-É possível encontrar esses valores de energia em lendo o cabeçalho de cada um dos arquivos "ureia_gas.xyz" e "ureia_solvation.xyz", como no exemplo abaixo:
+Como os arquivos "ureia_gas.xyz" e "ureia_solvation.xyz" são os estados conformacionais "mais otimizados" após os cálculos realizados.<br />
+É possível nele também encontrar os valores de energia total para cada estrutura final. <br />
+Com os comando "cat" ou "head" leia os valores de energia no cabeçalho de cada um dos arquivos "ureia_gas.xyz" e "ureia_solvation.xyz", como no exemplo abaixo:
 
 ```    
 [rafaelfs@sdumont2nd5 ureia_solvation]$ cat ureia_gas.xyz 
@@ -402,11 +402,11 @@ Coordinates from ORCA-job ureia_solvation E -224.967705256678
 |-
 |ureia_gas.xyz
 |E_gasosa ​= −224.942006964523
-|Valor da energia eletrônica total da ureia na fase gasosa (em Hartrees). Representa a energia da molécula no vácuo, em sua geometria otimizada.
+|Valor da energia total da ureia na fase gasosa (em Hartrees). Representa a energia da molécula no vácuo, em sua geometria otimizada.
 |-
 |ureia_solvation.xyz
 |E_solução ​= −224.967705256678
-|Valor da energia eletrônica total da ureia na fase de solução (em Hartrees), ou seja, com a presença do modelo de solvente (água) e com a geometria otimizada para esse ambiente.
+|Valor da energia total da ureia na fase de solução (em Hartrees), ou seja, com a presença do modelo de solvente (água) e com a geometria otimizada para esse ambiente.
 |-
 |} 
 
@@ -428,7 +428,7 @@ Para facilitar as analises, vamos converter esse valor de Hartrees para uma unid
 
 Seu valor de CODATA (Committee on Data for Science and Technology) recomendado é:
 ```
-1 Eh = 4.3597447222060×10−18 J
+1 Eh = 4.3597447222060×10−18 J (Joule)
 1 Eh ≈ 27.211 eV (elétron-volts)
 1 Eh ≈ 627.509 kcal/mol (quilocalorias por mol)
 ```
@@ -438,9 +438,10 @@ Usaremos este valor. ->  1 Hartree = 627.509 kcal/mol.
 ΔEsolv​ ≈ −16.126 kcal/mol
 
 Interpretação do Resultado
-* Um valor negativo para a energia de solvatação (−16.126 kcal/mol) indica que o processo de solvatação é exotérmico, ou seja, a ureia é mais estável (tem menor energia) na solução aquosa do que na fase gasosa. Isso faz sentido, pois a ureia é uma molécula polar e forma fortes interações de ligação de hidrogênio com a água. Esse valor representa a energia liberada quando uma molécula de ureia é transferida da fase gasosa para a água.
+* Um valor negativo para a energia de solvatação (−16.126 kcal/mol) indica que o processo de solvatação é exotérmico, ou seja, a ureia é mais estável (tem menor energia) na solução aquosa do que na fase gasosa. <br />
+Isso faz sentido, pois a ureia é uma molécula polar e forma fortes interações de ligação de hidrogênio com a água. Esse valor representa a energia liberada quando uma molécula de ureia é transferida da fase gasosa para a água.
 
-Com isto o tutorial teste foi finalizado com sucesso:
+Com isto o tutorial teste foi finalizado com sucesso:<br /> 
 Você completou o tutorial de solvatação da ureia com o ORCA e executou os cálculos em ambas as fases, calculando a energia de solvatação.
 
 Se você quiser explorar mais, você pode:
@@ -454,10 +455,11 @@ Se você quiser explorar mais, você pode:
 
 Abaixo estão dispostos os scripts SLURM para cada versão do ORCA, adaptados às partições do seu cluster conforme é possível observar através do comando o sinfo:
 
-1.ORCA 6.0 AVX2 (x86-64)
-Caminho: /scratch/app/orca/6.0_gnu_openmpi-4.1.6_avx2
-Partição: lncc-cpu_amd
-Script: orca_avx2.sbatch
+1.ORCA 6.0 AVX2 (x86-64) <br />
+Caminho: /scratch/app/orca/6.0_gnu_openmpi-4.1.6_avx2 <br />
+Partição: lncc-cpu_amd <br />
+Script: orca_avx2.sbatch 
+
 
 ```
 #!/bin/bash
@@ -483,11 +485,10 @@ $EXEC $INPUT > $OUTPUT
 orca ureia_gas.inp > ureia_gas.out
 ```
 
-2. ORCA 6.0 Padrão (x86-64)
-
-Caminho: /scratch/app/orca/6.0_gnu_openmpi-4.1.6
-Partição: lncc-cpu_amd
-Script: orca_std.sbatch
+2. ORCA 6.0 Padrão (x86-64)<br />
+Caminho: /scratch/app/orca/6.0_gnu_openmpi-4.1.6 <br />
+Partição: lncc-cpu_amd <br />
+Script: orca_std.sbatch 
 ```
 #!/bin/bash
 #SBATCH --nodes=1              # Usa 1 nó computacional
@@ -511,10 +512,9 @@ $EXEC $INPUT > $OUTPUT
 #Ou digite o comando implicitamente abaixo
 orca ureia_gas.inp > ureia_gas.out
 ```
-3. ORCA 6.0 ARM64
-
-Caminho: /scratch/app/arm/orca/6.0_arm64_openmpi-4.1.8
-Partição: lncc-grace
+3. ORCA 6.0 ARM64 <br />
+Caminho: /scratch/app/arm/orca/6.0_arm64_openmpi-4.1.8 <br />
+Partição: lncc-grace <br />
 Script: orca_arm.sbatch
 ```
 #!/bin/bash
