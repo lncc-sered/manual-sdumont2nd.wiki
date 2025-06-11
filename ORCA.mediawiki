@@ -230,10 +230,28 @@ Ao termino do programa você verá as informações de desempenho individual de 
 |O principal arquivo de saída legível por humanos. Contém informações detalhadas sobre cada etapa do cálculo: inicialização, informações do sistema, progresso da otimização, resultados da energia eletrônica, informações sobre os orbitais, análises de população, frequências vibracionais (se solicitadas) e mensagens de erro/aviso.
 |Essencial para verificar a convergência do cálculo, extrair a energia final, as coordenadas otimizadas, e analisar as frequências vibracionais (para confirmar se é um mínimo e calcular propriedades termodinâmicas). É o "log" completo do que o ORCA fez.
 |-
-|ureia_gas.inp
-|Entrada"input"
-|Seu arquivo de entrada principal, contendo todas as palavras-chave, blocos de configuração e coordenadas atômicas que você forneceu ao ORCA.
-|Define o tipo de cálculo a ser realizado (otimização de geometria, frequência, funcional, conjunto de bases, etc.).
+|ureia_gas.gbw
+|Binário
+|Generalized Born-Oppenheimer Wavefunction (também chamado de "General Binary Wavefunction"). Este é um arquivo binário que armazena a função de onda completa do sistema, incluindo a geometria, o conjunto de bases, os coeficientes dos orbitais moleculares (MOs), as energias dos MOs, a matriz densidade, etc.
+|É a "alma" do cálculo. Crucial para cálculos posteriores (como cálculos de propriedades, cálculos de TDDFT, ou para continuar um cálculo interrompido). É o ponto de partida para qualquer análise pós-processamento que dependa da função de onda.
+|-
+|-
+|ureia_gas.xyz
+|Saída (Texto)
+|Contém as coordenadas atômicas otimizadas (e às vezes as iniciais) da molécula no formato XYZ padrão (número de átomos, linha de comentário, e depois uma linha por átomo com o símbolo e as coordenadas x, y, z).
+|Fácil de usar com visualizadores de moléculas, como Avogadro, VMD, ou Gabedit para inspecionar a geometria otimizada. As coordenadas deste arquivo são as que você usará como entrada para o próximo passo do tutorial (o cálculo de solvatação).
+|-
+|-
+|ureia_gas_trj.xyz
+|Saída (Texto)
+|Trajectory XYZ. Contém a sequência de geometrias de cada passo da otimização. Cada geometria é um "frame" no formato XYZ.
+|Útil para visualizar o caminho da otimização de geometria, ou seja, como a molécula se moveu do ponto inicial até a geometria otimizada. Pode ser animado em softwares de visualização.
+|-
+|-
+|ureia_gas.opt
+|Saída (Texto)
+|Contém informações detalhadas sobre o processo de otimização de geometria, como o valor da energia em cada iteração, os gradientes (forças) e os passos tomados.
+|Essencial para verificar a convergência da otimização. Se o cálculo não convergir, este arquivo pode ajudar a diagnosticar o problema, mostrando como os gradientes se comportaram ao longo das iterações.
 |-
 |-
 |ureia_gas.inp
@@ -242,10 +260,10 @@ Ao termino do programa você verá as informações de desempenho individual de 
 |Define o tipo de cálculo a ser realizado (otimização de geometria, frequência, funcional, conjunto de bases, etc.).
 |-
 |-
-|ureia_gas.inp
-|Entrada"input"
-|Seu arquivo de entrada principal, contendo todas as palavras-chave, blocos de configuração e coordenadas atômicas que você forneceu ao ORCA.
-|Define o tipo de cálculo a ser realizado (otimização de geometria, frequência, funcional, conjunto de bases, etc.).
+|ureia_gas.hess
+|Binário/Texto
+|Hessian. Contém a matriz Hessiana, que são as segundas derivadas da energia em relação às coordenadas atômicas. Esta matriz é usada para calcular as frequências vibracionais e para caracterizar o ponto estacionário (mínimo, ponto de sela).
+|Essencial para o cálculo de frequências (Freq). A partir da Hessiana, as frequências vibracionais (e as intensidades IV e Raman) são calculadas. Permite confirmar se a geometria otimizada é um mínimo verdadeiro (sem frequências imaginárias).
 |-
 |-
 |ureia_gas.inp
@@ -254,43 +272,49 @@ Ao termino do programa você verá as informações de desempenho individual de 
 |Define o tipo de cálculo a ser realizado (otimização de geometria, frequência, funcional, conjunto de bases, etc.).
 |-
 |-
-|ureia_gas.inp
-|Entrada"input"
-|Seu arquivo de entrada principal, contendo todas as palavras-chave, blocos de configuração e coordenadas atômicas que você forneceu ao ORCA.
-|Define o tipo de cálculo a ser realizado (otimização de geometria, frequência, funcional, conjunto de bases, etc.).
+|ureia_gas.densities
+|Binário/Texto
+|Contém as matrizes densidade eletrônica (e spin, se for um cálculo irrestrito). Pode ser usado por outros softwares para análise de densidade de carga.
+|Usado para visualização da densidade eletrônica ou para análise de carga mais avançada.
 |-
 |-
-|ureia_gas.inp
-|Entrada"input"
-|Seu arquivo de entrada principal, contendo todas as palavras-chave, blocos de configuração e coordenadas atômicas que você forneceu ao ORCA.
-|Define o tipo de cálculo a ser realizado (otimização de geometria, frequência, funcional, conjunto de bases, etc.).
+|ureia_gas.densitiesinfo
+|Saída (Texto)
+|Informações adicionais sobre as matrizes de densidade
+|Fornece metadados sobre o conteúdo do arquivo "ureia_gas.densities".
 |-
 |-
-|ureia_gas.inp
-|Entrada"input"
-|Seu arquivo de entrada principal, contendo todas as palavras-chave, blocos de configuração e coordenadas atômicas que você forneceu ao ORCA.
-|Define o tipo de cálculo a ser realizado (otimização de geometria, frequência, funcional, conjunto de bases, etc.).
+|ureia_gas.bibtex
+|Saída (Texto)
+|Contém as citações bibliográficas no formato BibTeX para os métodos e conjuntos de bases utilizados no cálculo.
+|Útil para referenciar corretamente os métodos quando você for escrever artigos ou relatórios científicos baseados nos seus cálculos.
 |-
 |-
-|ureia_gas.inp
-|Entrada"input"
-|Seu arquivo de entrada principal, contendo todas as palavras-chave, blocos de configuração e coordenadas atômicas que você forneceu ao ORCA.
-|Define o tipo de cálculo a ser realizado (otimização de geometria, frequência, funcional, conjunto de bases, etc.).
-|-
-|-
-|ureia_gas.inp
-|Entrada"input"
-|Seu arquivo de entrada principal, contendo todas as palavras-chave, blocos de configuração e coordenadas atômicas que você forneceu ao ORCA.
-|Define o tipo de cálculo a ser realizado (otimização de geometria, frequência, funcional, conjunto de bases, etc.).
-|-
-|-
-|ureia_gas.inp
-|Entrada"input"
-|Seu arquivo de entrada principal, contendo todas as palavras-chave, blocos de configuração e coordenadas atômicas que você forneceu ao ORCA.
-|Define o tipo de cálculo a ser realizado (otimização de geometria, frequência, funcional, conjunto de bases, etc.).
+|ureia_gas.property.txt
+|Saída (Texto)
+|Um arquivo de texto que resume algumas propriedades importantes, como a energia total, as energias HOMO/LUMO, o gap de energia, e talvez outras informações de populações.
+|Oferece um resumo rápido dos resultados mais importantes do cálculo em um formato mais fácil de ler e automatizar do que o ureia_gas.out completo.
 |-
 |} 
+Siglas da Tabela e Seus Significados
 
+Para sua comodidade aqui está a lista das siglas e seus significados, baseados na explicação dos arquivos do ORCA:
+*RKS: Restricted Kohn-Sham. Refere-se a um tipo de cálculo da Teoria do Funcional da Densidade (DFT) onde os elétrons de spin alfa e beta são restritos a ocupar os mesmos orbitais espaciais. É usado para sistemas de camada fechada (todos os elétrons emparelhados).
+*B3LYP: Beck's 3-parameter Lee-Yang-Parr. É um funcional híbrido amplamente utilizado em cálculos DFT. Ele combina uma porção de troca de Hartree-Fock com funcionais de troca e correlação DFT.
+*def2-SVP: Default Effective Core Potentials 2-valence Split Valence Polarization. É um tipo de conjunto de bases (basis set) desenvolvido pelo grupo de pesquisa de Karlsruhe. "SVP" significa "split valence polarization", indicando que a camada de valência é descrita por duas funções e funções de polarização são adicionadas para melhor descrever a distorção da nuvem eletrônica.
+*Opt: Optimization (Otimização). Uma palavra-chave no ORCA que instrui o programa a realizar uma otimização da geometria molecular, buscando a estrutura de menor energia (um mínimo no potencial de energia).
+*Freq: Frequency (Frequência). Uma palavra-chave no ORCA que solicita o cálculo das frequências vibracionais da molécula. Isso é feito a partir da matriz Hessiana e é crucial para confirmar se uma geometria otimizada é um mínimo verdadeiro e para calcular propriedades termodinâmicas.
+*CPCM: Conductor-like Polarizable Continuum Model. Um modelo de solvatação de continuum que representa o solvente como um meio contínuo com uma constante dielétrica específica. A cavidade molecular dentro do solvente se polariza em resposta à distribuição de carga do soluto.
+*Eh: Hartree. Uma unidade de energia atômica fundamental, equivalente a aproximadamente 27.211 eV ou 627.509 kcal/mol. É a unidade de energia padrão em cálculos de química quântica.
+*kcal/mol: kilocalorias por mol. Uma unidade de energia comumente usada em química para expressar energias molares, como energias de ligação, energias de reação ou energias de solvatação.
+*DFT: Density Functional Theory (Teoria do Funcional da Densidade). Um método de química quântica que calcula a estrutura eletrônica de sistemas multi-eletrônicos utilizando a densidade eletrônica como a principal variável.
+*SCF: Self-Consistent Field (Campo Auto-Consistente). O método iterativo usado para resolver as equações do ORCA (geralmente as equações de Kohn-Sham em DFT ou de Hartree-Fock) até que a densidade eletrônica e os orbitais eletrônicos não mudem significativamente entre as iterações.
+*MDCI: Multireference Dynamic Correlation Interaction (Interação de Correlação Dinâmica Multireferência). Um método para calcular a correlação eletrônica para sistemas onde a função de onda não pode ser descrita adequadamente por uma única configuração eletrônica (por exemplo, moléculas com múltiplos estados eletrônicos próximos ou ligações rompidas).
+*TDDFT: Time-Dependent Density Functional Theory (Teoria do Funcional da Densidade Dependente do Tempo). Uma extensão do DFT usada para estudar estados eletrônicos excitados e espectroscopia (como UV-Vis).
+*XYZ: Um formato de arquivo simples para coordenadas moleculares, que especifica o número de átomos, uma linha de comentário opcional, e em seguida as coordenadas cartesianas (X, Y, Z) para cada átomo.
+*HOMO: Highest Occupied Molecular Orbital (Orbital Molecular Ocupado de Mais Alta Energia).
+*LUMO: Lowest Unoccupied Molecular Orbital (Orbital Molecular Desocupado de Mais Baixa Energia).
+*MPI: Message Passing Interface. Um padrão para a comunicação entre processos paralelos, frequentemente usado em softwares científicos de alto desempenho para distribuir tarefas entre múltiplos núcleos de processador.
 
 Baixar o exemplo e preparar diretório de execução:
 
