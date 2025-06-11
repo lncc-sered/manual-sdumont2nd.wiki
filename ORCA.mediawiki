@@ -167,6 +167,7 @@ Ao lado do paramentro "nprocs" é definidio o número de Threads desejada para o
 |} 
 Por esse motivo, para o uso responsável dos recursos e para otimização de seu trabalho, tenha conhecimento do quanto de recursos seu "job" necessita e o quanto de recurso estão disponíveis nos nodes computacionais do Sdumont2nd. Para mais informações sobre os recursos disponíveis acesse o link -> [https://github.com/lncc-sered/manual-sdumont2nd/wiki/02-%E2%80%90-Caracter%C3%ADsticas Características do Sdumon2nd] 
 
+
 Tendo em Mão o arquivo "ureia_gas.inp" execute o comando abaixo para realizar o preparo da geometria da Ureia Fase Gasosa:
 
 ```
@@ -174,7 +175,7 @@ orca ureia_gas.inp > ureia_gas.out
 ```
 
 
-Após executar o comando você pera acompanhar o progresso do processamento com o comando "tail -f ureia_gas.out". Você vera a escrita em tempo real do arquivo ureia_gas.out, como no exemplo abaixo:
+Após executar o comando é possível acompanhar o progresso do processamento com o comando "tail -f ureia_gas.out". Você vera a escrita em tempo real do arquivo ureia_gas.out, como no exemplo abaixo:
 ```
  ************************************************************
            *        Program running with 96 parallel MPI-processes    *
@@ -221,9 +222,9 @@ Geometry relaxation              ...        0.030 sec (=   0.001 min)   0.0 %
                              ****ORCA TERMINATED NORMALLY****
 TOTAL RUN TIME: 0 days 0 hours 11 minutes 37 seconds 869 msec
 ```
-Ao termino do programa você verá as informações de desempenho individual de cada um dos módulos do ORCA executados, seguido da mensagem (****ORCA TERMINATED NORMALLY****). Encerre o comando "tail -f ureia_gas.inp" com a combinação de teclas "ctrl+c", isso não ira encerras eu processo ORCA.
+Ao termino do programa você verá as informações de desempenho individual de cada um dos módulos do ORCA executados, seguido da mensagem (****ORCA_TERMINATED_NORMALLY****). Encerre o comando "tail -f ureia_gas.inp" com a combinação de teclas "ctrl+c".
 
- 
+
 ====⚛️ Tabela 3 - Arquivos de saída básicos e ureia_gas.inp (Extremamente Resumida)====
 {| class="wikitable"
 !Nome do Arquivo 
