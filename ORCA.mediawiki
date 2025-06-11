@@ -163,6 +163,55 @@ Dentro do arquivo ureia_gas.inp é possível observa as linhas abaixo:
 |} 
 Por esse motivo, para o uso responsável e para otimização de seu trabalho, tenha conhecimento do quanto de recursos seu "job" necessita e o quanto de recurso estão disponíveis nos nodes computacionais do Sdumont2nd. Para mais informações sobre os recursos disponíveis acesse o link -> [https://github.com/lncc-sered/manual-sdumont2nd/wiki/02-%E2%80%90-Caracter%C3%ADsticas Características do Sdumon2nd] 
 
+Após executar o comando você pera acompanhar o progresso do processamento com o comando "tail -f ureia_gas.out". Você vera a escrita em tempo real do arquivo ureia_gas.out, como no exemplo abaixo:
+```
+ ************************************************************
+           *        Program running with 96 parallel MPI-processes    *
+           *              working on a common directory               *
+           ************************************************************
+----------------------------------------D-I-I-S--------------------------------------------
+Iteration    Energy (Eh)           Delta-E    RMSDP     MaxDP     DIISErr   Damp  Time(sec)
+-------------------------------------------------------------------------------------------
+               ***  Starting incremental Fock matrix formation  ***
+                              *** Initializing SOSCF ***
+---------------------------------------S-O-S-C-F--------------------------------------
+Iteration    Energy (Eh)           Delta-E    RMSDP     MaxDP     MaxGrad    Time(sec)
+--------------------------------------------------------------------------------------
+    1    -224.9420485949752333     0.00e+00  5.56e-05  1.04e-03  5.04e-05     0.6
+               *** Restarting incremental Fock matrix formation ***
+    2    -224.9420511709589618    -2.58e-06  2.25e-05  2.64e-04  8.15e-05     0.5
+    3    -224.9420512168852042    -4.59e-08  1.41e-05  2.12e-04  1.31e-04     0.4
+    4    -224.9420513580805618    -1.41e-07  6.77e-06  8.45e-05  3.57e-05     0.4
+    5    -224.9420513663201859    -8.24e-09  2.93e-06  4.94e-05  1.99e-05     0.4
+                 **** Energy Check signals convergence ****
+
+               *****************************************************
+               *                     SUCCESS                       *
+               *           SCF CONVERGED AFTER   5 CYCLES          *
+               *****************************************************
+
+Recomputing exchange energy using gridx3       ... done (    0.293 sec)
+Old exchange energy                            :     -5.607400344 Eh
+New exchange energy                            :     -5.607355368 Eh
+Exchange energy change after final integration :      0.000044976 Eh
+Total energy after final integration           :   -224.942006391 Eh
+             **** ENERGY FILE WAS UPDATED (ureia_gas.en.tmp) ****
+
+Timings for individual modules:
+
+Sum of individual times          ...      631.097 sec (=  10.518 min)
+Startup calculation              ...      161.858 sec (=   2.698 min)  25.6 %
+SCF iterations                   ...      277.844 sec (=   4.631 min)  44.0 %
+Property integrals               ...       77.191 sec (=   1.287 min)  12.2 %
+SCF Response                     ...       12.415 sec (=   0.207 min)   2.0 %
+Property calculations            ...       21.116 sec (=   0.352 min)   3.3 %
+SCF Gradient evaluation          ...       80.643 sec (=   1.344 min)  12.8 %
+Geometry relaxation              ...        0.030 sec (=   0.001 min)   0.0 %
+                             ****ORCA TERMINATED NORMALLY****
+TOTAL RUN TIME: 0 days 0 hours 11 minutes 37 seconds 869 msec
+```
+Ao termino do programa você verá as informações de desempenho individual de cada um dos modulos executados, seguido da mensagem (****ORCA TERMINATED NORMALLY****). 
+
 Baixar o exemplo e preparar diretório de execução:
 
 
