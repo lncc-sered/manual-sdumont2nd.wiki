@@ -149,7 +149,6 @@ Dentro do arquivo ureia_gas.inp é possível observa as linhas abaixo:
 {| class="wikitable"
 !Versão do modulo do ORCA recomendada 
 !Configuração
-!Significado
 |-
 |%maxcore 1000
 |Cada thread (tarefa paralela) pode usar até 1000 MB (≈1 GB) de RAM.
@@ -161,7 +160,7 @@ Dentro do arquivo ureia_gas.inp é possível observa as linhas abaixo:
 |Se você utilizar "%pal nprocs 96 end" (96 Threads) com "%maxcore 1000", o total de RAM utilizado será 96GB.
 |-
 |} 
-Por esse motivo, para o uso responsável e para otimização de seu trabalho, tenha conhecimento do quanto de recursos seu "job" necessita e o quanto de recurso estão disponíveis nos nodes computacionais do Sdumont2nd. Para mais informações sobre os recursos disponíveis acesse o link -> [https://github.com/lncc-sered/manual-sdumont2nd/wiki/02-%E2%80%90-Caracter%C3%ADsticas Características do Sdumon2nd] 
+Por esse motivo, para o uso responsável dos recursos e para otimização de seu trabalho, tenha conhecimento do quanto de recursos seu "job" necessita e o quanto de recurso estão disponíveis nos nodes computacionais do Sdumont2nd. Para mais informações sobre os recursos disponíveis acesse o link -> [https://github.com/lncc-sered/manual-sdumont2nd/wiki/02-%E2%80%90-Caracter%C3%ADsticas Características do Sdumon2nd] 
 
 Após executar o comando você pera acompanhar o progresso do processamento com o comando "tail -f ureia_gas.out". Você vera a escrita em tempo real do arquivo ureia_gas.out, como no exemplo abaixo:
 ```
@@ -210,7 +209,88 @@ Geometry relaxation              ...        0.030 sec (=   0.001 min)   0.0 %
                              ****ORCA TERMINATED NORMALLY****
 TOTAL RUN TIME: 0 days 0 hours 11 minutes 37 seconds 869 msec
 ```
-Ao termino do programa você verá as informações de desempenho individual de cada um dos modulos executados, seguido da mensagem (****ORCA TERMINATED NORMALLY****). 
+Ao termino do programa você verá as informações de desempenho individual de cada um dos módulos do ORCA executados, seguido da mensagem (****ORCA TERMINATED NORMALLY****). Encerre o comando "tail -f ureia_gas.inp" com a combinação de teclas "ctrl+c", isso não ira encerras eu processo ORCA.
+
+ 
+====⚛️Tabela 3 - Arquivos de saída básicos e ureia_gas.inp====
+{| class="wikitable"
+!Nome do Arquivo 
+!Tipo de Arquivo
+!Conteúdo Principal
+!Propósito/Importância
+|-
+|ureia_gas.inp
+|Entrada"input"
+|Seu arquivo de entrada principal, contendo todas as palavras-chave, blocos de configuração e coordenadas atômicas que você forneceu ao ORCA.
+|Define o tipo de cálculo a ser realizado (otimização de geometria, frequência, funcional, conjunto de bases, etc.).
+|-
+|-
+|ureia_gas.out
+|Saída (Texto)
+|O principal arquivo de saída legível por humanos. Contém informações detalhadas sobre cada etapa do cálculo: inicialização, informações do sistema, progresso da otimização, resultados da energia eletrônica, informações sobre os orbitais, análises de população, frequências vibracionais (se solicitadas) e mensagens de erro/aviso.
+|Essencial para verificar a convergência do cálculo, extrair a energia final, as coordenadas otimizadas, e analisar as frequências vibracionais (para confirmar se é um mínimo e calcular propriedades termodinâmicas). É o "log" completo do que o ORCA fez.
+|-
+|ureia_gas.inp
+|Entrada"input"
+|Seu arquivo de entrada principal, contendo todas as palavras-chave, blocos de configuração e coordenadas atômicas que você forneceu ao ORCA.
+|Define o tipo de cálculo a ser realizado (otimização de geometria, frequência, funcional, conjunto de bases, etc.).
+|-
+|-
+|ureia_gas.inp
+|Entrada"input"
+|Seu arquivo de entrada principal, contendo todas as palavras-chave, blocos de configuração e coordenadas atômicas que você forneceu ao ORCA.
+|Define o tipo de cálculo a ser realizado (otimização de geometria, frequência, funcional, conjunto de bases, etc.).
+|-
+|-
+|ureia_gas.inp
+|Entrada"input"
+|Seu arquivo de entrada principal, contendo todas as palavras-chave, blocos de configuração e coordenadas atômicas que você forneceu ao ORCA.
+|Define o tipo de cálculo a ser realizado (otimização de geometria, frequência, funcional, conjunto de bases, etc.).
+|-
+|-
+|ureia_gas.inp
+|Entrada"input"
+|Seu arquivo de entrada principal, contendo todas as palavras-chave, blocos de configuração e coordenadas atômicas que você forneceu ao ORCA.
+|Define o tipo de cálculo a ser realizado (otimização de geometria, frequência, funcional, conjunto de bases, etc.).
+|-
+|-
+|ureia_gas.inp
+|Entrada"input"
+|Seu arquivo de entrada principal, contendo todas as palavras-chave, blocos de configuração e coordenadas atômicas que você forneceu ao ORCA.
+|Define o tipo de cálculo a ser realizado (otimização de geometria, frequência, funcional, conjunto de bases, etc.).
+|-
+|-
+|ureia_gas.inp
+|Entrada"input"
+|Seu arquivo de entrada principal, contendo todas as palavras-chave, blocos de configuração e coordenadas atômicas que você forneceu ao ORCA.
+|Define o tipo de cálculo a ser realizado (otimização de geometria, frequência, funcional, conjunto de bases, etc.).
+|-
+|-
+|ureia_gas.inp
+|Entrada"input"
+|Seu arquivo de entrada principal, contendo todas as palavras-chave, blocos de configuração e coordenadas atômicas que você forneceu ao ORCA.
+|Define o tipo de cálculo a ser realizado (otimização de geometria, frequência, funcional, conjunto de bases, etc.).
+|-
+|-
+|ureia_gas.inp
+|Entrada"input"
+|Seu arquivo de entrada principal, contendo todas as palavras-chave, blocos de configuração e coordenadas atômicas que você forneceu ao ORCA.
+|Define o tipo de cálculo a ser realizado (otimização de geometria, frequência, funcional, conjunto de bases, etc.).
+|-
+|-
+|ureia_gas.inp
+|Entrada"input"
+|Seu arquivo de entrada principal, contendo todas as palavras-chave, blocos de configuração e coordenadas atômicas que você forneceu ao ORCA.
+|Define o tipo de cálculo a ser realizado (otimização de geometria, frequência, funcional, conjunto de bases, etc.).
+|-
+|-
+|ureia_gas.inp
+|Entrada"input"
+|Seu arquivo de entrada principal, contendo todas as palavras-chave, blocos de configuração e coordenadas atômicas que você forneceu ao ORCA.
+|Define o tipo de cálculo a ser realizado (otimização de geometria, frequência, funcional, conjunto de bases, etc.).
+|-
+|} 
+
 
 Baixar o exemplo e preparar diretório de execução:
 
