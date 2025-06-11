@@ -107,7 +107,7 @@ Currently Loaded Modules:
 ```
 
 ==🚀 Iniciando o Tutorial Teste com solvatação da Ureia==
-Este tutorial teste tem como objetivo validar a instalação do ORCA, auxiliar os usuários do Sdumont2nd a executar o programa utilizando o sistema de gerenciamento de filas SLURM. Após executar o tutorial teste leia o item [https://github.com/lncc-sered/manual-sdumont2nd/wiki/ORCA/_edit#user-content-_Execuo_via_script_SLUMR_srun_ou_sbatch ➡️ Execução via script SLUMR (srun ou .sbatch)].
+Este tutorial teste tem como objetivo validar a instalação do ORCA, auxiliar os usuários do Sdumont2nd a executar o programa utilizando o sistema de gerenciamento de filas SLURM. Após executar o tutorial teste leia o item [https://github.com/lncc-sered/manual-sdumont2nd/wiki/ORCA#user-content-_Execuo_via_script_SLUMR_srun_ou_sbatch ➡️ Execução via script SLUMR (srun ou .sbatch)].
 Este tutorial foi dividido em 3 etapas:
 * 1. Preparação da Geometria da Ureia (Fase Gasosa)
 * 2. Cálculo de Solvatação da Ureia em Água
