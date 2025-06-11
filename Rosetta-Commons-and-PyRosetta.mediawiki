@@ -24,8 +24,8 @@ Foram instaladas duas versões diferentes do Rosetta no SDumont2nd:
 !Descrição 
 !Data da liberação
 |-
-|2025.23_py3.12_mpich
-|Versão empacotada pelo Conda com base no commit exato do repositório Git release/2025.22. Utiliza como base o Python 3.12.
+|2025.23_py3.12_openmpi
+|Versão empacotada pelo Conda com base no commit exato do repositório Git release/2025.23. Utiliza como base o Python 3.12.
 |06/06/2025
 |-
 |371_release_py3.9_openmpi
@@ -57,6 +57,9 @@ Instalação do Rosetta and PyRosetta  localizada em:
 # Rosetta 2025.22
 /scratch/app/anaconda_module/envs/rosetta_and_pyrosetta/2025.22_mpich
 
+# Rosetta 2025.23
+/scratch/app/anaconda_module/envs/rosetta_and_pyrosetta/2025.23_openmpi
+
 # Rosetta Release 371
 /scratch/app/anaconda_module/envs/rosetta_and_pyrosetta/371_openmpi
 ```
@@ -76,9 +79,10 @@ module avail
    arch_arm/current            orca/6.0_openmpi-4.1.6_avx2
    arch_cpu_amd/current        paraview/5.13.3
    arch_gpu/current      >>>>>>rosetta_and_pyrosetta/371_release_py3.9_openmpi <<<<<<<
-   arch_gpu_sc/current   >>>>>>rosetta_and_pyrosetta/2025.22_py3.12_mpich    <<<<<<<
-   cmake/4.0                   siesta/5.2_openmpi-5.0
-   fftw/3.3_openmpi-4.1_gnu    tensorflow/2.19.0
+   arch_gpu_sc/current   >>>>>>rosetta_and_pyrosetta/2025.22_py3.12_mpich      <<<<<<<
+   cmake/4.0             >>>>>>rosetta_and_pyrosetta/2025.23_py3.12_openmpi    <<<<<<<      
+   fftw/3.3_openmpi-4.1_gnu    siesta/5.2_openmpi-5.0
+   tensorflow/2.19.0
 
 
 -------------------------------------------------------------------------------------------
