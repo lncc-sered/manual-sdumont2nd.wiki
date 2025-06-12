@@ -35,3 +35,7 @@ Pyxis é um plugin SPANK (Slurm Plug-in Architecture for Node and job (K)control
 * GERENCIAMENTO DE RECURSOS DO SLURM: Ao integrar-se com o Slurm, o Pyxis permite que todas as funcionalidades de gerenciamento de recursos do Slurm (alocação de CPUs, memória, GPUs, nós específicos, etc.) sejam aplicadas aos jobs "contêinerizados", garantindo uma utilização eficiente e justa do cluster.
 
 
+==🗂️ Local da Instalação==
+
+O ENROOT e o Pyxis não são módulos de ambiente, e não precisam ser carregados. Eles já estão dispostos utilização em todo o sistema nativo do Sdumont2nd. 
+
