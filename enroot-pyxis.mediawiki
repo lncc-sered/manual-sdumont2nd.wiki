@@ -4,6 +4,7 @@
 
 Em ambientes de High-Performance Computing (HPC), a necessidade de reprodutibilidade, portabilidade e isolamento de software tem impulsionado a adoção de tecnologias de contêineres. Enroot e Pyxis são duas ferramentas complementares desenvolvidas pela NVIDIA que endereçam esses desafios, otimizando o uso de contêineres em clusters gerenciados pelo Slurm.
 
+Pagina oficial do [https://github.com/NVIDIA/enroot ENROOT] e [https://github.com/NVIDIA/enroot/blob/master/doc/usage.md documentação] de uso, escrita por Jonathan Calmels
 
 ===🧠1. O que é Enroot?===
 
