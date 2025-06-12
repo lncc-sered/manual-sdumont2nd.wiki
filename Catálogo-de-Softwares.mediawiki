@@ -19,18 +19,17 @@ Versão: 1.0
 |GPU H100 e GPU GH200
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/CP2K Exemplos]
 |-
-|-
 |GROMACS
 |GPU H100, GPU GH200 e APU MI300A
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/GROMACS Exemplo]
 |-
+|Hide & Seek: Cosmology Research
+|CPU
+|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/Hide-and-Seek-%E2%80%90-Cosmology-Research-Group-ETH-Zurich Exemplo]
+|-
 |Hide & Seek: FoldSeek
 |CPU, GPU H100 e ARM
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/foldseek Exemplo]
-|-
-|Hide & Seek: Cosmology Research
-|CPU
-|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/hideandseek Exemplo]
 |-
 |LAMMPS
 | GPU H100, GPU GH200 e APU MI300A 
@@ -52,15 +51,20 @@ Versão: 1.0
 |CPU
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/Rosetta-Commons-and-PyRosetta Exemplos]
 |-
-| TENSORFLOW
-|GPU H100 e GPU GH200
-|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/TensorFlow Exemplos]
-|-
 |SIESTA
 |
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/SIESTA Exemplos]
 |-
+|TENSORFLOW
+|GPU H100 e GPU GH200
+|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/TensorFlow Exemplos]
+|-
+|Enroot + Pyxis
+|Todas as arquiteturas
+|EM CONSTRUÇÃO
+|-
 |}
+
 
 Versão: 1.0
 {| class="wikitable" style="text-align:center; font-size:small;"
