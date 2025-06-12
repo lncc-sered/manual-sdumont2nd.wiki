@@ -61,7 +61,7 @@ Versão: 1.0
 |-
 |Enroot + Pyxis
 |Todas as arquiteturas
-|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/enroot+pyxis Exemplos}
+|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/enroot+pyxis Exemplos]
 |-
 |}
 
