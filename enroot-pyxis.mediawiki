@@ -12,7 +12,7 @@ Em ambientes de High-Performance Computing (HPC), a necessidade de reprodutibili
 ===🧠1. O que é Enroot?===
 
 Enroot é uma ferramenta de linha de comando leve e de código aberto, desenvolvida pela NVIDIA, projetada especificamente para o uso de contêineres em ambientes de HPC. Sua principal função é criar e gerenciar sandboxes de contêineres a partir de imagens existentes, com um foco particular em otimizar o desempenho e a segurança em sistemas Linux. <br />
-De forma didática, imagine o Enroot como um "desempacotador" e "isolador" de software. Em vez de instalar todas as bibliotecas e dependências de um aplicativo diretamente no seu sistema operacional (o que poderia causar conflitos ou poluir o ambiente), o Enroot permite que você pegue uma "caixa" (a imagem do contêiner) que já contém tudo o que o aplicativo precisa. Quando você "abre" essa caixa com o Enroot, ele cria um ambiente isolado onde o aplicativo pode rodar sem interferir com o restante do sistema ou com outros aplicativos.
+**ANALOGIA:  De forma didática, imagine o Enroot como um "desempacotador" e "isolador" de software. Em vez de instalar todas as bibliotecas e dependências de um aplicativo diretamente no seu sistema operacional (o que poderia causar conflitos ou poluir o ambiente), o Enroot permite que você pegue uma "caixa" (a imagem do contêiner) que já contém tudo o que o aplicativo precisa. Quando você "abre" essa caixa com o Enroot, ele cria um ambiente isolado onde o aplicativo pode rodar sem interferir com o restante do sistema ou com outros aplicativos.
 
 ====Características Principais e Funcionalidades do ENROOT:====
 
@@ -25,9 +25,8 @@ De forma didática, imagine o Enroot como um "desempacotador" e "isolador" de so
 
 ===🧠2. O que é Pyxis?===
 
-Pyxis é um plugin SPANK (Slurm Plug-in Architecture for Node and job (K)control) desenvolvido pela NVIDIA para o Slurm Workload Manager. Seu propósito principal é permitir que usuários de um cluster gerenciado pelo Slurm executem suas tarefas "contêinerizadas" de forma transparente e segura, utilizando o Enroot como o motor de contêineres subjacente. Ele usa o Enroot nos bastidores para que suas tarefas (jobs) do Slurm sejam executadas dentro de um contêiner. Ele não executa os comandos do próprio Enroot para você; ele usa o Enroot para lançar sua aplicação "contêinerizada".
-
-Para entender o Pyxis, pense no Slurm como o "maestro" de uma orquestra de HPC. Ele decide onde e quando cada músico (job) deve tocar. O Pyxis é como um "assistente especial" desse maestro que sabe que, quando um músico específico precisa tocar uma música dentro de um "palco portátil" (o contêiner), ele se certifica de que esse palco seja montado corretamente (usando o Enroot) antes que o músico comece a tocar. Tudo isso acontece nos bastidores, sem que o músico (o usuário) precise se preocupar com os detalhes da montagem do palco.
+Pyxis é um plugin SPANK (Slurm Plug-in Architecture for Node and job (K)control) desenvolvido pela NVIDIA para o Slurm Workload Manager. Seu propósito principal é permitir que usuários de um cluster gerenciado pelo Slurm executem suas tarefas "contêinerizadas" de forma transparente e segura, utilizando o Enroot como o motor de contêineres subjacente. Ele usa o Enroot nos bastidores para que suas tarefas (jobs) do Slurm sejam executadas dentro de um contêiner. Ele não executa os comandos do próprio Enroot para você; ele usa o Enroot para lançar sua aplicação "contêinerizada".<br />
+**ANALOGIA: Para entender o Pyxis, pense no Slurm como o "maestro" de uma orquestra de HPC. Ele decide onde e quando cada músico (job) deve tocar. O Pyxis é como um "assistente especial" desse maestro que sabe que, quando um músico específico precisa tocar uma música dentro de um "palco portátil" (o contêiner), ele se certifica de que esse palco seja montado corretamente (usando o Enroot) antes que o músico comece a tocar. Tudo isso acontece nos bastidores, sem que o músico (o usuário) precise se preocupar com os detalhes da montagem do palco.
 
 ====Características Principais e Funcionalidade:====
 
