@@ -1,0 +1,41 @@
+=ENROOT + PYXIS=
+
+==📖Introduzindo o Gerenciamento de Contêineres em HPC com Enroot e Pyxis==
+
+Em ambientes de High-Performance Computing (HPC), a necessidade de reprodutibilidade, portabilidade e isolamento de software tem impulsionado a adoção de tecnologias de contêineres. Enroot e Pyxis são duas ferramentas complementares desenvolvidas pela NVIDIA que endereçam esses desafios, otimizando o uso de contêineres em clusters gerenciados pelo Slurm.
+
+Com certeza! Vamos construir juntos essa documentação detalhada sobre Enroot e Pyxis, focando em uma abordagem didática para ambientes de HPC.
+Documentação: Gerenciamento de Contêineres em HPC com Enroot e Pyxis
+
+Em ambientes de High-Performance Computing (HPC), a necessidade de reprodutibilidade, portabilidade e isolamento de software tem impulsionado a adoção de tecnologias de contêineres. Enroot e Pyxis são duas ferramentas complementares desenvolvidas pela NVIDIA que endereçam esses desafios, otimizando o uso de contêineres em clusters gerenciados pelo Slurm.
+
+===🧠1. O que é Enroot?===
+
+Enroot é uma ferramenta de linha de comando leve e de código aberto, desenvolvida pela NVIDIA, projetada especificamente para o uso de contêineres em ambientes de HPC. Sua principal função é criar e gerenciar sandboxes de contêineres a partir de imagens existentes, com um foco particular em otimizar o desempenho e a segurança em sistemas Linux. <br />
+De forma didática, imagine o Enroot como um "desempacotador" e "isolador" de software. Em vez de instalar todas as bibliotecas e dependências de um aplicativo diretamente no seu sistema operacional (o que poderia causar conflitos ou poluir o ambiente), o Enroot permite que você pegue uma "caixa" (a imagem do contêiner) que já contém tudo o que o aplicativo precisa. Quando você "abre" essa caixa com o Enroot, ele cria um ambiente isolado onde o aplicativo pode rodar sem interferir com o restante do sistema ou com outros aplicativos.
+
+====Características Principais e Funcionalidades do ENROOT:====
+
+* LEVEZA E DESEMPENHO:Ao contrário de outras soluções de contêineres que podem introduzir sobrecarga significativa, o Enroot é projetado para ser minimalista, focando na execução rápida de aplicações intensivas em computação. Ele faz isso montando o sistema de arquivos do contêiner diretamente no sistema de arquivos do host, sem a necessidade de um "daemon" de serviço pesado.
+* FORMATO DE IMAGEM: O Enroot utiliza o formato de imagem SquashFS (.sqsh), que é um sistema de arquivos somente leitura e compactado. Isso permite que as imagens sejam menores, carreguem rapidamente e sejam eficientemente compartilhadas entre múltiplos usuários sem o risco de modificações acidentais na imagem base.
+* COMPATIBILIDADE DE IMAGEMS: Embora use seu próprio formato, o Enroot é capaz de importar imagens de outros formatos populares, como Docker/OCI, bem como imagens de contêineres do NVIDIA GPU Cloud (NGC) e Tarballs. Isso facilita a migração de aplicações já "contêinerizadas".
+* SEGURANÇA (Rootless): O Enroot foca em permitir a execução de contêineres por usuários não-privilegiados (sem sudo ou privilégios de root no host). Ele faz isso através de recursos do kernel Linux, como user "namespaces", que permitem que o usuário seja root dentro do contêiner, mas continue sendo um usuário não-privilegiado no sistema hospedeiro. Isso é crucial para a segurança em ambientes de HPC compartilhados.
+* INTEGRAÇÃO COM GPUs NVIDIA: Sendo uma ferramenta da NVIDIA, o Enroot possui integração nativa e otimizada com as GPUs NVIDIA. Isso significa que aplicações dentro do contêiner podem acessar e utilizar plenamente os recursos da GPU e drivers no sistema hospedeiro.
+* SIMPLICIDADE DE USO: Possui uma interface de linha de comando intuitiva para operações como "import", "create", "start", "list" e "remove" de contêineres.
+
+===🧠2. O que é Pyxis?===
+
+Pyxis é um plugin SPANK (Slurm Plug-in Architecture for Node and job (K)control) desenvolvido pela NVIDIA para o Slurm Workload Manager. Seu propósito principal é permitir que usuários de um cluster gerenciado pelo Slurm executem suas tarefas "contêinerizadas" de forma transparente e segura, utilizando o Enroot como o motor de contêineres subjacente. Ele usa o Enroot nos bastidores para que suas tarefas (jobs) do Slurm sejam executadas dentro de um contêiner. Ele não executa os comandos do próprio Enroot para você; ele usa o Enroot para lançar sua aplicação "contêinerizada".
+
+Para entender o Pyxis, pense no Slurm como o "maestro" de uma orquestra de HPC. Ele decide onde e quando cada músico (job) deve tocar. O Pyxis é como um "assistente especial" desse maestro que sabe que, quando um músico específico precisa tocar uma música dentro de um "palco portátil" (o contêiner), ele se certifica de que esse palco seja montado corretamente (usando o Enroot) antes que o músico comece a tocar. Tudo isso acontece nos bastidores, sem que o músico (o usuário) precise se preocupar com os detalhes da montagem do palco.
+
+====Características Principais e Funcionalidade:====
+
+* INTEGRAÇÃO COM SLURM: Pyxis se integra diretamente com o Slurm através da arquitetura de plugins SPANK. Isso significa que ele intercepta os comandos srun (e outros comandos de submissão de job) e adiciona a funcionalidade de contêiner.
+* EXECUÇÃO CONTÊINERIZADA TRANSPARENTE: O Pyxis "executa perfeitamente a tarefa do usuário em um contêiner sem privilégios" [1]. Para o usuário final, a experiência de submissão de um job "contêinerizado" é muito similar à de um job Slurm tradicional, usando opções como "--container-image" para especificar a imagem.
+* USO DE ENROOT: Pyxis depende do Enroot para realizar as operações reais de manipulação de contêineres. Quando um usuário solicita um job "contêinerizado", o Pyxis invoca o Enroot para criar e iniciar o ambiente isolado no nó de computação alocado pelo Slurm.
+* SEGURANÇA (Unprivileged Users): Reforça o modelo de segurança do Enroot, permitindo que usuários comuns (não-root) lancem e executem contêineres. Ele lida com o remapeamento de UID/GID e outras configurações de segurança necessárias para garantir o isolamento sem elevar os privilégios do usuário no host.
+* DOWNLOAD E CACHE DE IMAGENS OTIMIZADOS: Pode facilitar o download rápido de imagens Docker, com suporte a cache de camadas e compartilhamento de camadas entre usuários, o que economiza espaço em disco e acelera o tempo de inicialização dos jobs em larga escala [1].
+* GERENCIAMENTO DE RECURSOS DO SLURM: Ao integrar-se com o Slurm, o Pyxis permite que todas as funcionalidades de gerenciamento de recursos do Slurm (alocação de CPUs, memória, GPUs, nós específicos, etc.) sejam aplicadas aos jobs "contêinerizados", garantindo uma utilização eficiente e justa do cluster.
+
+
