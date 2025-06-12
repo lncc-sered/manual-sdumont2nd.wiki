@@ -37,5 +37,64 @@ Pyxis é um plugin SPANK (Slurm Plug-in Architecture for Node and job (K)control
 
 ==🗂️ Local da Instalação==
 
-O ENROOT e o Pyxis não são módulos de ambiente, e não precisam ser carregados. Eles já estão dispostos utilização em todo o sistema nativo do Sdumont2nd. 
+O ENROOT e o Pyxis não são módulos de ambiente, e não precisam ser carregados. Eles já estão dispostos utilização em todo o sistema nativo do Sdumont2nd.<br />
 
+É possível localizar o Enroot no caminho abaixo. 
+```
+#Caminho padrão do Enroot
+/usr/bin/enroot 
+```
+Já o Pyxis, é um plugin SPANK do Slurm, ele não é um executável de linha de comando que você executa diretamente (como o enroot). Em vez disso, ele é uma biblioteca compartilhada (.so file) que é carregada pelo Slurm quando os jobs são iniciados.
+
+== Tutorial: Teste e Validação do Enroot e Pyxis com Slurm (srun) ==
+
+Se você chegou até aqui e apressadamente tentou executar o comando enroot, deve ter se deparado com avisos de permissão negada, como no exemplo abaixo:
+```
+[rafael.soares@sdumont2nd5 ~]$ enroot version
+mkdir: cannot create directory ‘/var/lib/enroot-cache’: Permission denied
+mkdir: cannot create directory ‘/tmp/enroot-data’: Permission denied
+mkdir: cannot create directory ‘/run/enroot’: Permission denied
+```
+Em ambientes HPC é possível e altamente recomendado a utilização do enroot via Slurm através do Pyxis. Ou seja, somente é possível executar o enroot alocando um node computacional via Slurm ou utilizando scripts de submissão via arquivos ".sbatch" ou comando "srun". Essa é uma preocupação de segurança e gerenciamento de recursos para administradores de cluster. Não é uma "configuração" dentro do Enroot ou Pyxis que impede sua execução direta, mas sim uma série de boas práticas de administração de sistemas no cluster. Impedindo o uso não gerenciado e facilitando a rastreabilidade dos processos. 
+
+Este tutorial teste guiará você através dos passos abaixo para validar se a instalação de Enroot e Pyxis e auxiliar o uso correto em nosso ambiente de HPC seguindo os termos de uso do Sdumon2nd. 
+
+
+=== Passo 1: Verificar a Configuração e Permissões do Enroot no Host ===
+
+Antes de envolver o Slurm e o Pyxis, vamos garantir que o Enroot esteja funcionando corretamente para o seu usuário. <br />
+Como informamos anteriormente é necessário alocar um os recursos dos nodes computacionais para pode executar o enrool. Você pode realizar isso de diversas formas. Abaixo serão utilizados dois exemplos:
+
+Exemplo A - Alocação de recurso e login 
+Com o comando salloc, reserve recursos em algum dos "nodes" computacionais disponíveis para utilização. Você pode conferir os "nodes" computacionais com o comando sinfo. 
+
+```
+#Comando para alocar o recurso via slurm.
+salloc -A prjssi -p lncc-h100 -N 1 --ntasks=1 --time=00:10:00
+
+salloc: Granted job allocation 13290
+salloc: Waiting for resource configuration
+salloc: Nodes sdumont2nd2004 are ready for job  ### Mensagem afirmando que a alocação foi realizada com sucesso. ###
+
+```
+Detalhamento do comando:
+
+* salloc: É o comando do SLURM para alocar recursos de forma interativa. Ele reserva os recursos solicitados e inicia um shell no nó alocado (ou mantém a sessão no nó de login, dependendo da configuração).
+* -A prjssi:
+** -A ou --account: Especifica a conta (ou projeto) sob a qual o job será cobrado ou associado. Neste caso, a conta é prjssi. Verifique qual sua conta ou grupo de projeto associado ao slurm para executar o comando.
+* -p lncc-h100:
+** -p ou --partition: Define a partição (grupo de nós) onde o job será executado. lncc-h100 é o nome da partição, que contém nós com GPUs NVIDIA H100.
+* -N 1:
+** -N ou --nodes: Especifica o número de nós a serem alocados. Aqui, 1 nó será reservado para o job.
+* --ntasks=1: Define o número de tarefas (processos) a serem executados. Como está definido como 1, apenas uma tarefa será executada (pode ser um processo sequencial ou um passo de um workflow paralelo).
+* --time=00:10:00: Define o tempo máximo de alocação para o job, no formato HH:MM:SS. Neste caso, 00:10:00 significa que o job terá no máximo 10 minutos para ser executado antes de ser cancelado pelo SLURM. 
+
+Agora, com o recuso alocado, verifique a versão do enroot, utilizando anteriormente o comando srun.<br />
+Isso ira executar o comando enroot no "node" alocado acima. 
+```
+#Comando para rodar o programa enroot no node alocado acima.
+srun enroot version 
+
+#Resultado do comando acima
+3.5.0
+```
