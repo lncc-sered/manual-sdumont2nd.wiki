@@ -4,9 +4,6 @@
 
 Em ambientes de High-Performance Computing (HPC), a necessidade de reprodutibilidade, portabilidade e isolamento de software tem impulsionado a adoção de tecnologias de contêineres. Enroot e Pyxis são duas ferramentas complementares desenvolvidas pela NVIDIA que endereçam esses desafios, otimizando o uso de contêineres em clusters gerenciados pelo Slurm.
 
-Com certeza! Vamos construir juntos essa documentação detalhada sobre Enroot e Pyxis, focando em uma abordagem didática para ambientes de HPC.
-Documentação: Gerenciamento de Contêineres em HPC com Enroot e Pyxis
-
 Em ambientes de High-Performance Computing (HPC), a necessidade de reprodutibilidade, portabilidade e isolamento de software tem impulsionado a adoção de tecnologias de contêineres. Enroot e Pyxis são duas ferramentas complementares desenvolvidas pela NVIDIA que endereçam esses desafios, otimizando o uso de contêineres em clusters gerenciados pelo Slurm.
 
 ===🧠1. O que é Enroot?===
