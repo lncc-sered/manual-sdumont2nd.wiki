@@ -79,15 +79,22 @@ salloc: Nodes sdumont2nd2004 are ready for job  ### Mensagem afirmando que a alo
 ```
 Detalhamento do comando:
 
-* salloc: É o comando do SLURM para alocar recursos de forma interativa. Ele reserva os recursos solicitados e inicia um shell no nó alocado (ou mantém a sessão no nó de login, dependendo da configuração).
-* -A prjssi:
-** -A ou --account: Especifica a conta (ou projeto) sob a qual o job será cobrado ou associado. Neste caso, a conta é prjssi. Verifique qual sua conta ou grupo de projeto associado ao slurm para executar o comando.
-* -p lncc-h100:
-** -p ou --partition: Define a partição (grupo de nós) onde o job será executado. lncc-h100 é o nome da partição, que contém nós com GPUs NVIDIA H100.
-* -N 1:
-** -N ou --nodes: Especifica o número de nós a serem alocados. Aqui, 1 nó será reservado para o job.
-* --ntasks=1: Define o número de tarefas (processos) a serem executados. Como está definido como 1, apenas uma tarefa será executada (pode ser um processo sequencial ou um passo de um workflow paralelo).
-* --time=00:10:00: Define o tempo máximo de alocação para o job, no formato HH:MM:SS. Neste caso, 00:10:00 significa que o job terá no máximo 10 minutos para ser executado antes de ser cancelado pelo SLURM. 
+{| class="wikitable"
+|-
+! Comando !! Parâmetro !
+|-
+| <code>salloc</code> || || É o comando do SLURM para alocar recursos de forma interativa. Ele reserva os recursos solicitados e inicia um shell no nó alocado (ou mantém a sessão no nó de login, dependendo da configuração).
+|-
+| || <code>-A prjssi</code> ou <code>--account=prjssi</code> || Especifica a conta (ou projeto) sob a qual o job será cobrado ou associado. Neste caso, a conta é prjssi. Verifique qual sua conta ou grupo de projeto associado ao slurm para executar o comando.
+|-
+| || <code>-p lncc-h100</code> ou <code>--partition=lncc-h100</code> || Define a partição (grupo de nós) onde o job será executado. lncc-h100 é o nome da partição, que contém nós com GPUs NVIDIA H100.
+|-
+| || <code>-N 1</code> ou <code>--nodes=1</code> || Especifica o número de nós a serem alocados. Aqui, 1 nó será reservado para o job.
+|-
+| || <code>--ntasks=1</code> || Define o número de tarefas (processos) a serem executados. Como está definido como 1, apenas uma tarefa será executada (pode ser um processo sequencial ou um passo de um workflow paralelo).
+|-
+| || <code>--time=00:10:00</code> || Define o tempo máximo de alocação para o job, no formato HH:MM:SS. Neste caso, 00:10:00 significa que o job terá no máximo 10 minutos para ser executado antes de ser cancelado pelo SLURM.
+|}
 
 Agora, com o recuso alocado, verifique a versão do enroot, utilizando anteriormente o comando srun.<br />
 Isso ira executar o comando enroot no "node" alocado acima. 
@@ -98,3 +105,86 @@ srun enroot version
 #Resultado do comando acima
 3.5.0
 ```
+O resultado acima mostra a versão 3.5.0, evidenciando que a instalação está funcionando corretamente. 
+
+Exemplo B - Execução via script ".sbatch"
+
+Crie o arquivo "enroot_version.sbatch" como no exemplo abaixo":
+```
+#!/bin/bash
+#SBATCH --job-name=enroot_version_test   # Nome do job
+#SBATCH --account=prjssi                 # Conta associada
+#SBATCH --partition=lncc-h100            # Partição (grupo de nós)
+#SBATCH --nodes=1                        # Usar 1 nó
+#SBATCH --ntasks=1                       # 1 tarefa (processo)
+#SBATCH --time=00:05:00                  # Tempo máximo (5 minutos)
+#SBATCH --output=enroot_version.log      # Arquivo de saída padrão
+#SBATCH --error=enroot_version.err       # Arquivo de erro
+
+# Comando a ser executado
+enroot version
+```
+Em seguida seguida basta executar o arquivo "enroot_version.sbatch" com o comando abaixo: 
+```
+sbatch enroot_version.sbatch
+```
+O resultado do comando pode ser observado dentro do arquivo enroot_version.log gerado. Com o comando abaixo:
+
+```
+cat enroot_version.log
+3.5.0
+```
+
+===Passo 2: Preparar uma Imagem Base Enroot para Teste===
+Vamos importar uma imagem de contêiner simples que usaremos para nossos testes via Slurm/Pyxis.<br />
+Usaremos uma imagem base do Ubuntu, que é leve e comum.
+
+Com o recurso computacional alocado utilize o comando abaixo:
+```
+srun enroot import docker://ubuntu:22.04
+```
+Este comando baixará a imagem do Ubuntu 22.04 do Docker Hub, a converterá para o formato .sqsh do Enroot e a armazenará no seu diretório executado.
+Você pode verificar que o arquivo foi gerado com sucesso listado o diretório onde o comando foi executado, como no exemplo abaixo:
+```
+[rafael.soares@sdumont2nd2004 teste_enroot]$ ls -lh
+total 75M
+-rw-r----- 1 root root 75M Jun 12 14:38 ubuntu+22.04.sqsh
+```
+
+===Passo 3: Executar um Teste Básico de Contêiner com srun e Pyxis===
+Agora que temos uma imagem Enroot ".sqsh", vamos usá-la com o srun para verificar se o Pyxis está orquestrando corretamente a execução dentro do contêiner.
+
+Rodar um Comando Simples dentro do Contêiner:
+Usaremos o comando hostname para ver o nome do nó de computação a partir de dentro do contêiner. Em seguida, rodaremos cat /etc/os-release para confirmar que o sistema operacional dentro do contêiner é realmente o Ubuntu.
+```
+# Substitua 'ubuntu+22.04.sqsh' pelo nome exato da sua imagem se for diferente
+[rafael.soares@sdumont2nd5 teste_enroot]$srun --container-image=/prj/prjssi/rafael.soares/teste_enroot/ubuntu+22.04.sqsh hostname
+sdumont2nd2004
+```
+*Saída Esperada para hostname: O nome do nó de computação alocado pelo Slurm. Em nosso caso o node sdumont2nd2004
+Agora usaremos o segundo comando "cat /etc/os-release".
+```
+[rafael.soares@sdumont2nd5 teste_enroot]$ srun --container-image=/prj/prjssi/rafael.soares/teste_enroot/ubuntu+22.04.sqsh cat /etc/os-release 
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+```
+*Saída Esperada para cat /etc/os-release: Informações do sistema operacional do contêiner, que devem incluir NAME="Ubuntu" e VERSION="22.04.X LTS".
+
+*Em termos de validação essa etapas confirmam que:
+**    O Slurm agendou o job.
+**    O Pyxis interceptou a chamada srun.
+**    O Pyxis instruiu o Enroot a lançar o contêiner usando a imagem especificada.
+**    O comando (hostname ou cat /etc/os-release) foi executado com sucesso dentro do ambiente isolado do contêiner
+
+ 
+
