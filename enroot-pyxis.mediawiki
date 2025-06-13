@@ -46,7 +46,7 @@ O ENROOT e o Pyxis não são módulos de ambiente, e não precisam ser carregado
 ```
 Já o Pyxis, é um plugin SPANK do Slurm, ele não é um executável de linha de comando que você executa diretamente (como o enroot). Em vez disso, ele é uma biblioteca compartilhada (.so file) que é carregada pelo Slurm quando os jobs são iniciados.
 
-== Tutorial: Teste e Validação do Enroot e Pyxis com Slurm (srun) ==
+==✅ Tutorial: Teste e Validação do Enroot e Pyxis com Slurm (srun) ==
 
 Se você chegou até aqui e apressadamente tentou executar o comando enroot, deve ter se deparado com avisos de permissão negada, como no exemplo abaixo:
 ```
@@ -186,5 +186,85 @@ UBUNTU_CODENAME=jammy
 **    O Pyxis instruiu o Enroot a lançar o contêiner usando a imagem especificada.
 **    O comando (hostname ou cat /etc/os-release) foi executado com sucesso dentro do ambiente isolado do contêiner
 
-=== ✅ Passo 4: Testar a Integração da GPU (Opcional, se o Cluster Possui GPUs NVIDIA) ===
+=== Passo 4: Testar a Integração da GPU (Opcional, se o Cluster Possui GPUs NVIDIA) ===
+4.1 - Importe uma Imagem NVIDIA CUDA Base:
+Esta imagem já vem com as ferramentas CUDA e drivers prontos para uso dentro do contêiner.<br />
+```
+enroot import docker://$oauthtoken@nvcr.io/nvidia/cuda:12.0.0-base-ubuntu22.04
+```
+* Nota: nvcr.io é o registro de contêineres da NVIDIA. Você pode precisar de um token ou autenticação se o acesso for restrito, mas as imagens base geralmente são públicas.
+
+Para criar um token de autenticação NVIDIA, siga estes passos:
+
+*Crie uma Conta NVIDIA Developer Program (se ainda não tiver) em -> [https://developer.nvidia.com/ crie uma conta NVIDIA].
+1. Gere um Token de API (API Key) no NVCR.io:
+2. Faça login no NVIDIA GPU Cloud (NGC) / NVCR.io.
+3. No menu superior direito, clique no seu nome de usuário e vá para "Setup" (ou "Configurações").
+4. No menu à esquerda, procure por "API Key" (ou "Chave de API").
+5. Clique em "Generate API Key" (ou "Gerar Chave de API").
+6. Copie esta chave! Ela só será mostrada uma vez. (Guarde em local seguro. Ela terá uma validade, normalmente de 12 meses)
+
+Autentique o Docker (ou Podman) com a Chave de API usando o comando abaixo:
+```
+docker login nvcr.io
+
+#Ao perguntar o nome de usuário, informe 
+$oauthtoken
+#Ao perguntar a a senha, informe o token gerado na conta NVIDIA. O token será similar ao exemplo abaixo:
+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
+```
+Embora você esteja usando Enroot, o Enroot frequentemente aproveita as credenciais armazenadas pelo Docker ou Podman. A maneira mais fácil é fazer login no registro NVCR.io usando o cliente Docker (ou Podman) no seu ambiente de login:
+*OBS:É provável que você não tenha permissão para usar o DOCKER no Sdumont2nd, então a etapa de autenticação acima irá falhar. Solicite acesso ao docker (sujeito a avaliação previa). Ou, no caso de imagens que necessitam de autenticação via docker, baixe as imagens desejadas em sua máquina local e as transfira para sua pasta de projetos no Sdumont2nd via comando "scp ou rsync". Pode ser mais rápido e fácil.
+
+Ao terminar o comando "enroot import", você verá uma entrada como nvidia+cuda+12.0.0-base-ubuntu22.04.sqsh.
+
+```
+ls 
+
+nvidia+cuda+12.0.0-base-ubuntu22.04.sqsh
+```
+
+
+4.2 - Execute nvidia-smi dentro do Contêiner:
+Este comando verifica a presença e o status das GPUs NVIDIA. Use a opção --gpus=1 (ou o número de GPUs que você quer alocar) para garantir que o Slurm aloque uma GPU e o Pyxis a monte corretamente no contêiner.
+```
+# Substitua pelo nome da sua imagem CUDA se for diferente
+srun --gpus=1 --container-image=nvidia+cuda+12.0.0-base-ubuntu22.04.sqsh nvidia-smi
+```
+
+Saída Esperada: Você deve ver a saída completa do nvidia-smi, mostrando as informações da(s) GPU(s) (driver version, CUDA version, temperature, usage, etc.). Como no exemplo abaixo:
+```
+
+```
+        O que isso valida: Isso confirma que o Pyxis (via Slurm) está habilitando o acesso correto às GPUs e aos drivers NVIDIA de dentro do seu contêiner Enroot.
+
+Passo 5: Limpeza (Opcional)
+
+Após os testes, você pode remover as imagens que importou para liberar espaço em disco.
+
+    Remova as Imagens Enroot:
+    Bash
+
+enroot remove ubuntu+22.04.sqsh
+enroot remove nvidia+cuda+12.0.0-base-ubuntu22.04.sqsh
+
+
+
+Resolução de Problemas Comuns:
+
+    srun: error: Unable to load plugin for task/cgroup ou srun: error: slurm_spank_init: Pyxis plugin could not be loaded:
+        Causa: O Pyxis não está instalado ou não está configurado corretamente no Slurm.
+        Solução: Entre em contato com o administrador do seu cluster para verificar a instalação do Pyxis e a configuração do plugstack.conf.
+
+    enroot: error: mkdir: cannot create directory ... Permission denied (ao usar srun):
+        Causa: Isso é menos provável de acontecer com srun, pois o Pyxis deve gerenciar as permissões. No entanto, se acontecer, pode indicar um problema com as permissões dos diretórios de cache/runtime do Enroot nos nós de computação ou uma configuração incorreta do Pyxis em relação ao remapeamento de IDs de usuário.
+        Solução: Verifique as permissões dos diretórios Enroot nos nós de computação (admin do cluster).
+
+    srun: error: Slurm job_id invalid ou job falha sem saída clara:
+        Causa: Problemas gerais de agendamento do Slurm ou com a imagem do contêiner.
+        Solução: Verifique os logs do Slurm (sacct -j <job_id>, squeue) e os logs do job (slurm-<job_id>.out). Certifique-se de que o nome da imagem em --container-image está correto e que o arquivo .sqsh realmente existe no cache do Enroot e é acessível nos nós de computação.
+
+    nvidia-smi: command not found (dentro do contêiner CUDA):
+        Causa: A imagem CUDA pode não ter o nvidia-smi no PATH padrão, ou a integração com a GPU não está funcionando.
+        Solução: Verifique se a imagem CUDA está correta. Se o nvidia-smi não estiver no PATH, tente o caminho completo dentro do contêiner (e.g., /usr/bin/nvidia-smi).
 
