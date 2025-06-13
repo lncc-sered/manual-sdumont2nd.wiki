@@ -190,7 +190,7 @@ UBUNTU_CODENAME=jammy
 4.1 - Importe uma Imagem NVIDIA CUDA Base:
 Esta imagem já vem com as ferramentas CUDA e drivers prontos para uso dentro do contêiner.<br />
 ```
-enroot import docker://$oauthtoken@nvcr.io/nvidia/cuda:12.0.0-base-ubuntu22.04
+enroot import docker://nvcr.io/nvidia/cuda:12.0.0-base-ubuntu22.04
 ```
 * Nota: nvcr.io é o registro de contêineres da NVIDIA. Você pode precisar de um token ou autenticação se o acesso for restrito, mas as imagens base geralmente são públicas.
 
@@ -213,6 +213,18 @@ $oauthtoken
 #Ao perguntar a a senha, informe o token gerado na conta NVIDIA. O token será similar ao exemplo abaixo:
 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
 ```
+
+Alternativamente. Você pode utilizar o usuário publico da NVIDIA para realizar o login no próprio comando do enroot. <br />
+Como no exemplo abaixo:
+```
+[rafael.soares@sdumont2nd6 teste_enroot]$ sudo enroot import 'docker://$oauthtoken@nvcr.io/nvidia/cuda:12.0.0-base-ubuntu22.04'
+[INFO] Querying registry for permission grant
+[INFO] Authenticating with user: $oauthtoken
+Enter host password for user '$oauthtoken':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  
+
+###OBS: Este token é HIPOTÉTICO. Lembre-se de gerar seu próprio token, como informado no itém (Para criar um token de autenticação NVIDIA, siga estes passos:)
+```
+
 Embora você esteja usando Enroot, o Enroot frequentemente aproveita as credenciais armazenadas pelo Docker ou Podman. A maneira mais fácil é fazer login no registro NVCR.io usando o cliente Docker (ou Podman) no seu ambiente de login:
 *OBS:É provável que você não tenha permissão para usar o DOCKER no Sdumont2nd, então a etapa de autenticação acima irá falhar. Solicite acesso ao docker (sujeito a avaliação previa). Ou, no caso de imagens que necessitam de autenticação via docker, baixe as imagens desejadas em sua máquina local e as transfira para sua pasta de projetos no Sdumont2nd via comando "scp ou rsync". Pode ser mais rápido e fácil.
 
@@ -226,28 +238,52 @@ nvidia+cuda+12.0.0-base-ubuntu22.04.sqsh
 
 
 4.2 - Execute nvidia-smi dentro do Contêiner:
-Este comando verifica a presença e o status das GPUs NVIDIA. Use a opção --gpus=1 (ou o número de GPUs que você quer alocar) para garantir que o Slurm aloque uma GPU e o Pyxis a monte corretamente no contêiner.
+Este comando verifica a presença e o status das GPUs NVIDIA. Use a opção --gpus=2 (ou o número de GPUs que você quer alocar) para garantir que o Slurm aloque uma GPU e o Pyxis a monte corretamente no contêiner.
 ```
 # Substitua pelo nome da sua imagem CUDA se for diferente
-srun --gpus=1 --container-image=nvidia+cuda+12.0.0-base-ubuntu22.04.sqsh nvidia-smi
+srun --gpus=2 --container-image=nvidia+cuda+12.0.0-base-ubuntu22.04.sqsh nvidia-smi
 ```
 
 Saída Esperada: Você deve ver a saída completa do nvidia-smi, mostrando as informações da(s) GPU(s) (driver version, CUDA version, temperature, usage, etc.). Como no exemplo abaixo:
 ```
+[rafaelfs@sdumont2nd6 teste_enroot]$ nvidia-smi
+Fri Jun 13 09:27:42 2025       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 560.35.03              Driver Version: 560.35.03      CUDA Version: 12.6     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 PCIe               On  |   00000000:21:00.0 Off |                    0 |
+| N/A   29C    P0             47W /  350W |       1MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA H100 PCIe               On  |   00000000:C1:00.0 Off |                    0 |
+| N/A   29C    P0             49W /  350W |       1MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI        PID   Type   Process name                              GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
 
 ```
-        O que isso valida: Isso confirma que o Pyxis (via Slurm) está habilitando o acesso correto às GPUs e aos drivers NVIDIA de dentro do seu contêiner Enroot.
+Isso confirma que o Pyxis (via Slurm) está habilitando o acesso correto às GPUs e aos drivers NVIDIA de dentro do seu contêiner Enroot.
 
-Passo 5: Limpeza (Opcional)
+==Passo 5: Limpeza (Opcional)==
 
 Após os testes, você pode remover as imagens que importou para liberar espaço em disco.
 
-    Remova as Imagens Enroot:
-    Bash
-
+Remova as Imagens Enroot:
+```
 enroot remove ubuntu+22.04.sqsh
 enroot remove nvidia+cuda+12.0.0-base-ubuntu22.04.sqsh
-
+```
 
 
 Resolução de Problemas Comuns:
