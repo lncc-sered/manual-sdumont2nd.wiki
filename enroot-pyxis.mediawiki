@@ -273,6 +273,9 @@ Fri Jun 13 09:27:42 2025
 +-----------------------------------------------------------------------------------------+
 
 ```
+
+
+
 Isso confirma que o Pyxis (via Slurm) está habilitando o acesso correto às GPUs e aos drivers NVIDIA de dentro do seu contêiner Enroot.
 
 ===🧹 Passo 5: Limpeza (Opcional)===
@@ -284,6 +287,60 @@ Remova as Imagens Enroot:
 enroot remove ubuntu+22.04.sqsh
 enroot remove nvidia+cuda+12.0.0-base-ubuntu22.04.sqsh
 ```
+
+==🧐 Interpretando e analizando a utilizade do Pyxis ==
+===Como o Pyxis Simplifica o Uso do Enroot em um Cluster Slurm===
+A explicação a baixo tem o objetivo de mostrar que o processo utilizando o Pyxis, passa por diversas etapas complexas. Mostrando para o usuários o que exatamente está acontecendo caso o pyxis não fosse implemetando. 
+
+O Pyxis atua como uma ponte entre o agendador de jobs (Slurm) e o sistema de contêineres Enroot. Ele automatiza e gerencia a forma como as imagens de contêiner são preparadas e disponibilizadas para os jobs Slurm nos nós de computação.
+
+Vamos usar o seu exemplo:
+
+srun --gpus=2 --container-image=nvidia+cuda+12.0.0-base-ubuntu22.04.sqsh nvidia-smi
+
+===O Que Precisaria Ser Feito Sem o Pyxis (Processo Manual e Complexo):===
+
+De forma resumida, seriam necessárias a execusão de 6 etapas principais:
+
+1. Primeiro, você precisaria fazer SSH ou alocar interativamente um nó de computação com GPUs.
+
+2. Se a imagem não estiver no nó, você precisaria manualmente importar a imagem (enroot import docker://...) ou copiar o arquivo .sqsh (via scp ou similar) para um local acessível no nó de computação (como /scratch/seu_usuario/.cache/enroot). Isso exige que você já tenha as permissões de cache configuradas para o seu usuário.
+
+3. Você precisaria usar o Enroot para criar um sandbox a partir da imagem .sqsh em um diretório temporário no nó, onde você tenha permissão de escrita. Por exemplo:
+```
+# Assumindo que você tem permissão de escrita em /tmp/seu_sandbox/
+mkdir -p /tmp/seu_sandbox/
+enroot create --name my_cuda_container /caminho/para/nvidia+cuda+12.0.0-base-ubuntu22.04.sqsh
+```
+
+4. Para que o nvidia-smi funcione, você precisaria garantir que os drivers e as bibliotecas NVIDIA do host estivessem acessíveis e montadas corretamente dentro do contêiner. Isso envolve usar as opções de montagem do Enroot (-m ou --mount): 
+```
+# Exemplo simplificado, o real é mais complexo
+enroot start --mount "/usr/bin/nvidia-smi:/usr/bin/nvidia-smi" \
+             --mount "/usr/lib/x86_64-linux-gnu/libnvidia-ml.so.1:/usr/lib/x86_64-linux-gnu/libnvidia-ml.so.1" \
+             --mount "/dev/nvidia0:/dev/nvidia0" \
+             ... # E assim por diante para todos os dispositivos e bibliotecas NVIDIA
+             my_cuda_container nvidia-smi
+```
+Isso é extremamente propenso a erros, demorado e depende da estrutura exata dos drivers do host. O nvidia-container-toolkit (usado pelo Enroot) e a integração do Pyxis automatizam isso.
+
+5. Finalmente, você executaria o comando dentro do contêiner:
+```
+enroot start my_cuda_container nvidia-smi
+```
+
+6. Após a execução, você seria responsável por remover o sandbox manualmente: 
+```
+enroot remove my_cuda_container
+rm -rf /tmp/seu_sandbox/
+```
+
+Conclusão:
+
+O Pyxis age como um orquestrador inteligente e automatizado. Ele abstrai toda a complexidade de gerenciar imagens, montar sistemas de arquivos, configurar o ambiente da GPU e limpar os recursos temporários, transformando um processo manual de múltiplos passos e propenso a erros em um único comando srun.
+
+Ele permite que usuários se concentrem em suas cargas de trabalho e algoritmos, em vez de se perderem nos detalhes de baixo nível da infraestrutura de contêineres e GPUs, tornando o cluster muito mais amigável e eficiente para a pesquisa. Sem o Pyxis, a sobrecarga de gerenciamento de contêineres seria um grande obstáculo para a produtividade em HPC.
+
 
 ==📚 Documentação Adicional==
 
