@@ -275,7 +275,7 @@ Fri Jun 13 09:27:42 2025
 ```
 Isso confirma que o Pyxis (via Slurm) está habilitando o acesso correto às GPUs e aos drivers NVIDIA de dentro do seu contêiner Enroot.
 
-==Passo 5: Limpeza (Opcional)==
+===🧹 Passo 5: Limpeza (Opcional)===
 
 Após os testes, você pode remover as imagens que importou para liberar espaço em disco.
 
@@ -285,12 +285,151 @@ enroot remove ubuntu+22.04.sqsh
 enroot remove nvidia+cuda+12.0.0-base-ubuntu22.04.sqsh
 ```
 
+==📚 Documentação Adicional==
+
+Para mais informações sobre utilização do Enroot acesso o link -> [https://github.com/NVIDIA/enroot/blob/master/doc/usage.md Utilizando Enroot]
+Para mais informações sobre o pyxis, acesse o linkk -> [https://github.com/NVIDIA/pyxis Github do Pyxis]
+
+Você também pode encontrar informações adicionais no help de cada um dos programas. <br />
+Como mostrado abaixo:
+
+* enroot help
+```
+Usage: enroot COMMAND [ARG...]
+
+Command line utility for manipulating container sandboxes.
+
+ Commands:
+   batch  [options] [--] CONFIG [COMMAND] [ARG...]
+   bundle [options] [--] IMAGE
+   create [options] [--] IMAGE
+   exec   [options] [--] PID COMMAND [ARG...]
+   export [options] [--] NAME
+   import [options] [--] URI
+   list   [options]
+   remove [options] [--] NAME...
+   start  [options] [--] NAME|IMAGE [COMMAND] [ARG...]
+   version
+
+##APLICATION EXAMPLES
+# Import the CUDA 10.0 image from NVIDIA GPU Cloud
+$ enroot import 'docker://$oauthtoken@nvcr.io#nvidia/cuda:10.0-base'
+
+# Create a container out of it
+$ enroot create --name cuda nvidia+cuda+10.0-base.sqsh
+$ enroot list
+cuda
+
+# Compile the nbody sample inside the container
+$ enroot start --root --rw cuda sh -c 'apt update && apt install -y cuda-samples-10.0'
+$ enroot start --rw cuda sh -c 'cd /usr/local/cuda/samples/5_Simulations/nbody && make -j'
+
+# Run nbody leveraging the X server from the host
+$ export ENROOT_MOUNT_HOME=y NVIDIA_DRIVER_CAPABILITIES=all
+$ enroot start --env DISPLAY --env NVIDIA_DRIVER_CAPABILITIES --mount /tmp/.X11-unix:/tmp/.X11-unix cuda \
+    /usr/local/cuda/samples/5_Simulations/nbody/nbody
+
+# Remove the container
+$ enroot remove cuda
+```
+
+* Pyxis 
+```
+ srun --help
+...
+      --container-image=[USER@][REGISTRY#]IMAGE[:TAG]|PATH
+                              [pyxis] the image to use for the container
+                              filesystem. Can be either a docker image given as
+                              an enroot URI, or a path to a squashfs file on the
+                              remote host filesystem.
+
+      --container-mounts=SRC:DST[:FLAGS][,SRC:DST...]
+                              [pyxis] bind mount[s] inside the container. Mount
+                              flags are separated with "+", e.g. "ro+rprivate"
+
+      --container-workdir=PATH
+                              [pyxis] working directory inside the container
+      --container-name=NAME   [pyxis] name to use for saving and loading the
+                              container on the host. Unnamed containers are
+                              removed after the slurm task is complete; named
+                              containers are not. If a container with this name
+                              already exists, the existing container is used and
+                              the import is skipped.
+      --container-save=PATH   [pyxis] Save the container state to a squashfs
+                              file on the remote host filesystem.
+      --container-mount-home  [pyxis] bind mount the user's home directory.
+                              System-level enroot settings might cause this
+                              directory to be already-mounted.
+
+      --no-container-mount-home
+                              [pyxis] do not bind mount the user's home
+                              directory
+      --container-remap-root  [pyxis] ask to be remapped to root inside the
+                              container. Does not grant elevated system
+                              permissions, despite appearances.
+
+      --no-container-remap-root
+                              [pyxis] do not remap to root inside the container
+      --container-entrypoint  [pyxis] execute the entrypoint from the container
+                              image
+
+      --no-container-entrypoint
+                              [pyxis] do not execute the entrypoint from the
+                              container image
+
+      --container-entrypoint-log
+                              [pyxis] print the output of the entrypoint script
+      --container-writable    [pyxis] make the container filesystem writable
+      --container-readonly    [pyxis] make the container filesystem read-only
+
+      --container-env=NAME[,NAME...]
+                              [pyxis] names of environment variables to override
+                              with the host environment and set at the entrypoint.
+                              By default, all exported host environment variables
+                              are set in the container after the entrypoint is run,
+                              but their existing values in the image take precedence;
+                              the variables specified with this flag are preserved
+                              from the host and set before the entrypoint runs
+
+###APLICATION EXAMPLES
+
+srun
+
+$ # Run a command on a worker node
+$ srun grep PRETTY /etc/os-release
+PRETTY_NAME="Ubuntu 20.04.2 LTS"
+
+$ # run the same command, but now inside of a container
+$ srun --container-image=centos grep PRETTY /etc/os-release
+PRETTY_NAME="CentOS Linux 8"
+
+$ # mount a file from the host and run the command on it, from inside the container
+$ srun --container-image=centos --container-mounts=/etc/os-release:/host/os-release grep PRETTY /host/os-release
+PRETTY_NAME="Ubuntu 20.04.2 LTS"
+
+sbatch
+
+$ # execute the sbatch script inside a container image
+$ sbatch --wait -o slurm.out <<EOF
+#!/bin/bash
+#SBATCH --container-image nvcr.io\#nvidia/pytorch:21.12-py3
+
+python -c 'import torch ; print(torch.__version__)'
+EOF
+
+$ cat slurm.out
+pyxis: importing docker image: nvcr.io#nvidia/pytorch:21.12-py3
+1.11.0a0+b6df043
+
+As # is the character used to start a SBATCH comment, this character needs to be escaped when also used in --container-image as a separator between the registry and the image name.
+
+```
 
 Resolução de Problemas Comuns:
 
     srun: error: Unable to load plugin for task/cgroup ou srun: error: slurm_spank_init: Pyxis plugin could not be loaded:
         Causa: O Pyxis não está instalado ou não está configurado corretamente no Slurm.
-        Solução: Entre em contato com o administrador do seu cluster para verificar a instalação do Pyxis e a configuração do plugstack.conf.
+        Solução: Entre em contato com o administrador para verificar a instalação do Pyxis e a configuração do plugstack.conf.
 
     enroot: error: mkdir: cannot create directory ... Permission denied (ao usar srun):
         Causa: Isso é menos provável de acontecer com srun, pois o Pyxis deve gerenciar as permissões. No entanto, se acontecer, pode indicar um problema com as permissões dos diretórios de cache/runtime do Enroot nos nós de computação ou uma configuração incorreta do Pyxis em relação ao remapeamento de IDs de usuário.
