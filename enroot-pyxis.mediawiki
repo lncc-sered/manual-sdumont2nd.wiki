@@ -180,6 +180,13 @@ UBUNTU_CODENAME=jammy
 ```
 *Saída Esperada para cat /etc/os-release: Informações do sistema operacional do contêiner, que devem incluir NAME="Ubuntu" e VERSION="22.04.X LTS".
 
+No comando acima nos utilizamos a imagem "ubuntu+22.04.sqsh", que foi baixada do reposítorio "docker://ubuntu:22.04". <br />
+O Pyxis torna este processo ainda mais fácil, já que é possível realizar o mesmo comando utilizando diretamente o reposítorio da imagem acima. Sem a necessidade de realizar duas etapas, baixar o arquivo .sqsh e depois executa-lo. Como no exemplo abaixo:
+
+```
+# Comando abaixo elimina a etapa de execução do "enroot import"
+srun --gpus=2 --container-image=docker://ubuntu:22.04 cat /etc/os-release
+```
 *Em termos de validação essa etapas confirmam que:
 **    O Slurm agendou o job.
 **    O Pyxis interceptou a chamada srun.
@@ -274,7 +281,11 @@ Fri Jun 13 09:27:42 2025
 
 ```
 
-
+Ou elimine a etapa de execução do "enroot import" como no exemplo abaixo:
+```
+srun --gpus=2 --container-image=docker://nvcr.io/nvidia/cuda:12.0.0-base-ubuntu22.04 nvidia-smi
+```
+O comando terá o mesmo efeito dos passo anteriores, porem com a simplicidade de apenas um comando. 
 
 Isso confirma que o Pyxis (via Slurm) está habilitando o acesso correto às GPUs e aos drivers NVIDIA de dentro do seu contêiner Enroot.
 
@@ -341,6 +352,7 @@ O Pyxis age como um orquestrador inteligente e automatizado. Ele abstrai toda a 
 
 Ele permite que usuários se concentrem em suas cargas de trabalho e algoritmos, em vez de se perderem nos detalhes de baixo nível da infraestrutura de contêineres e GPUs, tornando o cluster muito mais amigável e eficiente para a pesquisa. Sem o Pyxis, a sobrecarga de gerenciamento de contêineres seria um grande obstáculo para a produtividade em HPC.
 
+Esperamos que o detalhamento de cada aplicações auxilie na compreenção do usuário como a simplicidade do pyxis é a solução de um emaranhado complexo de conceitos e comandos a serem executados. Facilitando o de containers e eluciando como as coisas realmente são executadas. 
 
 ==📚 Documentação Adicional==
 
