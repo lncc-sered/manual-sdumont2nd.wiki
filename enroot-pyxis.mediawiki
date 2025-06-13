@@ -427,19 +427,19 @@ As # is the character used to start a SBATCH comment, this character needs to be
 
 Resolução de Problemas Comuns:
 
-    srun: error: Unable to load plugin for task/cgroup ou srun: error: slurm_spank_init: Pyxis plugin could not be loaded:
-        Causa: O Pyxis não está instalado ou não está configurado corretamente no Slurm.
-        Solução: Entre em contato com o administrador para verificar a instalação do Pyxis e a configuração do plugstack.conf.
+*srun: error: Unable to load plugin for task/cgroup ou srun: error: slurm_spank_init: Pyxis plugin could not be loaded:
+*Causa: O Pyxis não está instalado ou não está configurado corretamente no Slurm.
+*Solução: Entre em contato com o administrador para verificar a instalação do Pyxis e a configuração do plugstack.conf.
 
-    enroot: error: mkdir: cannot create directory ... Permission denied (ao usar srun):
-        Causa: Isso é menos provável de acontecer com srun, pois o Pyxis deve gerenciar as permissões. No entanto, se acontecer, pode indicar um problema com as permissões dos diretórios de cache/runtime do Enroot nos nós de computação ou uma configuração incorreta do Pyxis em relação ao remapeamento de IDs de usuário.
-        Solução: Verifique as permissões dos diretórios Enroot nos nós de computação (admin do cluster).
+*enroot: error: mkdir: cannot create directory ... Permission denied (ao usar srun):
+*Causa: Isso é menos provável de acontecer com srun, pois o Pyxis deve gerenciar as permissões. No entanto, se acontecer, pode indicar um problema com as permissões dos diretórios de cache/runtime do Enroot nos nós de computação ou uma configuração incorreta do Pyxis em relação ao remapeamento de IDs de usuário.
+*Solução: Verifique as permissões dos diretórios Enroot nos nós de computação (admin do cluster).
 
-    srun: error: Slurm job_id invalid ou job falha sem saída clara:
-        Causa: Problemas gerais de agendamento do Slurm ou com a imagem do contêiner.
-        Solução: Verifique os logs do Slurm (sacct -j <job_id>, squeue) e os logs do job (slurm-<job_id>.out). Certifique-se de que o nome da imagem em --container-image está correto e que o arquivo .sqsh realmente existe no cache do Enroot e é acessível nos nós de computação.
+*srun: error: Slurm job_id invalid ou job falha sem saída clara:
+*Causa: Problemas gerais de agendamento do Slurm ou com a imagem do contêiner.
+*Solução: Verifique os logs do Slurm (sacct -j <job_id>, squeue) e os logs do job (slurm-<job_id>.out). Certifique-se de que o nome da imagem em --container-image está correto e que o arquivo .sqsh realmente existe no cache do Enroot e é acessível nos nós de computação.
 
-    nvidia-smi: command not found (dentro do contêiner CUDA):
-        Causa: A imagem CUDA pode não ter o nvidia-smi no PATH padrão, ou a integração com a GPU não está funcionando.
-        Solução: Verifique se a imagem CUDA está correta. Se o nvidia-smi não estiver no PATH, tente o caminho completo dentro do contêiner (e.g., /usr/bin/nvidia-smi).
+*nvidia-smi: command not found (dentro do contêiner CUDA):
+*Causa: A imagem CUDA pode não ter o nvidia-smi no PATH padrão, ou a integração com a GPU não está funcionando.
+*Solução: Verifique se a imagem CUDA está correta. Se o nvidia-smi não estiver no PATH, tente o caminho completo dentro do contêiner (e.g., /usr/bin/nvidia-smi).
 
