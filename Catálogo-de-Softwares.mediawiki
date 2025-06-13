@@ -19,6 +19,10 @@ Versão: 1.0
 |GPU H100 e GPU GH200
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/CP2K Exemplos]
 |-
+|Enroot + Pyxis
+|Todas as arquiteturas
+|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/enroot+pyxis Exemplos]
+|-
 |GROMACS
 |GPU H100, GPU GH200 e APU MI300A
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/GROMACS Exemplo]
@@ -58,10 +62,6 @@ Versão: 1.0
 |TENSORFLOW
 |GPU H100 e GPU GH200
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/TensorFlow Exemplos]
-|-
-|Enroot + Pyxis
-|Todas as arquiteturas
-|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/enroot+pyxis Exemplos]
 |-
 |}
 
