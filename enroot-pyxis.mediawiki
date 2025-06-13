@@ -186,5 +186,5 @@ UBUNTU_CODENAME=jammy
 **    O Pyxis instruiu o Enroot a lançar o contêiner usando a imagem especificada.
 **    O comando (hostname ou cat /etc/os-release) foi executado com sucesso dentro do ambiente isolado do contêiner
 
-== ✅ Passo 4: Testar a Integração da GPU (Opcional, se o Cluster Possui GPUs NVIDIA) ==  
+=== ✅ Passo 4: Testar a Integração da GPU (Opcional, se o Cluster Possui GPUs NVIDIA) ===
 
