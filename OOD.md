@@ -30,26 +30,41 @@ Referências:<br />
 Tenha em mente que será necessário previamente ter um usuário cadastrado no supercomputador Sdumont2nd, Para acessar o portal Open On Demand. 
 
 Inicialmente em seu navegador como Chrome, Firefox, Safari, etc. Acesse o link -> [Portal de login do ODD no Sdumont2nd](https://ondemand-auth.sdumont2nd.lncc.br)<br />
-Você será direcionado para o a área de login do usuário como mostrado na figura abaixo:
+Você será direcionado para o a área de login do usuário como mostrado na figura 1:
 
-![image](https://github.com/user-attachments/assets/a786e03f-b6ee-426a-9b2c-549245c1b495)
-
+![image](https://github.com/user-attachments/assets/a786e03f-b6ee-426a-9b2c-549245c1b495) <br />
+Figura 1 - Portal de Login de Usuário Sdumont2nd
+<br />
+<br />
 Informe os campos "UserName" com seu nome de usuário previamente cadastrado no Sdumont2nd. <br />
 Em seguida digite sua senha no campo "Password" e clique em "Sign in"
 
-Caso a autenticação seja bem sucedida você será direcionado para o portal efetivo do OOD. Como mostrado na figura 2 (Layout do portal)
+Caso a autenticação seja bem sucedida, você será direcionado para o portal efetivo do OOD. Como mostrado na figura 2 (Layout do portal)
 
 ## Compreendendo o layout base do OOD
-O layout base do OOD é dividido em 3 frames (quadros). Como observado na figura 2.  
-1. Frame superior; 
-- Em nosso caso, é visível na parte superior da pagina, em forma de uma barra longitudinal de cor cinza. Como mostrado na figura 3:<br />
+O layout base do OOD é dividido em 2 frames (quadros). Frames superior e Médio, como observado na figura 2.
+![image](https://github.com/user-attachments/assets/cd35dd21-4d7a-4bbb-9152-ea4cad014fd8)<br />
+Figura 2 - Layout Base do OOD.
+
+### 1. Barra de Menus; 
+- Em nosso caso, é visível na parte superior da pagina, em forma de uma barra de menus longitudinal de cor cinza. Como mostrado na figura 3:<br />
 ![image](https://github.com/user-attachments/assets/02d9d90a-dc06-4694-a1c2-fe5a43fb44b3)
 Figura 3 - Frame superior. Menu de aplicações. 
 
 Esses menus organizam as principais funções do Open OnDemand, tornando o uso do ambiente HPC mais acessível e intuitivo para usuários de diferentes níveis de experiência. Abaixo uma breve descrição de cada um dos menus da barra superior do Open OnDemand (OOD), listados da esquerda para a direita:
-1. Open OnDemand:  Este é o link para a página principal ou dashboard do portal. Clicando aqui, você retorna à tela inicial do Open OnDemand, onde pode acessar rapidamente as principais funcionalidades e informações do sistema
 
-2. Files (Arquivos):  Fornece uma interface para gerenciar seus arquivos armazenados no ambiente HPC. Você pode navegar, criar, editar, copiar, mover, enviar (upload) e baixar (download) arquivos diretamente pelo navegador, sem precisar usar comandos no terminal
+#### 1. Open OnDemand: Visível no menu -> ![image](https://github.com/user-attachments/assets/039476d2-5358-41ab-95ce-ce8404508e3a) <br />
+Este é o link para a página principal ou dashboard do portal. Clicando aqui, você retorna à tela inicial (Figura 2) do Open OnDemand, onde pode acessar rapidamente as principais funcionalidades e informações do sistema
+
+#### 2. Files (Arquivos): Visível no menu como no exemplo ao lado: ![image](https://github.com/user-attachments/assets/9e287446-03a7-4a72-abe4-f48c77ba04ce) <br />
+
+Fornece uma interface para gerenciar seus arquivos armazenados no ambiente HPC. Você pode navegar, criar, editar, copiar, mover, enviar (upload) e baixar (download) arquivos diretamente pelo navegador, sem precisar usar comandos no terminal. Ao clicar em ![image](https://github.com/user-attachments/assets/e55c33e9-3d88-4c97-8d07-580bc5c7187a) você é direcionado para a pasta de projeto do usuário como mostrado na figura 3 abaixo;
+
+![image](https://github.com/user-attachments/assets/46ba6364-a659-4bdf-91d9-f89629d4e800)
+Figura 3 - Menu Files. Acesso aos arquivos do usuário. É possível observar a existência de dois diretórios, "downloads" e "ondemand". O diretório ondemand é criado pelo próprio portal, e armazena informações importante o OOD e seu uso. Não apague essa pasta. 
+ 
+
+
 
 3. Jobs (Tarefas):  Aqui você pode submeter novos trabalhos (jobs) para serem processados no cluster, acompanhar o status dos jobs em execução, ver os resultados e cancelar tarefas se necessário. O Job Composer facilita a criação dos scripts de execução, tornando o processo mais intuitivo
 
@@ -66,7 +81,7 @@ Esses menus organizam as principais funções do Open OnDemand, tornando o uso d
 9. Log Out (Sair):  Permite encerrar sua sessão no Open OnDemand com segurança, desconectando sua conta do portal e protegendo seus dados.
 
 
-![image](https://github.com/user-attachments/assets/cd35dd21-4d7a-4bbb-9152-ea4cad014fd8)
+
 Figura 2: Layout base do OOD. Na parte superior 
 
 
