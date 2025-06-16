@@ -46,7 +46,7 @@ O layout base do OOD é dividido em 2 frames (quadros). Frames superior e Médio
 ![image](https://github.com/user-attachments/assets/cd35dd21-4d7a-4bbb-9152-ea4cad014fd8)<br />
 Figura 2 - Layout Base do OOD.
 
-### 1. Barra de Menus; 
+### Barra de Menus; 
 - Em nosso caso, é visível na parte superior da pagina, em forma de uma barra de menus longitudinal de cor cinza. Como mostrado na figura 3:<br />
 ![image](https://github.com/user-attachments/assets/02d9d90a-dc06-4694-a1c2-fe5a43fb44b3)
 Figura 3 - Frame superior. Menu de aplicações. 
@@ -58,15 +58,16 @@ Este é o link para a página principal ou dashboard do portal. Clicando aqui, v
 
 #### 2. Files (Arquivos): Visível no menu como no exemplo ao lado: ![image](https://github.com/user-attachments/assets/9e287446-03a7-4a72-abe4-f48c77ba04ce) <br />
 
-Fornece uma interface para gerenciar seus arquivos armazenados no ambiente HPC. Você pode navegar, criar, editar, copiar, mover, enviar (upload) e baixar (download) arquivos diretamente pelo navegador, sem precisar usar comandos no terminal. Ao clicar em ![image](https://github.com/user-attachments/assets/e55c33e9-3d88-4c97-8d07-580bc5c7187a) você é direcionado para a pasta de projeto do usuário como mostrado na figura 3 abaixo;
+Fornece uma interface para gerenciar seus arquivos armazenados no ambiente HPC. Você pode navegar, criar, editar, copiar, mover, enviar (upload) e baixar (download) arquivos diretamente pelo navegador, sem precisar usar comandos no terminal.<br />
+Ao clicar em ![image](https://github.com/user-attachments/assets/e55c33e9-3d88-4c97-8d07-580bc5c7187a) você é direcionado para a pasta de projeto do usuário como mostrado na figura 3 abaixo;
 
 ![image](https://github.com/user-attachments/assets/46ba6364-a659-4bdf-91d9-f89629d4e800)
 Figura 3 - Menu Files. Acesso aos arquivos do usuário. É possível observar a existência de dois diretórios, "downloads" e "ondemand". O diretório ondemand é criado pelo próprio portal, e armazena informações importante o OOD e seu uso. Não apague essa pasta. 
  
 
+#### 3. Jobs (Tarefas): Visível no menu como no exemplo ao lado -> ![image](https://github.com/user-attachments/assets/e8779e7e-5512-4ebd-a2da-dc30f116fadf) <br />
 
-
-3. Jobs (Tarefas):  Aqui você pode submeter novos trabalhos (jobs) para serem processados no cluster, acompanhar o status dos jobs em execução, ver os resultados e cancelar tarefas se necessário. O Job Composer facilita a criação dos scripts de execução, tornando o processo mais intuitivo
+Aqui você pode submeter novos trabalhos (jobs) para serem processados no cluster, acompanhar o status dos jobs em execução, ver os resultados e cancelar tarefas se necessário. O Job Composer facilita a criação dos scripts de execução, tornando o processo mais intuitivo
 
 4. Clusters:  Oferece acesso a terminais Linux via navegador, permitindo que você execute comandos diretamente no cluster, como se estivesse usando um terminal SSH tradicional, mas sem sair do ambiente web
 
