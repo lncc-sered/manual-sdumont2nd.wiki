@@ -114,11 +114,18 @@ Feito isso você pode clicar em um dos botões da tabela 2 para uma tomada de a�
 
 Para utilizar as aplicações gráficas disponíveis no Sdumont2nd. Navegue até a aba "Interactive Apps". Como no exemplo abaixo da figura 5.
 
-
 ![interative_rstudio](https://github.com/user-attachments/assets/51a7c150-d1cf-45a6-b0ff-49f5ba9ba74e)
 Figura 5 - Execução de aplicações gráficas no OOD. Destacado em vermelho o programa RStudio, que será utilizado em nosso exemplo. <br />
 
-
-
 Como exemplo vamos executar o programa RStudio através da sessão interativa do OOD. Clicando no programa RSTUDIO como mostrado na figura 5.
+
+
+Você será direcionado para o menu de seleção de recursos 
+![image](https://github.com/user-attachments/assets/e418bd61-d414-43b5-8044-04e9d4f262da)
+
+
+
+![image](https://github.com/user-attachments/assets/19afd579-0484-4671-bb98-42f7b3bdec53)
+
+
 
