@@ -53,6 +53,22 @@ Figura 3 - Frame superior. Menu de aplicações.
 
 Esses menus organizam as principais funções do Open OnDemand, tornando o uso do ambiente HPC mais acessível e intuitivo para usuários de diferentes níveis de experiência. Abaixo uma breve descrição de cada um dos menus da barra superior do Open OnDemand (OOD), listados da esquerda para a direita:
 
+
+| Menu                | Botão                            | Descrição |
+|---------------------|----------------------------------|-----------|
+| **Open OnDemand**   |![image](https://github.com/user-attachments/assets/039476d2-5358-41ab-95ce-ce8404508e3a) | Este é o link para a página principal ou dashboard do portal. Clicando aqui, você retorna à tela inicial do Open OnDemand, onde pode acessar rapidamente as principais funcionalidades e informações do sistema. |
+| **Files (Arquivos)** | ![files](https://github.com/user-attachments/assets/4fb67175-0429-43d4-a5d8-16bc32c5f6db) | Fornece uma interface para gerenciar seus arquivos armazenados no ambiente HPC. Você pode navegar, criar, editar, copiar, mover, enviar (upload) e baixar (download) arquivos diretamente pelo navegador, sem precisar usar comandos no terminal. |
+| 3  | **Jobs (Tarefas)**              | Aqui você pode submeter novos trabalhos (jobs) para serem processados no cluster, acompanhar o status dos jobs em execução, ver os resultados e cancelar tarefas se necessário. O Job Composer facilita a criação dos scripts de execução, tornando o processo mais intuitivo. |
+| 4  | **Clusters**                    | Oferece acesso a terminais Linux via navegador, permitindo que você execute comandos diretamente no cluster, como se estivesse usando um terminal SSH tradicional, mas sem sair do ambiente web. |
+| 5  | **Interactive Apps (Aplicativos Interativos)** | Permite iniciar e gerenciar aplicações gráficas e interativas que rodam no cluster, como Jupyter Notebook, RStudio, MATLAB, VS Code, entre outros. Você configura os recursos necessários (tempo, memória, CPUs) e lança a aplicação, que abre em uma nova aba do navegador. |
+| 6  | **My Interactive Sessions (Minhas Sessões Interativas)** | Mostra uma lista das sessões interativas que você iniciou, com informações sobre status, recursos alocados e tempo restante. A partir daqui, você pode conectar-se às sessões ativas, visualizar detalhes ou encerrar sessões que não precisa mais. |
+| 7  | **Help (Ajuda)**               | Fornece acesso a documentação, tutoriais, FAQs e suporte relacionados ao uso do Open OnDemand. É o local para tirar dúvidas e aprender mais sobre as funcionalidades da plataforma. |
+| 8  | **Logged in as [usuário]**     | Exibe o nome do usuário atualmente logado no sistema, confirmando a identidade da conta que está sendo usada para acessar o portal. |
+| 9  | **Log Out (Sair)**             | Permite encerrar sua sessão no Open OnDemand com segurança, desconectando sua conta do portal e protegendo seus dados. |
+
+
+
+
 #### 1. Open OnDemand: Visível no menu -> ![image](https://github.com/user-attachments/assets/039476d2-5358-41ab-95ce-ce8404508e3a) <br />
 Este é o link para a página principal ou dashboard do portal. Clicando aqui, você retorna à tela inicial (Figura 2) do Open OnDemand, onde pode acessar rapidamente as principais funcionalidades e informações do sistema
 
@@ -65,7 +81,7 @@ Ao clicar em ![image](https://github.com/user-attachments/assets/e55c33e9-3d88-4
 Figura 3 - Menu Files. Acesso aos arquivos do usuário. É possível observar a existência de dois diretórios, "downloads" e "ondemand". O diretório ondemand é criado pelo próprio portal, e armazena informações importante o OOD e seu uso. Não apague essa pasta. 
  
 
-#### 3. Jobs (Tarefas): Visível no menu como no exemplo ao lado -> ![image](https://github.com/user-attachments/assets/e8779e7e-5512-4ebd-a2da-dc30f116fadf) <br />
+#### 3. Jobs (Tarefas): Visível no menu como no exemplo ao lado ->![image](https://github.com/user-attachments/assets/e8779e7e-5512-4ebd-a2da-dc30f116fadf) <br />
 
 Aqui você pode submeter novos trabalhos (jobs) para serem processados no cluster, acompanhar o status dos jobs em execução, ver os resultados e cancelar tarefas se necessário. O Job Composer facilita a criação dos scripts de execução, tornando o processo mais intuitivo
 
