@@ -91,3 +91,10 @@ Tabela 2 - Função dos botões disponíveis na área de gestão de arquivos de 
 |![image](https://github.com/user-attachments/assets/811a1dcc-a3bc-4f20-8216-75d4eb63bfc3)|Copia ou move arquivos/pastas selecionados para outro local dentro do sistema de arquivos do cluster.|
 |![image](https://github.com/user-attachments/assets/e1f68431-2769-44e9-86fe-76a3bf16bc77)|Exclui arquivos ou pastas selecionadas permanentemente. Atenção: geralmente não há lixeira, a exclusão é definitiva.|
 
+Para realizar modificações em arquivos existentes como mover, copiar, colar ou deletar. Observe a caixa de marcação ao lado de cada arquivo ou diretório. Você deve marcar o arquivo que deseja realizar alguma das ações anteriormente descitas, Como no exemplo da Figura 4 abaixo:
+
+
+![delete_file](https://github.com/user-attachments/assets/0bfb7cb9-c56b-494f-b93a-ad9519dada07)
+Figura 4 -  Marcação de arquivos ou diretórios para tomada de ações.
+
+Feito isso você pode clicar em um dos botões da tabela 2 para uma tomada de ação. Por exemplo, para apagar o diretório download, bastaria clicar em ![image](https://github.com/user-attachments/assets/e1f68431-2769-44e9-86fe-76a3bf16bc77) .
