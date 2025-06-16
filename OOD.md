@@ -120,10 +120,16 @@ Figura 5 - Execução de aplicações gráficas no OOD. Destacado em vermelho o 
 Como exemplo vamos executar o programa RStudio através da sessão interativa do OOD. Clicando no programa RSTUDIO como mostrado na figura 5.
 
 
-Você será direcionado para o menu de seleção de recursos 
+Você será direcionado para o menu de seleção de recursos. Como exemplificado na figura 6:<br />
+
 ![image](https://github.com/user-attachments/assets/e418bd61-d414-43b5-8044-04e9d4f262da)
+Figura 6 - Seleção de recursos para execução do RStudio Server. 
 
+Escolha suas preferências de execução nos 7 menus observados na Figura 7 e descritos abaixo:
 
+1. RStudio Instace: Primeiro escolha a versão do R-Base que será executado no RStudio. Atualmente temos as versões 4.2.2 e 4.1.2 da R-Base. 
+2. Accont : Sua conta associada ao gerenciador de filas SLURM do Sdumont2nd. Ao executar uma aplicação gráfica como o RStudio Server, você está na verdade alocando recursos na fila do SLURM e talvez precise esperar que os recursos desejados sejam liberados para o seu uso. Seja paciente. Marque a caixa de dialogo "I would like to receive an email when the session starts" localizada acima do botão "Launch" ao final da pagina para receber alertas por e-mail sobre quando seu processo estiver disponível para uso. 
+3. Partition: Partições do Cluster Sdumond2nd, nomeadas e gerenciadas no SLURM. Escolhas a partição com base na composição de hardware que deseja utilizar. Dependendo da tarefa que desejar pose ser necessário, o uso de GPUs, CPUs ARM entre outras caracteristicas. Consulte a lista de nós computacionais do Sdumond2nd no link -> xxx
 
 ![image](https://github.com/user-attachments/assets/19afd579-0484-4671-bb98-42f7b3bdec53)
 
