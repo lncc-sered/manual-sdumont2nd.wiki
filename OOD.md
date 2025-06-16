@@ -57,50 +57,19 @@ Esses menus organizam as principais funções do Open OnDemand, tornando o uso d
 | Menu                | Botão                            | Descrição |
 |---------------------|----------------------------------|-----------|
 | **Open OnDemand**   |![image](https://github.com/user-attachments/assets/039476d2-5358-41ab-95ce-ce8404508e3a) | Este é o link para a página principal ou dashboard do portal. Clicando aqui, você retorna à tela inicial do Open OnDemand, onde pode acessar rapidamente as principais funcionalidades e informações do sistema. |
-| **Files (Arquivos)** | ![files](https://github.com/user-attachments/assets/4fb67175-0429-43d4-a5d8-16bc32c5f6db) | Fornece uma interface para gerenciar seus arquivos armazenados no ambiente HPC. Você pode navegar, criar, editar, copiar, mover, enviar (upload) e baixar (download) arquivos diretamente pelo navegador, sem precisar usar comandos no terminal. |
-| **Jobs (Tarefas)** | ![jobs](https://github.com/user-attachments/assets/9ffedf07-f07b-4b01-9595-4d9ada61123b) | Aqui você pode submeter novos trabalhos (jobs) para serem processados no cluster, acompanhar o status dos jobs em execução, ver os resultados e cancelar tarefas se necessário. O Job Composer facilita a criação dos scripts de execução, tornando o processo mais intuitivo. |
-| **Clusters** | ![Clusters](https://github.com/user-attachments/assets/850a3dae-8515-4a09-b9c3-d05161772490) | Oferece acesso a terminais Linux via navegador, permitindo que você execute comandos diretamente no cluster, como se estivesse usando um terminal SSH tradicional, mas sem sair do ambiente web. |
-| **Interactive Apps (Aplicativos Interativos)** | ![interactive_apps](https://github.com/user-attachments/assets/354ded23-612b-422c-81c1-385a63d703ca) | Permite iniciar e gerenciar aplicações gráficas e interativas que rodam no cluster, como Jupyter Notebook, RStudio, MATLAB, VS Code, entre outros. Você configura os recursos necessários (tempo, memória, CPUs) e lança a aplicação, que abre em uma nova aba do navegador. |
-| **My Interactive Sessions (Minhas Sessões Interativas)** | ![image](https://github.com/user-attachments/assets/e926321b-8fa6-4678-87fe-4a02b1c83652)
- | Mostra uma lista das sessões interativas que você iniciou, com informações sobre status, recursos alocados e tempo restante. A partir daqui, você pode conectar-se às sessões ativas, visualizar detalhes ou encerrar sessões que não precisa mais. |
-| **Help (Ajuda)** | ![image](https://github.com/user-attachments/assets/91b89a40-7511-406c-8eb8-8d302a9a48b6) | Fornece acesso a documentação, tutoriais, FAQs e suporte relacionados ao uso do Open OnDemand. É o local para tirar dúvidas e aprender mais sobre as funcionalidades da plataforma. |
-| **Logged in as [usuário]** | ![image](https://github.com/user-attachments/assets/a9725994-dd73-4151-bdea-310d7482974f) | Exibe o nome do usuário atualmente logado no sistema, confirmando a identidade da conta que está sendo usada para acessar o portal. |
-| **Log Out (Sair)** | ![image](https://github.com/user-attachments/assets/52e11acc-3b87-4b19-8521-7634494f8306) | Permite encerrar sua sessão no Open OnDemand com segurança, desconectando sua conta do portal e protegendo seus dados. |
+| **Files (Arquivos)** |![files](https://github.com/user-attachments/assets/4fb67175-0429-43d4-a5d8-16bc32c5f6db)| Fornece uma interface para gerenciar seus arquivos armazenados no ambiente HPC. Você pode navegar, criar, editar, copiar, mover, enviar (upload) e baixar (download) arquivos diretamente pelo navegador, sem precisar usar comandos no terminal. |
+| **Jobs (Tarefas)** |![jobs](https://github.com/user-attachments/assets/9ffedf07-f07b-4b01-9595-4d9ada61123b)| Aqui você pode submeter novos trabalhos (jobs) para serem processados no cluster, acompanhar o status dos jobs em execução, ver os resultados e cancelar tarefas se necessário. O Job Composer facilita a criação dos scripts de execução, tornando o processo mais intuitivo. |
+| **Clusters** |![Clusters](https://github.com/user-attachments/assets/850a3dae-8515-4a09-b9c3-d05161772490)| Oferece acesso a terminais Linux via navegador, permitindo que você execute comandos diretamente no cluster, como se estivesse usando um terminal SSH tradicional, mas sem sair do ambiente web.|
+| **Interactive Apps (Aplicativos Interativos)** |![interactive_apps](https://github.com/user-attachments/assets/354ded23-612b-422c-81c1-385a63d703ca)|Permite iniciar e gerenciar aplicações gráficas e interativas que rodam no cluster, como Jupyter Notebook, RStudio, MATLAB, VS Code, entre outros. Você configura os recursos necessários (tempo, memória, CPUs) e lança a aplicação, que abre em uma nova aba do navegador. |
+| **My Interactive Sessions (Minhas Sessões Interativas)** |![image](https://github.com/user-attachments/assets/e926321b-8fa6-4678-87fe-4a02b1c83652)| Mostra uma lista das sessões interativas que você iniciou, com informações sobre status, recursos alocados e tempo restante. A partir daqui, você pode conectar-se às sessões ativas, visualizar detalhes ou encerrar sessões que não precisa mais.|
+| **Help (Ajuda)** |![image](https://github.com/user-attachments/assets/91b89a40-7511-406c-8eb8-8d302a9a48b6)| Fornece acesso a documentação, tutoriais, FAQs e suporte relacionados ao uso do Open OnDemand. É o local para tirar dúvidas e aprender mais sobre as funcionalidades da plataforma. |
+| **Logged in as [usuário]** |![image](https://github.com/user-attachments/assets/a9725994-dd73-4151-bdea-310d7482974f)| Exibe o nome do usuário atualmente logado no sistema, confirmando a identidade da conta que está sendo usada para acessar o portal. |
+| **Log Out (Sair)** |![image](https://github.com/user-attachments/assets/52e11acc-3b87-4b19-8521-7634494f8306)| Permite encerrar sua sessão no Open OnDemand com segurança, desconectando sua conta do portal e protegendo seus dados. |
 
 
 
 
-#### 1. Open OnDemand: Visível no menu -> ![image](https://github.com/user-attachments/assets/039476d2-5358-41ab-95ce-ce8404508e3a) <br />
-Este é o link para a página principal ou dashboard do portal. Clicando aqui, você retorna à tela inicial (Figura 2) do Open OnDemand, onde pode acessar rapidamente as principais funcionalidades e informações do sistema
-
-#### 2. Files (Arquivos): Visível no menu como no exemplo ao lado: ![image](https://github.com/user-attachments/assets/9e287446-03a7-4a72-abe4-f48c77ba04ce) <br />
-
-Fornece uma interface para gerenciar seus arquivos armazenados no ambiente HPC. Você pode navegar, criar, editar, copiar, mover, enviar (upload) e baixar (download) arquivos diretamente pelo navegador, sem precisar usar comandos no terminal.<br />
-Ao clicar em ![image](https://github.com/user-attachments/assets/e55c33e9-3d88-4c97-8d07-580bc5c7187a) você é direcionado para a pasta de projeto do usuário como mostrado na figura 3 abaixo;
-
-![image](https://github.com/user-attachments/assets/46ba6364-a659-4bdf-91d9-f89629d4e800)
-Figura 3 - Menu Files. Acesso aos arquivos do usuário. É possível observar a existência de dois diretórios, "downloads" e "ondemand". O diretório ondemand é criado pelo próprio portal, e armazena informações importante o OOD e seu uso. Não apague essa pasta. 
  
-
-#### 3. Jobs (Tarefas): Visível no menu como no exemplo ao lado ->![image](https://github.com/user-attachments/assets/e8779e7e-5512-4ebd-a2da-dc30f116fadf) <br />
-
-Aqui você pode submeter novos trabalhos (jobs) para serem processados no cluster, acompanhar o status dos jobs em execução, ver os resultados e cancelar tarefas se necessário. O Job Composer facilita a criação dos scripts de execução, tornando o processo mais intuitivo
-
-4. Clusters:  Oferece acesso a terminais Linux via navegador, permitindo que você execute comandos diretamente no cluster, como se estivesse usando um terminal SSH tradicional, mas sem sair do ambiente web
-
-5. Interactive Apps (Aplicativos Interativos):  Permite iniciar e gerenciar aplicações gráficas e interativas que rodam no cluster, como Jupyter Notebook, RStudio, MATLAB, VS Code, entre outros. Você configura os recursos necessários (tempo, memória, CPUs) e lança a aplicação, que abre em uma nova aba do navegador
-
-6. My Interactive Sessions (Minhas Sessões Interativas):  Mostra uma lista das sessões interativas que você iniciou, com informações sobre status, recursos alocados e tempo restante. A partir daqui, você pode conectar-se às sessões ativas, visualizar detalhes ou encerrar sessões que não precisa mais
-
-7. Help (Ajuda):  Fornece acesso a documentação, tutoriais, FAQs e suporte relacionados ao uso do Open OnDemand. É o local para tirar dúvidas e aprender mais sobre as funcionalidades da plataforma
-
-8. Logged in as [usuário]:  Exibe o nome do usuário atualmente logado no sistema, confirmando a identidade da conta que está sendo usada para acessar o portal
-
-9. Log Out (Sair):  Permite encerrar sua sessão no Open OnDemand com segurança, desconectando sua conta do portal e protegendo seus dados.
-
-
-
-Figura 2: Layout base do OOD. Na parte superior 
 
 
 
