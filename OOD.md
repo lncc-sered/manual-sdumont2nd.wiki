@@ -51,7 +51,7 @@ Figura 2 - Layout Base do OOD.
 ![image](https://github.com/user-attachments/assets/02d9d90a-dc06-4694-a1c2-fe5a43fb44b3)
 Figura 3 - Frame superior. Menu de aplicações. 
 
-Esses menus organizam as principais funções do Open OnDemand, tornando o uso do ambiente HPC mais acessível e intuitivo para usuários de diferentes níveis de experiência. Abaixo uma breve descrição de cada um dos menus da barra superior do Open OnDemand (OOD), listados da esquerda para a direita:
+Esses menus organizam as principais funções do Open OnDemand, tornando o uso do ambiente HPC mais acessível e intuitivo para usuários de diferentes níveis de experiência. Abaixo na Tabela 1, uma breve descrição de cada um dos menus da barra superior do Open OnDemand (OOD), listados da esquerda para a direita:
 
 
 | Menu                | Botão                            | Descrição |
@@ -60,19 +60,34 @@ Esses menus organizam as principais funções do Open OnDemand, tornando o uso d
 | **Files (Arquivos)** |![files](https://github.com/user-attachments/assets/4fb67175-0429-43d4-a5d8-16bc32c5f6db)| Fornece uma interface para gerenciar seus arquivos armazenados no ambiente HPC. Você pode navegar, criar, editar, copiar, mover, enviar (upload) e baixar (download) arquivos diretamente pelo navegador, sem precisar usar comandos no terminal. |
 | **Jobs (Tarefas)** |![jobs](https://github.com/user-attachments/assets/9ffedf07-f07b-4b01-9595-4d9ada61123b)| Aqui você pode submeter novos trabalhos (jobs) para serem processados no cluster, acompanhar o status dos jobs em execução, ver os resultados e cancelar tarefas se necessário. O Job Composer facilita a criação dos scripts de execução, tornando o processo mais intuitivo. |
 | **Clusters** |![Clusters](https://github.com/user-attachments/assets/850a3dae-8515-4a09-b9c3-d05161772490)| Oferece acesso a terminais Linux via navegador, permitindo que você execute comandos diretamente no cluster, como se estivesse usando um terminal SSH tradicional, mas sem sair do ambiente web.|
-| **Interactive Apps (Aplicativos Interativos)** |![interactive_apps](https://github.com/user-attachments/assets/354ded23-612b-422c-81c1-385a63d703ca)|Permite iniciar e gerenciar aplicações gráficas e interativas que rodam no cluster, como Jupyter Notebook, RStudio, MATLAB, VS Code, entre outros. Você configura os recursos necessários (tempo, memória, CPUs) e lança a aplicação, que abre em uma nova aba do navegador. |
+| **Interactive Apps (Aplicativos Interativos)** |![interactive_apps](https://github.com/user-attachments/assets/354ded23-612b-422c-81c1-385a63d703ca)|Permite iniciar e gerenciar aplicações gráficas e interativas que rodam no cluster, como Jupyter Notebook, RStudio, MATLAB, VS Code, entre outros. Você configura os recursos necessários (tempo, memória, CPUs) e lança a aplicação, que abre em uma nova aba do navegador.|
 | **My Interactive Sessions (Minhas Sessões Interativas)** |![image](https://github.com/user-attachments/assets/e926321b-8fa6-4678-87fe-4a02b1c83652)| Mostra uma lista das sessões interativas que você iniciou, com informações sobre status, recursos alocados e tempo restante. A partir daqui, você pode conectar-se às sessões ativas, visualizar detalhes ou encerrar sessões que não precisa mais.|
 | **Help (Ajuda)** |![image](https://github.com/user-attachments/assets/91b89a40-7511-406c-8eb8-8d302a9a48b6)| Fornece acesso a documentação, tutoriais, FAQs e suporte relacionados ao uso do Open OnDemand. É o local para tirar dúvidas e aprender mais sobre as funcionalidades da plataforma. |
 | **Logged in as [usuário]** |![image](https://github.com/user-attachments/assets/a9725994-dd73-4151-bdea-310d7482974f)| Exibe o nome do usuário atualmente logado no sistema, confirmando a identidade da conta que está sendo usada para acessar o portal. |
 | **Log Out (Sair)** |![image](https://github.com/user-attachments/assets/52e11acc-3b87-4b19-8521-7634494f8306)| Permite encerrar sua sessão no Open OnDemand com segurança, desconectando sua conta do portal e protegendo seus dados. |
 
 
+### Gerenciando arquivos no OOD
 
+Como mostrado na Tabela 1 o menu "Files" irá revelar o botão ![image](https://github.com/user-attachments/assets/bcb25f17-acd7-45dd-a506-5ea1ce90fb4f). <br />
+Ao clicar, você será direcionado para o seu diretório _"HOME"_ , utilizando o gerenciador de arquivos por uma "Interface Gráfica do Usuário", como mostrado na Figura 3 abaixo:
 
- 
+![image](https://github.com/user-attachments/assets/7246b753-59a8-4ac3-a585-37a8994c37ac)
+Figura 3 - Menu File, Sub menu Home Directory. 
 
+Observe que neste exemplo existem dois diretórios. O primeiro "downloads" e autoria do usuário. O segundo "ondemand" é gerado pelo próprio OOD. Ele contém informações valiosas para o OOD funcionar. Não apague ou altere este diretório ou arquivos internos a não ser que saiba exatamente o que está fazendo. 
 
+Ainda no sub menu _"Home Directory"_. No frame central, é possível observar uma série de botões com funcionalidades específicas, descritas na tabela 2:
 
-
-
+Tabela 2 - Função dos botões disponíveis na área de gestão de arquivos de Usuário
+| Ícone                                                                                   |                                     scrição |
+|-----------------------------------------------------------------------------------------|---------------------------------------------|
+|![image](https://github.com/user-attachments/assets/2dbee02e-fcf6-4d26-8400-6b9824d7f7aa)|Abre um terminal na pasta atual, permitindo executar comandos diretamente no cluster, como se estivesse usando um terminal SSH.|
+|![image](https://github.com/user-attachments/assets/6ac7577e-75f2-4941-b63f-be5797ba5fdb)|Atualiza o conteúdo da pasta atual, útil para visualizar arquivos recém-criados ou modificados.| 
+|![image](https://github.com/user-attachments/assets/162e0787-eaaa-4798-822c-cde87df56995)|Cria um novo arquivo na pasta atual. Você escolhe o nome e pode editar o conteúdo diretamente no navegador.|
+|![image](https://github.com/user-attachments/assets/5c5b0d91-4556-4f06-bb15-faba0c6a8eec)|Cria uma nova pasta (diretório) dentro da pasta atual.|
+|![image](https://github.com/user-attachments/assets/2b8ed67d-5ef3-4b1b-8f65-47a16b890a72)|Envia (faz upload de) arquivos do seu computador local para o sistema de arquivos do cluster, na pasta atual.|
+|![image](https://github.com/user-attachments/assets/fd0ec8b7-f3bd-4ab6-a605-b17b84b5232d)|Baixa (faz download de) arquivos selecionados do ambiente do cluster para o seu computador local.|
+|![image](https://github.com/user-attachments/assets/811a1dcc-a3bc-4f20-8216-75d4eb63bfc3)|Copia ou move arquivos/pastas selecionados para outro local dentro do sistema de arquivos do cluster.|
+|![image](https://github.com/user-attachments/assets/e1f68431-2769-44e9-86fe-76a3bf16bc77)|Exclui arquivos ou pastas selecionadas permanentemente. Atenção: geralmente não há lixeira, a exclusão é definitiva.|
 
