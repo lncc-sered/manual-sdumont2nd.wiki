@@ -45,7 +45,7 @@ Versão: 1.0
 |-
 |Open OnDemand
 |Todas as arquiteturas
-|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/OOD Exemplos]
+|[https://github.com/lncc-sered/manual-sdumont2nd/wiki/OOD EM CONSTRUÇÃO]
 |-
 |ORCA
 | CPU e ARM
