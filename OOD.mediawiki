@@ -28,7 +28,13 @@ Referências:<br />
 [https://onlinelibrary.wiley.com/doi/10.1002/cpe.6114 Open OnDemand: State of the platform, project, and the future]<br />
 [https://joss.theoj.org/papers/10.21105/joss.00622 Open OnDemand: A web-based client portal for HPC centers]
 
-==Como usar o Open OnDemand ==
+==Como usar o Open OnDemand - OOD ==
+Tenha em mente que será necessário previamente ter um usuário cadastrado no supercomputador Sdumont2nd, Para acessar o portal Open On Demand. 
+
+Inicialmente em seu navegador 0Chrome, Firefox, Safari, etc. Acesse o link -> [https://ondemand-auth.sdumont2nd.lncc.br Portal ODD no Sdumont2nd]
+Você será direcionado para o a área de login do usuário como mostrado na figura abaixo:
 
 
+![login](https://github.com/user-attachments/assets/469e2fd7-b779-47f8-868e-bb57fc449d36)
+![login](https://github.com/user-attachments/assets/469e2fd7-b779-47f8-868e-bb57fc449d36)
 
