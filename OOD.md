@@ -1,5 +1,15 @@
 # OPEN ONDEMAND
+## Índice
 
+- [Open OnDemand: A Sua Porta de Entrada para Supercomputadores](#open-ondemand-a-sua-porta-de-entrada-para-supercomputadores)
+  - [Introdução](#introdução)
+  - [Para que ele é usado?](#para-que-ele-é-usado)
+  - [Por que é importante?](#por-que-é-importante)
+- [Como usar o Open OnDemand - OOD](#como-usar-o-open-ondemand---ood)
+  - [Compreendendo o layout base do OOD](#compreendendo-o-layout-base-do-ood)
+  - [Frame superior ou Barra de Menus](#frame-superior-ou-barra-de-menus)
+  - [Gerenciando arquivos no OOD](#gerenciando-arquivos-no-ood)
+ 
 # =EM CONSTRUÇÃO=
 Página oficial e documentação do desenvolvedor no link → [Open OnDemand](https://openondemand.org/)
 
@@ -41,13 +51,14 @@ Em seguida digite sua senha no campo "Password" e clique em "Sign in"
 
 Caso a autenticação seja bem sucedida, você será direcionado para o portal efetivo do OOD. Como mostrado na figura 2 (Layout do portal)
 
-## Compreendendo o layout base do OOD
+### Compreendendo o layout base do OOD
 O layout base do OOD é dividido em 2 frames (quadros). Frames superior e Médio, como observado na figura 2.
-![image](https://github.com/user-attachments/assets/cd35dd21-4d7a-4bbb-9152-ea4cad014fd8)<br />
+
+![layout](https://github.com/user-attachments/assets/899a53a0-14d6-4ee9-ab6b-b9282b65213e) <br />
 Figura 2 - Layout Base do OOD.
 
-### Barra de Menus; 
-- Em nosso caso, é visível na parte superior da pagina, em forma de uma barra de menus longitudinal de cor cinza. Como mostrado na figura 3:<br />
+### Frame superior ou Barra de Menus; 
+- Em nosso caso, a Barra de Menus é visível na parte superior da pagina, em forma longitudinal de cor cinza. Como mostrado na figura 3:<br />
 ![image](https://github.com/user-attachments/assets/02d9d90a-dc06-4694-a1c2-fe5a43fb44b3)
 Figura 3 - Frame superior. Menu de aplicações. 
 
@@ -98,3 +109,16 @@ Para realizar modificações em arquivos existentes como mover, copiar, colar ou
 Figura 4 -  Marcação de arquivos ou diretórios para tomada de ações.
 
 Feito isso você pode clicar em um dos botões da tabela 2 para uma tomada de ação. Por exemplo, para apagar o diretório download, bastaria clicar em ![image](https://github.com/user-attachments/assets/e1f68431-2769-44e9-86fe-76a3bf16bc77) .
+
+### Usando aplicativos interativos no OOD
+
+Para utilizar as aplicações gráficas disponíveis no Sdumont2nd. Navegue até a aba "Interactive Apps". Como no exemplo abaixo da figura 5.
+
+
+![interative_rstudio](https://github.com/user-attachments/assets/51a7c150-d1cf-45a6-b0ff-49f5ba9ba74e)
+Figura 5 - Execução de aplicações gráficas no OOD. Destacado em vermelho o programa RStudio, que será utilizado em nosso exemplo. <br />
+
+
+
+Como exemplo vamos executar o programa RStudio através da sessão interativa do OOD. Clicando no programa RSTUDIO como mostrado na figura 5.
+
