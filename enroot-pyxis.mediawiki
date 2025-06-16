@@ -105,7 +105,9 @@ srun enroot version
 #Resultado do comando acima
 3.5.0
 ```
-O resultado acima mostra a versão 3.5.0, evidenciando que a instalação está funcionando corretamente. 
+O resultado acima mostra a versão 3.5.0, evidenciando que a instalação está funcionando corretamente.<br />
+
+<br />
 
 Exemplo B - Execução via script ".sbatch"
 
@@ -180,14 +182,14 @@ UBUNTU_CODENAME=jammy
 ```
 *Saída Esperada para cat /etc/os-release: Informações do sistema operacional do contêiner, que devem incluir NAME="Ubuntu" e VERSION="22.04.X LTS".
 
-No comando acima nos utilizamos a imagem "ubuntu+22.04.sqsh", que foi baixada do reposítorio "docker://ubuntu:22.04". <br />
+No comando acima nos utilizamos a imagem "ubuntu+22.04.sqsh", que foi baixada do repositório "docker://ubuntu:22.04". <br />
 O Pyxis torna este processo ainda mais fácil, já que é possível realizar o mesmo comando utilizando diretamente o reposítorio da imagem acima. Sem a necessidade de realizar duas etapas, baixar o arquivo .sqsh e depois executa-lo. Como no exemplo abaixo:
 
 ```
 # Comando abaixo elimina a etapa de execução do "enroot import"
 srun --gpus=2 --container-image=docker://ubuntu:22.04 cat /etc/os-release
 ```
-*Em termos de validação essa etapas confirmam que:
+*Em termos de validação essas etapas confirmam que:
 **    O Slurm agendou o job.
 **    O Pyxis interceptou a chamada srun.
 **    O Pyxis instruiu o Enroot a lançar o contêiner usando a imagem especificada.
@@ -253,7 +255,7 @@ srun --gpus=2 --container-image=nvidia+cuda+12.0.0-base-ubuntu22.04.sqsh nvidia-
 
 Saída Esperada: Você deve ver a saída completa do nvidia-smi, mostrando as informações da(s) GPU(s) (driver version, CUDA version, temperature, usage, etc.). Como no exemplo abaixo:
 ```
-[rafaelfs@sdumont2nd6 teste_enroot]$ nvidia-smi
+[rafael.soares@sdumont2nd6 teste_enroot]$ nvidia-smi
 Fri Jun 13 09:27:42 2025       
 +-----------------------------------------------------------------------------------------+
 | NVIDIA-SMI 560.35.03              Driver Version: 560.35.03      CUDA Version: 12.6     |
