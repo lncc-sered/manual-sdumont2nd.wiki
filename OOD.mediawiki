@@ -1,0 +1,18 @@
+=OPEN ONDEMAND=
+=EM CONSTRUÇÃO=
+==Open OnDemand: A Sua Porta de Entrada para Supercomputadores==
+===Introdução:===
+Open OnDemand é uma ferramenta que facilita o acesso a supercomputadores e ambientes de computação de alto desempenho (HPC) por meio de um portal web simples e intuitivo. Em vez de exigir que o usuário saiba usar comandos complicados ou instale programas específicos, o Open OnDemand permite que você utilize esses recursos avançados diretamente do navegador de internet (como o Chrome, Firefox, Safari, etc.), seja no computador, tablet ou até no celular.<br /> 
+
+
+====Para que ele é usado?====
+O Open OnDemand é usado principalmente por estudantes, pesquisadores e profissionais que precisam rodar programas pesados, analisar grandes volumes de dados ou realizar simulações científicas. Com ele, é possível:
+
+*Gerenciar arquivos: criar, mover, copiar, enviar e baixar arquivos entre o seu computador e o ambiente HPC, tudo através de uma interface parecida com a de pastas do seu sistema operacional;
+*Submeter e acompanhar tarefas (jobs): você pode enviar trabalhos para serem processados nos supercomputadores e acompanhar o andamento desses trabalhos de forma visual, sem precisar digitar comandos;
+*Usar aplicativos interativos: acessar ferramentas como Jupyter Notebook, MATLAB, RStudio e até mesmo uma área de trabalho gráfica, tudo rodando nos servidores potentes do HPC, mas visualizado no seu navegador;
+*Acessar terminal: se precisar, também é possível abrir um terminal para comandos avançados, mas sem sair do navegado.
+ 
+ 
+
+
