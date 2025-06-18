@@ -141,7 +141,7 @@ Tabela 3 - Descrição resumida da função de cada uma dos menus de seleção d
 | **Email notification**     | Se marcado, envia email quando a sessão estiver ativa para execução.                  |
 
 
-Após a escolha dos recursos clique no botão azul na parte inferior da tela. <br />
+Após a escolha dos recursos, clique no botão azul "Launch" na parte inferior da tela. <br />
 Mas o que realmente está sendo feito ao clicar no botão azul "Launch"? 
 
 1. Submissão do Job: Ao clicar em "Launch", o Open OnDemand envia uma requisição ao Slurm (gerenciador de filas) com os parâmetros selecionados (CPU, memória, GPU, tempo, etc.).
@@ -157,8 +157,20 @@ Mas o que realmente está sendo feito ao clicar no botão azul "Launch"?
 Em outras palavras. O processo é semelhante a submeter um script Slurm manualmente, mas o Open OnDemand automatiza a configuração e o acesso.
 
 
+Com os recursos do sistema reservados na fila do Slurm. Você verá uma que agora a pagina foi atualizada, informando o "status" da sua solicitação. Como mostrado na Figura 7 abaixo:
 ![image](https://github.com/user-attachments/assets/83b5ebf4-2f74-454d-9a48-f375d3cfb8d2)
+Figura 7 - Tela de "status" da requisição de recursos e reservada no gerenciador de filas Slurm. Para execução do programa exemplo Jupyter. 
 
+É possível observar 3 campos principais. 
+
+- Created at (Criando em): indicador do momento em que o recurso solicitado foi reservado e alocado no sistema de filas. 
+- Time Remaining (Tempo restante): Contabiliza por quanto tempo o usuário ainda pode usufruir dos recursos computacionais solicitados para a execução do programa selecionado. Em nosso exemplo o usuário ainda pode utilizar o Jupyter por 1 hora, assim que a sessão estiver ativa. 
+- Session ID (Identificados da Sessão): Um identificador único gerado para facilitar a rastreabilidade da sessão criada. Geralmente é utilizado para facilita a busca de informação sobre a sessão, como arquivos de log e afins. 
+
+Logo abaixo é possível observar também a mensagem "your session is currently starting... Please be patient as this process can take a few mintus" que em tradução livre significa "Sua sessão está começando... Por favor, seja paciente, pois esse processo pode levar alguns minutos". <br />
+Este tempo de espera irá depender do volume de ocupação dos recursos computacionais de Sdumont2nd. Então, seja paciente, este tempo de espera pode ser de segundos ou minutos. Para o processo de alerta, você pode atualizar a pagina web em seu navegador pressionando a tecla "F5".
+
+Assim que o recuso computacional no Sdumont2nd estiver disponível note que a tela de "status" será atualizada para o padrão mostrado na figura 8 abaixo. O Slurm irá executar sua tarefa e disponibilizar o link para acesso do Jupyter.
 
 ![image](https://github.com/user-attachments/assets/01c7bbff-3c02-4b6c-98e4-3a4b0f90253f)
 
