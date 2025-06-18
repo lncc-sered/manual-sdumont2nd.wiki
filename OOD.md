@@ -178,6 +178,68 @@ Figura 8 - Tela de "status" atualizada, mostrando que agora o Jupyter já está 
 Para poder acessar a interface gráfica o Jupyter clique no botão azul "Connect to Jupyter".  
 ![image](https://github.com/user-attachments/assets/d5abd62f-0bac-4d66-b9f4-38a3ea595bf7)
 
+Após isso, uma nova aba em seu navegador será aberta automaticamente. E você será direcionado para o portal do OOD que contem a interface do programa Jupyter. Como mostrado na Figura 9 abaixo:
+
+![image](https://github.com/user-attachments/assets/540f46f7-7fa4-4f0f-a6ac-5fa0ebefbe27)
+Figura 9 - _Layout_ do programa Jupyter gerenciado pelo OOD via WEB. 
+
+No caso do Jupyter será solicitado. que você escolha um kernel. Como mostrado na figura 10 abaixo:
+
+![image](https://github.com/user-attachments/assets/44a9d922-a1ba-41da-90f6-0a7e797fb293)
+
+
+Quando Usar Cada Opção?
+
+1. Python 3 (ipykernel): Padrão para notebooks Python.
+
+2. Julia/R: Se o notebook contiver código nessas linguagens.
+
+3. No Kernel: Para editar o notebook sem executar código (ex: documentação).
+
+4. Kernel de Outra Sessão: Se você já tem um kernel rodando (ex: um processo demorado) e quer reutilizá-lo.
+
+Observações:
+Se você selecionar um kernel incompatível com o código (ex: usar um kernel R em um notebook Python), os comandos não funcionarão.
+A opção "Preferred Kernel" depende das configurações do seu Jupyter ou do administrador do sistema.
+
+
+Em nosso exemplo vamos escolher o kernel "Python3 (ipykernel)"
+
+
+![image](https://github.com/user-attachments/assets/64c38b4d-17b1-4cb2-9e44-d1fb323c079c)
+
+
+<pre>
+import os
+import numpy as np
+import matplotlib
+import matplotlib.pyplot as plt
+
+# Configuração opcional para o cache (resolve o aviso)
+os.environ['MPLCONFIGDIR'] = '/tmp/matplotlib_cache'
+os.makedirs(os.environ['MPLCONFIGDIR'], exist_ok=True)
+
+# Verifica versões
+print("Versão do Numpy:", np.__version__)
+print("Versão do Matplotlib:", matplotlib.__version__)
+
+# Cria e plota um gráfico simples
+x = np.linspace(0, 10, 100)
+y = np.sin(x)
+
+plt.figure(figsize=(8, 4))
+plt.plot(x, y, label='sin(x)', color='blue')
+plt.title("Teste Funcionando!")
+plt.xlabel("X")
+plt.ylabel("Y")
+plt.legend()
+plt.grid(True)
+
+print("\nDiretório atual:", os.getcwd())
+plt.show()
+<pre/>
+
+![image](https://github.com/user-attachments/assets/b4871e51-d79b-4411-b8a7-6f6f8fff9b41)
 
 Escolha suas preferências de execução nos 7 menus observados na Figura 7 e descritos abaixo:
 
