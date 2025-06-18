@@ -141,9 +141,29 @@ Tabela 3 - Descrição resumida da função de cada uma dos menus de seleção d
 | **Email notification**     | Se marcado, envia email quando a sessão estiver ativa para execução.                  |
 
 
+Após a escolha dos recursos clique no botão azul na parte inferior da tela. <br />
+Mas o que realmente está sendo feito ao clicar no botão azul "Launch"? 
 
-![image](https://github.com/user-attachments/assets/e418bd61-d414-43b5-8044-04e9d4f262da)
-Figura 6 - Seleção de recursos para execução do RStudio Server. 
+1. Submissão do Job: Ao clicar em "Launch", o Open OnDemand envia uma requisição ao Slurm (gerenciador de filas) com os parâmetros selecionados (CPU, memória, GPU, tempo, etc.).
+
+2. Fila de Espera: O Slurm coloca o job na fila apropriada (baseada na partição, como lncc-h100) e aguarda até que os recursos solicitados estejam disponíveis.
+
+3. Alocação de Recursos: Quando os recursos são liberados, o Slurm aloca os núcleos de CPU, memória e GPUs solicitados para o job.
+
+4. Inicialização do Jupyter: O container do Jupyter é iniciado com os recursos alocados, e um link para acessar a interface é gerado.
+
+5. Notificação (opcional): Se ativado, um email é enviado confirmando que a sessão está pronta.
+
+Em outras palavras. O processo é semelhante a submeter um script Slurm manualmente, mas o Open OnDemand automatiza a configuração e o acesso.
+
+
+![image](https://github.com/user-attachments/assets/83b5ebf4-2f74-454d-9a48-f375d3cfb8d2)
+
+
+![image](https://github.com/user-attachments/assets/01c7bbff-3c02-4b6c-98e4-3a4b0f90253f)
+
+![image](https://github.com/user-attachments/assets/d5abd62f-0bac-4d66-b9f4-38a3ea595bf7)
+
 
 Escolha suas preferências de execução nos 7 menus observados na Figura 7 e descritos abaixo:
 
