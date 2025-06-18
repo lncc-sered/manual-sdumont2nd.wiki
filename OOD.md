@@ -112,15 +112,35 @@ Feito isso você pode clicar em um dos botões da tabela 2 para uma tomada de a�
 
 ### Usando aplicativos interativos no OOD
 
-Para utilizar as aplicações gráficas disponíveis no Sdumont2nd. Navegue até a aba "Interactive Apps". Como no exemplo abaixo da figura 5.
+Para utilizar as aplicações gráficas disponíveis no Sdumont2nd.<br />
+Navegue até a aba "Interactive Apps". Como no exemplo abaixo da figura 5, e escolha sua aplicação.
 
-![interative_rstudio](https://github.com/user-attachments/assets/51a7c150-d1cf-45a6-b0ff-49f5ba9ba74e)
-Figura 5 - Execução de aplicações gráficas no OOD. Destacado em vermelho o programa RStudio, que será utilizado em nosso exemplo. <br />
+![interative_jupyter](https://github.com/user-attachments/assets/f20c1123-760c-451e-b49a-93aefd9f3ad9)
 
-Como exemplo vamos executar o programa RStudio através da sessão interativa do OOD. Clicando no programa RSTUDIO como mostrado na figura 5.
+Figura 5 - Execução de aplicações gráficas no OOD. Destacado em vermelho o programa Jupyter, que será utilizado em nosso exemplo. <br />
 
 
 Você será direcionado para o menu de seleção de recursos. Como exemplificado na figura 6:<br />
+![image](https://github.com/user-attachments/assets/8b70960b-f5a6-4ddf-a9cb-533ca8a8423c)
+Figura 6 - Painel de seleção de recursos que será utilizado pelo programa Jupyter.
+
+Na Figura 6 é possível escolher entre 8 menus alguns parâmetros fundamentais para a execução do programa ou função escolhida. Para que haja o uso "racional" dos recursos do Sdumont2nd, tenha em mente o quanto de recursos você deseja utilizar. Entenda melhor o que cada um deste menus significa observando a table 3 abaixo:
+
+Tabela 3 - Descrição resumida da função de cada uma dos menus de seleção de recursos do Sdumond2nd no OOD.  
+
+| Campo/Opção                | Descrição                                                                 |
+|----------------------------|---------------------------------------------------------------------------|
+| **Jupyter Instance**       | Seleciona a imagem do container (ex: `jupyatos/20221227`) com o ambiente pré-configurado. |
+| **Jupyter Lab/Notebook**   | Escolhe entre Jupyter Lab (interface moderna) ou Notebook (interface clássica). |
+| **Account**                | Conta/projeto (`prjssi`) que será debitada pelos recursos utilizados.     |
+| **Partition**              | Partição do cluster onde o job rodará (ex: `lncc-h100` para GPUs NVIDIA H100). |
+| **Number of hours**        | Tempo máximo de execução (em horas). Após expirar, a sessão é encerrada.  |
+| **Number of CPU cores**    | Quantidade de núcleos de CPU alocados (aumenta capacidade de processamento). |
+| **Total Memory to allocate** | Memória RAM (em MB) reservada para a sessão (importante para datasets grandes). |
+| **Number of GPUs**         | Quantidade de GPUs solicitadas (0 = apenas CPU; >0 habilita aceleração GPU). |
+| **Email notification**     | Se marcado, envia email quando a sessão estiver ativa para execução.                  |
+
+
 
 ![image](https://github.com/user-attachments/assets/e418bd61-d414-43b5-8044-04e9d4f262da)
 Figura 6 - Seleção de recursos para execução do RStudio Server. 
