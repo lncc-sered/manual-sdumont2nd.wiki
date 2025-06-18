@@ -170,10 +170,12 @@ Figura 7 - Tela de "status" da requisição de recursos e reservada no gerenciad
 Logo abaixo é possível observar também a mensagem "your session is currently starting... Please be patient as this process can take a few mintus" que em tradução livre significa "Sua sessão está começando... Por favor, seja paciente, pois esse processo pode levar alguns minutos". <br />
 Este tempo de espera irá depender do volume de ocupação dos recursos computacionais de Sdumont2nd. Então, seja paciente, este tempo de espera pode ser de segundos ou minutos. Para o processo de alerta, você pode atualizar a pagina web em seu navegador pressionando a tecla "F5".
 
-Assim que o recuso computacional no Sdumont2nd estiver disponível note que a tela de "status" será atualizada para o padrão mostrado na figura 8 abaixo. O Slurm irá executar sua tarefa e disponibilizar o link para acesso do Jupyter.
-
+Assim que o recuso computacional no Sdumont2nd estiver disponível note que a tela de "status" será atualizada para o padrão mostrado na figura 8 abaixo. <br />
+O Slurm irá executar sua tarefa e disponibilizar o link para acesso do Jupyter. Perceba que no campo "Time Remaining" agora é observado 59min, indicando que o processo já está em curso. 
 ![image](https://github.com/user-attachments/assets/01c7bbff-3c02-4b6c-98e4-3a4b0f90253f)
+Figura 8 - Tela de "status" atualizada, mostrando que agora o Jupyter já está sendo executado utilizando os recursos solicitados.
 
+Para poder acessar a interface gráfica o Jupyter clique no botão azul "Connect to Jupyter".  
 ![image](https://github.com/user-attachments/assets/d5abd62f-0bac-4d66-b9f4-38a3ea595bf7)
 
 
