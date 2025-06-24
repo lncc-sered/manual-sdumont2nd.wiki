@@ -175,7 +175,7 @@ ou
  module load anaconda3/<VERSÃO>
  source activate $SCRATCH/conda-env
 
-'''ATENÇÃO''': O ambiente virtual CONDA '''NÃO''' deve estar carregado no momento da submissão do script. Basta de as linhas de configuração e ativação do ambiente estejam dentro do script de submissão. Você '''não deve executar''' a sequência de comando abaixo para a submissão do script:
+'''ATENÇÃO''': O ambiente virtual CONDA '''NÃO''' deve estar carregado no momento da submissão do script. Basta que as linhas de configuração e ativação do ambiente estejam dentro do script de submissão. Você '''não deve executar''' a sequência de comando abaixo para a submissão do script:
 
  [meu.login@sdumontX ~]$ module load anaconda3/<VERSÃO>
  [meu.login@sdumontX ~]$ source activate $SCRATCH/conda-env
@@ -227,7 +227,7 @@ source activate $SCRATCH/conda-env
 #executa o python
 python meu_script.py
 ```
-'''ATENÇÃO''': O ambiente virtual CONDA '''NÃO''' deve estar carregado no momento da submissão do script. Basta de as linhas de configuração e ativação do ambiente estejam dentro do script de submissão. Você '''não deve executar''' a sequência de comando abaixo para a submissão do script:
+'''ATENÇÃO''': O ambiente virtual CONDA '''NÃO''' deve estar carregado no momento da submissão do script. Basta que as linhas de configuração e ativação do ambiente estejam dentro do script de submissão. Você '''não deve executar''' a sequência de comando abaixo para a submissão do script:
 
  [meu.login@sdumontX ~]$ module load anaconda3/<VERSÃO>
  [meu.login@sdumontX ~]$ source activate $SCRATCH/conda-env
@@ -261,7 +261,7 @@ srun --nodes 1 --ntasks=1 python meu_script_3.py > 3.out 2>&1 &
 srun --nodes 1 --ntasks=1 python meu_script_4.py > 4.out 2>&1 &
 wait
 ```
-'''ATENÇÃO''': O ambiente virtual CONDA '''NÃO''' deve estar carregado no momento da submissão do script. Basta de as linhas de configuração e ativação do ambiente estejam dentro do script de submissão. Você '''não deve executar''' a sequência de comando abaixo para a submissão do script:
+'''ATENÇÃO''': O ambiente virtual CONDA '''NÃO''' deve estar carregado no momento da submissão do script. Basta que as linhas de configuração e ativação do ambiente estejam dentro do script de submissão. Você '''não deve executar''' a sequência de comando abaixo para a submissão do script:
 
  [meu.login@sdumontX ~]$ module load anaconda3/<VERSÃO>
  [meu.login@sdumontX ~]$ source activate $SCRATCH/conda-env
@@ -308,7 +308,7 @@ Successfully installed mpi4py-4.0.1
 
 * Exemplo de script de submissão, usando 4 nós e 4 processos por nó, totalizando 16 processos, usando o script de demonstração <tt>demo/helloworld.py</tt> da própria distribuição do MPI4PY. 
 
-'''ATENÇÃO''': O ambiente virtual CONDA '''NÃO''' deve estar carregado no momento da submissão do script. Basta de as linhas de configuração e ativação do ambiente estejam dentro do script de submissão. Você '''não deve executar''' a sequência de comando abaixo para a submissão do script:
+'''ATENÇÃO''': O ambiente virtual CONDA '''NÃO''' deve estar carregado no momento da submissão do script. Basta que as linhas de configuração e ativação do ambiente estejam dentro do script de submissão. Você '''não deve executar''' a sequência de comando abaixo para a submissão do script:
 
  [meu.login@sdumontX ~]$ module load anaconda3/<VERSÃO>
  [meu.login@sdumontX ~]$ source activate $SCRATCH/conda-env/mpi4py
