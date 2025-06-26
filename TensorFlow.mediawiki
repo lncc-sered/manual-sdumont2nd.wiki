@@ -1,8 +1,19 @@
-= TensorFlow =
+= PyTorch =
 
 
-==Exemplo com TensorFlow via Conda==
+Os testes abaixo utilizam como exemplo o [https://github.com/pytorch/benchmark PyTorch Benchmarks]. Para isso, é necessário realizar o download do pacote:
 
+```
+wget https://github.com/pytorch/benchmark/archive/refs/heads/main.zip
+unzip main.zip
+cd benchmark-main
+```
+
+==Exemplo com PyTorch via Conda==
+
+'''EM CONSTRUÇÃO'''
+
+<!--
 1) Primeiro, é necessário criar um ambiente virtual do conda, conforme descrito  [https://github.com/lncc-sered/manual-sdumont2nd/wiki/09-%E2%80%90-FAQ#user-content-Pacotes_PythonR_e_Ambientes_Virtuais aqui].
 
  module load anaconda3/2024.10
@@ -57,30 +68,41 @@ which python3
 python3 ./teste-tf.py
 ```
 
+-->
 
 ==Exemplo com TensorFlow container Nvidia==
 
-Referência: https://catalog.ngc.nvidia.com/orgs/nvidia/containers/tensorflow
+Referência: https://catalog.ngc.nvidia.com/orgs/nvidia/containers/pytorch
 
-Lista das verões (tags): https://catalog.ngc.nvidia.com/orgs/nvidia/containers/tensorflow/tags
+Lista das verões (tags): https://catalog.ngc.nvidia.com/orgs/nvidia/containers/pytorch/tags
 
-Versão do exemplo: 25
+Versão do exemplo: 25.05
 
-Exemplo utilizando 1 nó e 1 GPUs por nó, com o mesmo script <tt>teste-tf.py</tt> utilizado acima.
+Exemplo utilizando 1 nó e 1 GPUs por nó.
 
-As imagens dos container disponíveis no catálogo da NVidia e compatíveis com o SDumont2nd já está presentes dentro do sistema de armazenamento, não sendo necessário o Download.
+Há algumas imagens dos container do catálogo da NVidia (e compatíveis com o SDumont2nd) já presentes dentro do sistema de armazenamento.
 
-Os módulos disponíveis, conforme exemplos abaixo, configuram a variável de ambiente <tt>$TF_IMAGE</tt> com o caminho correto da imagem, visando facilitar a utilização do script.
+Para consultar:
+```
+module load arch_gpu #para H100
+#ou
+module load arch_gpu_sc #para GH200
+
+module avail pytorch
+```
+
+Os módulos disponíveis, conforme exemplos abaixo, configuram a variável de ambiente <tt>$PT_IMAGE</tt> com o caminho correto da imagem, visando facilitar a utilização do script.
 
 ===Arquitetura H100===
 
-Script <tt>sub_tf_container_h100.srm</tt>
+
+Script <tt>sub_pt_container_h100.srm</tt>
 
 ```
 #!/bin/bash
 #SBATCH --nodes=1            #Numero de Nos
 #SBATCH -p lncc-h100_dev     #Fila (partition) a ser utilizada
-#SBATCH -J tensorflow        #Nome job
+#SBATCH -J pytorch           #Nome job
 #SBATCH --gpus-per-node=1    #Numero total de GPUS
 
 #Exibe os nós alocados para o Job
@@ -90,22 +112,24 @@ nodeset -e $SLURM_JOB_NODELIST
 cd $SLURM_SUBMIT_DIR
 
 module load arch_gpu
-module load tensorflow/25.02-tf2-py3_nv_container
+module load pytorch/25.05-py3_nv_container
 
-export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd $TF_IMAGE"
-${SINGULARITY} python3 ./teste-tf.py
+export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd $PT_IMAGE"
+${SINGULARITY} python3 ./test.py
 ```
+
+
 
 ===Arquitetura GH200===
 
-Script <tt>sub_tf_container_gh200.srm</tt>
+Script <tt>sub_pt_container_gh200.srm</tt>
 
 ```
 #!/bin/bash
-#SBATCH --nodes=1          #Numero de Nos
-#SBATCH -p lncc-gh200_dev  #Fila (partition) a ser utilizada
-#SBATCH -J tensorflow      #Nome job
-#SBATCH --gpus-per-node=1  #Numero total de GPUS
+#SBATCH --nodes=1            #Numero de Nos
+#SBATCH -p lncc-gh200_dev     #Fila (partition) a ser utilizada
+#SBATCH -J pytorch           #Nome job
+#SBATCH --gpus-per-node=1    #Numero total de GPUS
 
 #Exibe os nós alocados para o Job
 echo $SLURM_JOB_NODELIST
@@ -114,11 +138,12 @@ nodeset -e $SLURM_JOB_NODELIST
 cd $SLURM_SUBMIT_DIR
 
 module load arch_gpu_sc
-module load tensorflow/25.02-tf2-py3_nv_container
+module load pytorch/25.05-py3_nv_container
 
-export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd $TF_IMAGE"
-${SINGULARITY} python3 ./teste-tf.py
+export SINGULARITY="singularity run --nv -B ${PWD}:/host_pwd --pwd /host_pwd $PT_IMAGE"
+${SINGULARITY} python3 ./test.py
 ```
+
 
 ----
 
