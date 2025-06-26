@@ -212,8 +212,7 @@ Em nosso exemplo vamos escolher o kernel "Python3 (ipykernel)"
 
 ![image](https://github.com/user-attachments/assets/64c38b4d-17b1-4cb2-9e44-d1fb323c079c)
 
-
-<pre>
+```
 import os
 import numpy as np
 import matplotlib
@@ -241,7 +240,9 @@ plt.grid(True)
 
 print("\nDiretório atual:", os.getcwd())
 plt.show()
-<pre/>
+
+```
+
 
 ![image](https://github.com/user-attachments/assets/b4871e51-d79b-4411-b8a7-6f6f8fff9b41)
 
@@ -251,7 +252,13 @@ Escolha suas preferências de execução nos 7 menus observados na Figura 7 e de
 2. Accont : Sua conta associada ao gerenciador de filas SLURM do Sdumont2nd. Ao executar uma aplicação gráfica como o RStudio Server, você está na verdade alocando recursos na fila do SLURM e talvez precise esperar que os recursos desejados sejam liberados para o seu uso. Seja paciente. Marque a caixa de dialogo "I would like to receive an email when the session starts" localizada acima do botão "Launch" ao final da pagina para receber alertas por e-mail sobre quando seu processo estiver disponível para uso. 
 3. Partition: Partições do Cluster Sdumond2nd, nomeadas e gerenciadas no SLURM. Escolhas a partição com base na composição de hardware que deseja utilizar. Dependendo da tarefa que desejar pose ser necessário, o uso de GPUs, CPUs ARM entre outras caracteristicas. Consulte a lista de nós computacionais do Sdumond2nd no link -> xxx
 
+
+
 ![image](https://github.com/user-attachments/assets/19afd579-0484-4671-bb98-42f7b3bdec53)
+
+
+![image](https://github.com/user-attachments/assets/95036edb-a8a0-4abb-84d9-5641a1c0260e)
+
 
 
 
