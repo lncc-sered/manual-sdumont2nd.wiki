@@ -121,7 +121,7 @@ Figura 5 - Execução de aplicações gráficas no OOD. Destacado em vermelho o 
 
 
 Você será direcionado para o menu de seleção de recursos. Como exemplificado na figura 6:<br />
-![image](https://github.com/user-attachments/assets/8b70960b-f5a6-4ddf-a9cb-533ca8a8423c)
+![image](https://github.com/user-attachments/assets/8b70960b-f5a6-4ddf-a9cb-533ca8a8423c) <br />
 Figura 6 - Painel de seleção de recursos que será utilizado pelo programa Jupyter.
 
 Na Figura 6 é possível escolher entre 8 menus alguns parâmetros fundamentais para a execução do programa ou função escolhida. Para que haja o uso "racional" dos recursos do Sdumont2nd, tenha em mente o quanto de recursos você deseja utilizar. Entenda melhor o que cada um deste menus significa observando a table 3 abaixo:
@@ -157,8 +157,10 @@ Mas o que realmente está sendo feito ao clicar no botão azul "Launch"?
 Em outras palavras. O processo é semelhante a submeter um script Slurm manualmente, mas o Open OnDemand automatiza a configuração e o acesso.
 
 
-Com os recursos do sistema reservados na fila do Slurm. Você verá uma que agora a pagina foi atualizada, informando o "status" da sua solicitação. Como mostrado na Figura 7 abaixo:
-![image](https://github.com/user-attachments/assets/83b5ebf4-2f74-454d-9a48-f375d3cfb8d2)
+Com os recursos do sistema reservados na fila do Slurm. Você verá uma que agora a pagina foi atualizada, informando o "status" da sua solicitação. <br />
+Como mostrado na Figura 7 abaixo:
+
+![image](https://github.com/user-attachments/assets/83b5ebf4-2f74-454d-9a48-f375d3cfb8d2)<br />
 Figura 7 - Tela de "status" da requisição de recursos e reservada no gerenciador de filas Slurm. Para execução do programa exemplo Jupyter. 
 
 É possível observar 3 campos principais. 
@@ -168,19 +170,21 @@ Figura 7 - Tela de "status" da requisição de recursos e reservada no gerenciad
 - Session ID (Identificados da Sessão): Um identificador único gerado para facilitar a rastreabilidade da sessão criada. Geralmente é utilizado para facilita a busca de informação sobre a sessão, como arquivos de log e afins. 
 
 Logo abaixo é possível observar também a mensagem "your session is currently starting... Please be patient as this process can take a few mintus" que em tradução livre significa "Sua sessão está começando... Por favor, seja paciente, pois esse processo pode levar alguns minutos". <br />
-Este tempo de espera irá depender do volume de ocupação dos recursos computacionais de Sdumont2nd. Então, seja paciente, este tempo de espera pode ser de segundos ou minutos. Para o processo de alerta, você pode atualizar a pagina web em seu navegador pressionando a tecla "F5".
+Este tempo de espera irá depender do volume de ocupação dos recursos computacionais de Sdumont2nd. <br />
+Então, seja paciente, este tempo de espera pode ser de segundos ou minutos. Para acelerar o processo de alerta, você pode atualizar a pagina web em seu navegador pressionando a tecla "F5".
 
 Assim que o recuso computacional no Sdumont2nd estiver disponível note que a tela de "status" será atualizada para o padrão mostrado na figura 8 abaixo. <br />
-O Slurm irá executar sua tarefa e disponibilizar o link para acesso do Jupyter. Perceba que no campo "Time Remaining" agora é observado 59min, indicando que o processo já está em curso. 
-![image](https://github.com/user-attachments/assets/01c7bbff-3c02-4b6c-98e4-3a4b0f90253f)
+O Slurm irá executar sua tarefa e disponibilizar o link para acesso do Jupyter. Perceba que no campo "Time Remaining" agora é observado 59min, indicando que o processo já está em curso. <br />
+![image](https://github.com/user-attachments/assets/01c7bbff-3c02-4b6c-98e4-3a4b0f90253f)<br />
 Figura 8 - Tela de "status" atualizada, mostrando que agora o Jupyter já está sendo executado utilizando os recursos solicitados.
 
-Para poder acessar a interface gráfica o Jupyter clique no botão azul "Connect to Jupyter".  
+Para poder acessar a interface gráfica o Jupyter clique no botão azul "Connect to Jupyter".
 ![image](https://github.com/user-attachments/assets/d5abd62f-0bac-4d66-b9f4-38a3ea595bf7)
 
-Após isso, uma nova aba em seu navegador será aberta automaticamente. E você será direcionado para o portal do OOD que contem a interface do programa Jupyter. Como mostrado na Figura 9 abaixo:
+Após isso, uma nova aba em seu navegador será aberta automaticamente. <br /> 
+E você será direcionado para o portal do OOD que contem a interface do programa Jupyter. Como mostrado na Figura 9 abaixo:
 
-![image](https://github.com/user-attachments/assets/540f46f7-7fa4-4f0f-a6ac-5fa0ebefbe27)
+![image](https://github.com/user-attachments/assets/540f46f7-7fa4-4f0f-a6ac-5fa0ebefbe27)<br />
 Figura 9 - _Layout_ do programa Jupyter gerenciado pelo OOD via WEB. 
 
 No caso do Jupyter será solicitado. que você escolha um kernel. Como mostrado na figura 10 abaixo:
