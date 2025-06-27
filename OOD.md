@@ -187,9 +187,10 @@ E você será direcionado para o portal do OOD que contem a interface do program
 ![image](https://github.com/user-attachments/assets/540f46f7-7fa4-4f0f-a6ac-5fa0ebefbe27)<br />
 Figura 9 - _Layout_ do programa Jupyter gerenciado pelo OOD via WEB. 
 
-No caso do Jupyter será solicitado. que você escolha um kernel. Como mostrado na figura 10 abaixo:
+No caso do Jupyter será solicitado que você escolha um kernel. Como mostrado na figura 10 abaixo:
 
-![image](https://github.com/user-attachments/assets/44a9d922-a1ba-41da-90f6-0a7e797fb293)
+![image](https://github.com/user-attachments/assets/44a9d922-a1ba-41da-90f6-0a7e797fb293) <br />
+Figura 10 - Modo seletor de kernel de trabalho.
 
 
 Quando Usar Cada Opção?
@@ -207,7 +208,7 @@ Se você selecionar um kernel incompatível com o código (ex: usar um kernel R 
 A opção "Preferred Kernel" depende das configurações do seu Jupyter ou do administrador do sistema.
 
 
-Em nosso exemplo vamos escolher o kernel "Python3 (ipykernel)"
+Em nosso exemplo vamos escolher o kernel "Python3 (ipykernel)" pois vamos fazer os testes utilizando o python3 para cálculos de função.   
 
 
 ![image](https://github.com/user-attachments/assets/64c38b4d-17b1-4cb2-9e44-d1fb323c079c)
