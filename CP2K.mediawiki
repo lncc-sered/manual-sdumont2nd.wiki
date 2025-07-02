@@ -130,8 +130,9 @@ Script <tt>sub_cp2k_container_nvidia_gh200.srm</tt>:
 ```
 #!/bin/bash
 #SBATCH --nodes=1
-#SBATCH --ntasks-per-node=72
-#SBATCH --ntasks=72
+#SBATCH --ntasks-per-node=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=48
 #SBATCH --gpus-per-node=1
 #SBATCH -p lncc-gh200_dev
 #SBATCH -J cp2k+H2O-dft-ls+container-nvidia
