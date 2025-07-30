@@ -563,6 +563,8 @@ exit
 
 Conforme descrito na seção [https://github.com/lncc-sered/manual-sdumont2nd/wiki/06-%E2%80%90--Gerenciador-de-filas "06 ‐ Gerenciador de filas"], as filas das arquiteturas H100, GH200 e MI300A permitem o compartilhamento do nó por múltiplos jobs (até 4). Para submeter jobs para essas filas, é '''necessário''' fazer utilização do [https://slurm.schedmd.com/gres.html GRES do SLURM]. 
 
+'''ATENÇÃO: JOBS SUBMETIDOS PARA FILAS COM ARQUITETURAS DE GPU E QUE NÃO ESTIVEREM UTILIZANDO ESSE RECURSO (OU SEJA, EXECUTANDO APENAS NA CPU) PODERÃO SER CANCELADOS SEM AVISO PRÉVIO!'''
+
 * Para garantir o melhor uso dos recursos, o parâmetro <tt>--exclusive</tt> '''não deve ser utilizado'''! Caso seja utilizado, o job ficará pendente, com o ''REASON'' <tt>QOSMaxGRESPerUser</tt>.
 * Embora os nós sejam de uso compartilhado, os recursos alocados para o job são de uso exclusivo ('''processadores, memória e GPU''')
 * A configuração (recursos disponíveis) de cada nó computacional do SDumont2nd está descrito [https://github.com/lncc-sered/manual-sdumont2nd/wiki/02-%E2%80%90-Caracter%C3%ADsticas aqui].
