@@ -14,7 +14,7 @@ Recomendamos também que as demandas de trabalho que exijam um tempo superior ao
 
 ==Projetos SINAPAD/LNCC e Parceiros/ICTs==
 
-'''Nós CPU GENOA, GPU H100 e GPU GH200'''
+'''Nós GPU H100 e GPU GH200'''
 
 Total de recursos alocáveis: recursos relativos à '''2 nós inteiros'''
 
@@ -62,46 +62,64 @@ Não há restrições de alocação de recursos computacionais, apenas a restri�
 |- style="font-weight:bold; background-color:#c0c0c0;"
 ! Fila
 ! Wall-clock máximo (HH:MM:SS)<sup>3</sup>
+! Recursos em execução
+! Limite de Recursos por nó
 ! Jobs Submetidos
 ! Arquitetura
 |-
 | '''lncc-cpu_amd'''
 | 24:00:00
+| N/D
+| N/D
 | 30
 | CPU AMD Genoa-X 9684X
 |-
 | lncc-h100<sup>1</sup>
 | 24:00:00
+| Equivalente a 2 nós
+| Sem restrição
 | 30
 | Intel Xeon SHR + Nvidia HGX H100
 |-
 | lncc-h100_shared<sup>2</sup>
 | 24:00:00
+| Equivalente a 2 nós
+| Metade do nó
 | 30
 | Intel Xeon SHR + Nvidia HGX H100
 |-
 | lncc-gh200<sup>1</sup>
 | 24:00:00
+| Equivalente a 2 nós
+| Sem restrição
 | 30
 | Nvidia SuperChip Grace-Hopper GH200
 |-
 | lncc-gh200_shared<sup>2</sup>
 | 24:00:00
+| Equivalente a 2 nós
+| Metade do nó
 | 30
 | Nvidia SuperChip Grace-Hopper GH200
 |-
 | lncc-mi300a<sup>1</sup>
 | 24:00:00
+| Equivalente a 1 nós
+| Sem restrição
 | 30
 | APU AMD MI300A
 |-
 | lncc-mi300a_shared<sup>2</sup>
 | 24:00:00
+| Equivalente a 1 nó
+| Metade do nó
 | 30
 | APU AMD MI300A
 |-
 | lncc-grace
 | 24:00:00
+| Equivalente a 1 nó
+| Sem restrição
 | 1
 | ARM Nvidia Grace-Grace C2 Super-Chip 
 |-
