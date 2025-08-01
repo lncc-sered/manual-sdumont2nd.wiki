@@ -207,7 +207,9 @@ Todas as filas apresentadas acima permitem o compartilhamento dos recursos (nós
 
 Para alocar uma ou mais GPUs, é obrigatório especificar a quantidade de aceleradores (parâmetros <tt>--gpus</tt>, <tt>--gpus-per-node</tt>, <tt>--gpus-per-socket</tt>, <tt>--gpus-per-task</tt>). Caso não seja informada a quantidade de GPU's, o job não entrará em execução e ficará pendente em fila com a REASON QOSMinGRES.
 
+<!--
 As filas para projetos Parceiros/ICTs só permitem alocar, no máximo, '''a metade do recurso do nó por job'''. Nessas filas, '''não é permitido o uso do parâmetro <tt>--exclusive</tt>'''. Caso esse parâmetro seja utilizado ou tente alocar mais recursos que o permitido, o job ficará preso com o estado <tt>QOSMaxGRESPerUser</tt>.
+-->
 
 Mais detalhes sobre a alocação de recursos compartilhados estão em [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs Submeter Jobs].
 
@@ -278,6 +280,8 @@ Para balancear o tempo de 24 horas, mais curto em relação ao SDumont1, a quant
 |}
 
 As filas de desenvolvimento e teste possuem limites reduzidos. Essas filas devem ser utilizadas para testar o script de submissão e a correta execução da aplicação, além de possibilitar execuções rápidas, como a preparação de arquivos de entrada. <b>A prioridade dessas filas é maior, para que os testes possam entrar em execução mais rapidamente.</b>
+
+Essas filas só permitem alocar, no máximo, '''a metade do recurso do nó por job'''. Nessas filas, '''não é permitido o uso do parâmetro <tt>--exclusive</tt>'''. Caso esse parâmetro seja utilizado ou tente alocar mais recursos que o permitido, o job ficará preso com o estado <tt>QOSMaxGRESPerUser</tt>.
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/06-%E2%80%90--Gerenciador-de-filas Início]
 ----
