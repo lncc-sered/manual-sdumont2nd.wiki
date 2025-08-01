@@ -141,57 +141,64 @@ Para balancear o tempo de 24 horas, mais curto em relação ao SDumont1, a quant
 {| class="wikitable" style="text-align:center; font-size:small;"
 |- style="font-weight:bold; background-color:#c0c0c0;"
 ! Fila
-! Wall-clock máximo (HH:MM:SS)<sup>1</sup>
+! Wall-clock máximo (<i>DD-</i>HH:MM:SS)<sup>1</sup>
+! Recursos em execução
 ! Jobs Submetidos
 ! Arquitetura
 |-
-| '''ict-cpu_amd'''
-| 24:00:00
-| 30
+| '''cpu_amd'''
+| 5-00:00:00
+| Equivalente a 10 nós
+| 100
 | CPU AMD Genoa-X 9684X
 |-
 | ict-h100
 | 24:00:00
-| 30
+| Equivalente a 2 nós
+| 200
 | Intel Xeon SHR + Nvidia HGX H100
 |-
 | ict-gh200
 | 24:00:00
-| 30
+| Equivalente a 2 nós
+| 200
 | Nvidia SuperChip Grace-Hopper GH200
 |-
 | ict-mi300a
 | 24:00:00
-| 2
+| Equivalente a 1 nó
+| 200
 | APU AMD MI300A
 |-
-| '''petrobr-cpu_amd'''
-| 168:00:00
-| 30
-| CPU AMD Genoa 
-|-
 | petrobr-h100
-| 168:00:00
-| 30
+| 7-00:00:00
+| Sem limite
+| 200
 | Intel Xeon SHR + Nvidia HGX H100
 |-
 | petrobr-gh200
-| 168:00:00
-| 30
+| 7-00:00:00
+| Sem limite
+| 200
 | Nvidia SuperChip Grace-Hopper GH200
 |-
 | petrobr-mi300a
-| 168:00:00
-| 2
+| 7-00:00:00
+| Sem limite
+| 200
 | APU AMD MI300A
 |-
 | lncc-grace
 | 24:00:00
-| 1
+| Equivalente a 1 nó
+| 200
 | ARM Nvidia Grace-Grace C2 Super-Chip 
 |}
 
-'''O conjunto de hardware das filas ict-cpu_amd e petrobr-cpu_amd estão em validação, diante disso as filas estão temporariamente desabilitadas para os usuários.'''
+
+
+
+Os projetos PETROBRAS e Parceiros/ICTs utilizarão a mesma fila para a arquitetura CPU AMD GENOA ('''cpu_amd''' e '''cpu_amd_dev''').
 
 É '''obrigatório''' informar o tempo estimado de execução dos jobs. Essa configuração é feita através do parâmetro <tt>--time=HH:MM:SS</tt>. Caso o parâmetro <tt>--time</tt> não seja informado, ocorrerá o erro: <tt>error: Job submit/allocate failed: Requested time limit is invalid (missing or exceeds some limit)</tt>
 
