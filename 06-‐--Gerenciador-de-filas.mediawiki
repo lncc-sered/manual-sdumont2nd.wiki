@@ -12,7 +12,19 @@ O limite de jobs em execução é feito através da quantidade total de recursos
 
 Recomendamos também que as demandas de trabalho que exijam um tempo superior ao wallclock máximo da fila sejam organizadas em multiplos jobs com dependencia através do parâmetro <tt>--dependency</tt> do SLURM. [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs#user-content-Jobs_com_dependncia Exemplo de submissão de jobs com dependência]
 
+A quantidade limite de recursos em execução está presente nas tabelas sobre as filas, na coluna "'''Recursos em execução'''". O limite máximo de jobs em execução fica restrito à quantidade de recursos que um usuário pode utilizar, relativo a quantidade de nós. Após alocar estes recursos (ter jobs em execução), os outros jobs submetidos, solicitando para utilizar recursos além do limite permitido, ficarão presos na fila com o motivo indicando QOS (<tt>QOSMaxCpuPerNode</tt>, <tt>QOSMaxGRESPerUser</tt>, etc).
+
+<!--
+Exemplo: 
+
 ==Projetos SINAPAD/LNCC e Parceiros/ICTs==
+
+'''Nós CPU AMD GENOA'''
+
+* Projetos SINAPAD/LNCC - Total de recursos alocáveis: recursos relativos à '''4 nós inteiros'''
+* Parceiros/ICTs - Total de recursos alocáveis: recursos relativos à '''10 nós inteiros'''
+
+Ex: um usuário pode, contanto que haja recursos disponíveis, ter até 8 jobs em execução (cada utilizando 1 GPU, que pode ser em 8 nós diferentes), 2 jobs (cada utilizando 4 GPUs) ou 1 job (utilizando as 8 gpus de dois nós). OBS: o mesmo é válido para a quantidade de CPUs (cores).
 
 '''Nós GPU H100 e GPU GH200'''
 
@@ -32,11 +44,11 @@ Ex: um usuário pode, contanto que haja recursos disponíveis, ter até 2 jobs e
 
 Total de recursos alocáveis: '''1 job''' e '''1 nó'''.
 
-Dessa forma, o limite máximo de jobs em execução fica restrito à quantidade de recursos que um usuário pode utilizar. Após alocar estes recursos (ter jobs em execução), os outros jobs submetidos, solicitando para utilizar recursos além do limite permitido, ficarão presos na fila com o motivo indicando QOS (<tt>QOSMaxCpuPerNode</tt>, <tt>QOSMaxGRESPerUser</tt>, etc).
+-->
 
-===Cenários de uso===
+==Cenários de uso==
 
-Abaixo um cenário para exemplificar a alocação de recursos e as possibilidades existentes, usando cmo base a arquitetura H100.
+Abaixo um cenário para exemplificar a alocação de recursos e as possibilidades existentes, usando como base a arquitetura H100.
 
 Levando em consideração que é permitido o uso em execução de recursos equivalentes a 2 nós inteiros, no total, um usuário de um projeto premium (SINAPAD/LNCC) teria direito a utilizar, como limite global:
 
@@ -45,33 +57,33 @@ Levando em consideração que é permitido o uso em execução de recursos equiv
 *192 cpus(cores)
 *2048GB mem
 
-Com a fila de alocação exclusiva (sem gres) lncc-h100 e de alocação compartilhada (com gres) lncc-h100_shared, esse usuário poderia ter apenas um dos cenários abaixo em execução:
+Com a fila de alocação exclusiva (sem gres) <tt>lncc-h100</tt> e de alocação compartilhada (com gres) <tt>lncc-h100_shared</tt>, esse usuário poderia ter apenas um dos cenários abaixo em execução:
 
 *1 job usando 2 nós, executando na fila exclusiva e alocando todos os recursos.
 *1 job usando 1 nó, executando na fila exclusiva (utilizando 4 GPUs), e 2 jobs (podendo ser em 2 nós diferentes), executando na fila compartilhada - cada job utilizando 2 GPUs
 *4 jobs executando na fila compartilhada, sendo que cada um estaria utilizando 2 GPUs.
 *8 jobs executando na fila compartilhada, sendo que cada um estaria utilizando 1 GPU.
 
-==Projetos Petrobras==
+Similarmente para a fila da arquitetura CPU AMD GENOA. Contanto que haja recursos disponíveis, é possível ter 4 jobs em execução (cada utilizando 1 nó diferente), 8 jobs (utilizando a metade dos recursos de cada nó), 1 job em execução utilzando 4 nós.
 
-Não há restrições de alocação de recursos computacionais, apenas a restrição de número de jobs submetidos.
+'''OBS:''' Não há restrições de alocação de recursos computacionais para projetos PETROBRAS, apenas a restrição de número de jobs submetidos.
 
 =Filas para Projetos SINAPAD=
 
 {| class="wikitable" style="text-align:center; font-size:small;"
 |- style="font-weight:bold; background-color:#c0c0c0;"
 ! Fila
-! Wall-clock máximo (HH:MM:SS)<sup>3</sup>
+! Wall-clock máximo (<i>DD-</i>HH:MM:SS)<sup>3</sup>
 ! Recursos em execução
 ! Limite de Recursos por nó
 ! Jobs Submetidos
 ! Arquitetura
 |-
-| '''lncc-cpu_amd'''
-| 24:00:00
-| N/D
-| N/D
-| 30
+| lncc-cpu_amd<sup>2</sup>
+| 3-00:00:00
+| Equivalente a 4 nós
+| Sem restrição
+| 120
 | CPU AMD Genoa-X 9684X
 |-
 | lncc-h100<sup>1</sup>
@@ -125,7 +137,6 @@ Não há restrições de alocação de recursos computacionais, apenas a restri�
 |-
 |}
 
-'''O conjunto de hardware da fila lncc-cpu_amd está em validação, diante disso a fila está temporariamente desabilitada para os usuários.'''
 
 É '''obrigatório''' informar o tempo estimado de execução dos jobs. Essa configuração é feita através do parâmetro <tt>--time=HH:MM:SS</tt>. Caso o parâmetro <tt>--time</tt> não seja informado, ocorrerá o erro: <tt>error: Job submit/allocate failed: Requested time limit is invalid (missing or exceeds some limit)</tt>
 
@@ -136,13 +147,16 @@ Filas que possuem alocação exclusiva dos recursos. Nessa fila, o job aloca o n
 '''OBS:''' Essas filas '''não possuem o GRES''' configurado. Dessa forma, não devem utilizar os parâmetros <tt>--gpus</tt>, <tt>--gpus-per-node</tt>, <tt>--gpus-per-socket</tt>, <tt>--gpus-per-task</tt>.
 
 ==Filas *_shared (<sup>2</sup>)==
+
 Filas implementadas para permitir o compartilhamento dos recursos computacionais. É possível alocar um subconjunto dos recursos computacionais do nó (CPU, Memória e Aceleradores) e compartilhar o nó de processamento com jobs de outros usuários.
 
 Para alocar uma ou mais GPUs, é obrigatório especificar a quantidade de aceleradores (parâmetros <tt>--gpus</tt>, <tt>--gpus-per-node</tt>, <tt>--gpus-per-socket</tt>, <tt>--gpus-per-task</tt>). Caso não seja informada a quantidade de GPU's, o job não entrará em execução e ficará pendente em fila com a REASON QOSMinGRES.
 
-Essas filas são configuradas para permitir alocar, no máximo, '''a metade do recurso do nó por job'''. Nessas filas, '''não é permitido o uso do parâmetro <tt>--exclusive</tt>'''. Caso esse parâmetro seja utilizado ou tente alocar mais recursos que o permitido, o job ficará preso com o estado <tt>QOSMaxGRESPerUser</tt>.
+As filas com GPU (H100, GH200 e MI300A) são configuradas para permitir alocar, no máximo, '''a metade do recurso do nó por job'''. Nessas filas, '''não é permitido o uso do parâmetro <tt>--exclusive</tt>'''. Caso esse parâmetro seja utilizado ou tente alocar mais recursos que o permitido, o job ficará preso com o estado <tt>QOSMaxGRESPerUser</tt>.
 
 Mais detalhes sobre a alocação de recursos compartilhados estão em [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs Submeter Jobs].
+
+A fila <tt>lncc-cpu_amd</tt> também permite o compartilhamento. 
 
 ==Wallclock (<sup>3</sup>)==
 
@@ -150,7 +164,7 @@ Uma das fases de liberação do SDumont2nd foi o período chamado de "Early Acce
 
 <!--As análises obtidas desses projetos foi de que... -->
 
-O tempo máximo de execução '''(Wallclock) de 24 horas''', adotado para fase operacional do SDumont levou em consideração as análises obtidas durante o "Early Access" e também foi baseada em levantamentos feitos junto a centros europeus de propósito e capacidade semelhante ao SDumont (em particular, no que concerne àqueles intensamente apoiados em GPUs). 
+O tempo máximo de execução '''(Wallclock) de 24 horas''' para as filas com GPU, adotado para fase operacional do SDumont levou em consideração as análises obtidas durante o "Early Access" e também foi baseada em levantamentos feitos junto a centros europeus de propósito e capacidade semelhante ao SDumont (em particular, no que concerne àqueles intensamente apoiados em GPUs). 
 
 Para balancear o tempo de 24 horas, mais curto em relação ao SDumont1, a quantidade de jobs que podem ser submetidos aumentou para 30. É fortemente recomendado o uso de checkpoint como forma de viabilizar simulações e treinamentos que necessitem de tempos de execução mais longos.
 
