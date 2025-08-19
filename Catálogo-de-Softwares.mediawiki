@@ -56,7 +56,7 @@ Versão: 1.0
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/ORCA Exemplos]
 |-
 |Quantum Espresso
-|GPU H100 e GPU GH200
+|CPU, GPU H100 e GPU GH200
 |[https://github.com/lncc-sered/manual-sdumont2nd/wiki/Quantum-Espresso Exemplos]
 |-
 |Rosetta/PyRosetta
