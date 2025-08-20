@@ -155,10 +155,10 @@ Configuration file: /scratch/app/intel_oneapi/2025/compiler/2025.1/bin/compiler/
 
 ```
 $ module load amd-compilers/5.0.0
-$ module load openmpi/amd/5.0.5.1.0
+$ module load openmpi/amd/4.1.6.15.1
 
 $ mpicc --show
-clang -I/opt/mpi/openmpi/5.0.5.1.0/include -I/opt/mpi/openmpi/5.0.5.1.0/fortran-amd/include -g -m64 -L/usr/lib64 -L/opt/mpi/openmpi/5.0.5.1.0/lib -L/opt/mpi/openmpi/5.0.5.1.0/fortran-amd/lib -lmpi
+clang -I/opt/mpi/openmpi/4.1.6.15.1/include -I/opt/mpi/openmpi/4.1.6.15.1/fortran-amd/include -g -m64 -L/usr/lib64 -L/opt/mpi/openmpi/4.1.6.15.1/lib -L/opt/mpi/openmpi/4.1.6.15.1/fortran-amd/lib -lmpi
 
 $ mpicc --version
 AMD clang version 17.0.6 (CLANG: AOCC_5.0.0-Build#1377 2024_09_24)
