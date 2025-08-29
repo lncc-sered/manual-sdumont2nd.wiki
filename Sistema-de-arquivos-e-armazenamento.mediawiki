@@ -22,25 +22,25 @@ Com 2 desses sistemas, a solução será capaz de manter mais de 100 GB/s para o
 Essas áreas de armazenamento devem ser utilizadas da seguinte forma:
 
 '''Projetos SINAPAD PREMIUM'''
-*A área de SCRATCH dos projetos SINAPAD possui a seguinte estrutura: /scratch/SIGLA-DO-PROJETO
-*Essa é a área compartilhada entre todos os usuários do projeto.
-*Possui uma única quota para todo o projeto definida no momento da criação.
-*O HOMEDIR dos usuários de projetos SINAPAD possui a estrutura /scratch/SIGLA-DO-PROJETO/LOGIN.USUARIO
-*Esse é o local onde deverão armazenar os dados utilizados para processamento e as respectivas saídas.
+* A área de SCRATCH dos projetos SINAPAD possui a seguinte estrutura: <tt>/scratch/SIGLA-DO-PROJETO</tt>
+** Essa é a área compartilhada entre todos os usuários do projeto.
+** Possui uma única quota para todo o projeto definida no momento da criação.
+* O HOMEDIR dos usuários de projetos SINAPAD possui a estrutura <tt>/scratch/SIGLA-DO-PROJETO/LOGIN.USUARIO</tt>
+** Esse é o local onde deverão armazenar os dados utilizados para processamento e as respectivas saídas.
 
 '''Projetos PETROBRAS'''
-*A área de SCRATCH dos projetos PETROBRAS possui a seguinte estrutura: /petrobr/SIGLA-DO-PROJETO
-*Essa é a área de uso comum entre todos os usuários pertencentes á esse projeto e é onde deverão armazenar os dados utilizados para processamento e as respectivas saídas.
-*Possui uma única quota para todo o projeto definida no momento da criação.
-*O HOMEDIR dos usuários de projetos PETROBRAS possuirão a seguinte estrutura: /petrobr/home/LOGIN.USUARIO.
-*Cada usuário possui quota de 100GB. 
+* A área de SCRATCH dos projetos PETROBRAS possui a seguinte estrutura: <tt>/petrobr/SIGLA-DO-PROJETO</tt>
+** Essa é a área de uso comum entre todos os usuários pertencentes à esse projeto e é onde deverão armazenar os dados utilizados para processamento e as respectivas saídas.
+** Possui uma única quota para todo o projeto definida no momento da criação.
+* O HOMEDIR dos usuários de projetos PETROBRAS possuirão a seguinte estrutura: <tt>/petrobr/home/LOGIN.USUARIO</tt>
+** Cada usuário possui quota de '''100GB''' no HOMEDIR. 
 
 '''Projetos de parceiros PETROBRAS e ICTs'''
-* A área de SCRATCH dos projetos PARCEIROS/ICTs possui a seguinte estrutura: /petrobr/parceirosbr/SIGLA-DO-PROJETO
-* Essa é a área de uso comum entre todos os usuários pertencentes á esse projeto e é onde deverão armazenar os dados utilizados para processamento e as respectivas saídas.
-* Possui uma única quota para todo o projeto definida no momento da criação.
-* O HOMEDIR dos usuários de projetos PARCEIROS/ICTs possuirão a seguinte estrutura: /petrobr/parceirosbr/home/LOGIN.USUARIO
-* Cada usuário possui quota de 100GB.
+* A área de SCRATCH dos projetos PARCEIROS/ICTs possui a seguinte estrutura: <tt>/petrobr/parceirosbr/SIGLA-DO-PROJETO</tt>
+** Essa é a área de uso comum entre todos os usuários pertencentes à esse projeto e é onde deverão armazenar os dados utilizados para processamento e as respectivas saídas.
+** Possui uma única quota para todo o projeto definida no momento da criação.
+* O HOMEDIR dos usuários de projetos PARCEIROS/ICTs possuirão a seguinte estrutura: <tt>/petrobr/parceirosbr/home/LOGIN.USUARIO</tt>
+** Cada usuário possui quota de '''100GB''' no HOMEDIR.
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/02-%E2%80%90-Caracter%C3%ADsticas Início]
 ----
