@@ -83,7 +83,7 @@ Os exemplos abaixo demonstram a cópia arquivo dados-sd1.tar do SDumont para o S
  $ cp -av /scratch/PROJETO/LOGIN/dados-sd1.tar  /mnt/sdumont2/scratch/PROJETO/LOGIN 
 
 '''Projetos de ICTs'''
- $ cp -av /petrobr/parceirosbr/PROJETO/home/LOGIN/dados-sd1   /mnt/sdumont2/petrobr/parceirosbr/PROJETO/home/LOGIN 
+ $ cp -av /petrobr/parceirosbr/home/LOGIN/dados-sd1   /mnt/sdumont2/petrobr/parceirosbr/home/LOGIN 
 
 '''Projetos Petrobras'''
  $ cp -av /petrobr/home/LOGIN/dados-sd1   /mnt/sdumont2/petrobr/home/LOGIN
