@@ -89,7 +89,7 @@ Os exemplos abaixo demonstram a cópia arquivo dados-sd1.tar do SDumont para o S
  $ cp -av /petrobr/home/LOGIN/dados-sd1   /mnt/sdumont2/petrobr/home/LOGIN
 
 =IMPORTANTE=
-No momento, não é recomendado utilizar o comando rsync, pois este apresentou baixo desempenho. Recomendamos que a cópia seja realizada através do cp. 
+No momento, não é recomendado utilizar o comando rsync, pois este apresentou baixo desempenho. Recomendamos que a cópia seja realizada através do comando <tt>cp</tt>. 
 
 ==Erros conhecidos==
 <tt>Cannot send after transport endpoint shutdown</tt>: Pode aparecer ao copiar grandes volumes de dados (muitos arquivos/diretórios). Recomendamos que seja copiado apenas o necessário e diretórios ou arquivos específicos por vez. 
