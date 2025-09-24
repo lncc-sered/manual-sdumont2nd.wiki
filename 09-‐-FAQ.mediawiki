@@ -346,3 +346,39 @@ Hello, World! I am process 15 of 16 on sdumontXXXW.
 ```
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/09-%E2%80%90-FAQ Início]
 ----
+
+=Acesso do Cluster à Internet=
+
+Em conformidade com as práticas de Segurança da Informação do LNCC, os nós computacionais não acessam, de forma irrestrita e diretamente, a Internet.
+
+O acesso é permitido apenas à endereços específicos, mediante solicitação.
+
+Para a liberação, é necessário que a solicitação seja enviada para o Helpdesk-SDumont, indicando quais endereços (IPs ou URLs) serão necessários e a justificativa para a liberação do acesso.
+
+Essa solicitação será avaliada pela equipe responsável pela Segurança da Informação do LNCC, que poderá ou não aprovar a liberação.
+
+Lembramos que os nós de login possuem acesso à Internet, sem restrição para endereços válidos.
+
+==Erros comuns==
+
+Abaixo estão alguns erros observados/relatados decorrente ao bloqueio dos nós computacionais à Internet. Caso se depare com algums destes, solicitamos que entre em contato com o Helpdesk-SDumont, conforme indicado acima:
+
+* Baixar/Construir imagens de container (via Singularity):
+ INFO:    Starting build...
+ INFO:    Fetching OCI image...
+ FATAL:   While performing build: conveyor failed to get: while checking OCI image: Get "https://<ENDEREÇO REMOTO>": 
+ tls: failed to verify certificate: x509: certificate signed by unknown authority
+
+* Baixar/Instalar pacotes python (via <tt>pip install</tt> ou <tt>conda install</tt>)
+ ERROR: Could not find a version that satisfies the requirement <PACKAGE NAME> (from versions: none)
+ ERROR: No matching distribution found for <PACKAGE NAME>
+
+* Baixar algum arquivo (via <tt>wget</tt> ou <tt>curl</tt>)
+ Resolving <ENDEREÇO REMOTO> (<ENDEREÇO REMOTO>)... <IP>, 
+ Connecting to <ENDEREÇO REMOTO> (<ENDEREÇO REMOTO>)|<IP>|:443... connected.
+ ERROR: The certificate of ‘<ENDEREÇO REMOTO>’ is not trusted.
+ ERROR: The certificate of ‘<ENDEREÇO REMOTO>’ doesn't have a known issuer.
+
+
+[https://github.com/lncc-sered/manual-sdumont2nd/wiki/09-%E2%80%90-FAQ Início]
+----
