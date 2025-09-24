@@ -34,3 +34,15 @@ Ou acessar o balanceador de carga e depois saltar para um dos nós de login excl
 
  ssh login.name@login.sdumont2nd.lncc.br
  ssh login.name@sdumont2nd7
+
+=Acesso do Cluster à Internet=
+
+Em conformidade com as práticas de Segurança da Informação do LNCC, os nós computacionais não acessam, de forma irrestrita e diretamente, a Internet.
+
+O acesso é permitido apenas à endereços específicos, mediante solicitação.
+
+Para a liberação, é necessário que a solicitação seja enviada para o Helpdesk-SDumont, indicando quais endereços (IPs ou URLs) serão necessários e a justificativa para a liberação do acesso.
+
+Essa solicitação será avaliada pela equipe responsável pela Segurança da Informação do LNCC, que poderá ou não aprovar a liberação.
+
+Lembramos que os nós de login possuem acesso à Internet, sem restrição para endereços válidos.
