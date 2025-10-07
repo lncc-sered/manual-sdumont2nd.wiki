@@ -3,6 +3,7 @@
 * As conexões externas deverão obrigatoriamente ser feitas através da VPN do LNCC.
 * O acesso ao SDumont2dn deve ser feito por meio de SSH, após a conexão VPN ter sido estabelecida.
 ** A instalação e configuração do cliente SSH (Linux ou Windows) para acessar o SDumont2nd é de '''responsabilidade do próprio usuário(a)'''.
+* Atualmente, o acesso ao SDumont2nd é permitido apenas para projetos do [https://sdumont.lncc.br/alloc.php?pg=alloc# Programa de Alocação Premium], Projetos Petrobras e projetos Parceiros/ICTs.
 
 =Acessando o SDumont2nd=
 Existem 4 nós de login disponíveis para acesso ao SDumont2nd, conforme detalhamento abaixo:
