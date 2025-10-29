@@ -7,6 +7,10 @@ Acesso: disponível através da VPN ou através dos nós de login do SDumont2nd.
 
 Finalidade: Servidor para transferência de arquivos entre o filesystem Lustre do SDumont e o filesystem Lustre do SDumont2nd. O servidor está conectado diretamente às redes infiniband dos dois clusters.
 
+'''ATENÇÃO:''' Para realizar a transferência de arquivos entre os clusters SDumont e SDumont2nd, é necessário acessar o servidor <tt>dtn.sdumont2nd.lncc.br</tt> (após estar conectado na VPN) ou através do hostname <tt>sdumont2nd2</tt> (ou pelo IP <tt>146.134.176.3</tt>) a partir de um nó de login do SDumont2nd. 
+
+'''ATENÇÃO:''' Apenas este servidor possui acesso aos dois FileSystems Lustre dos dois Clusters (SDumont e SDumont2nd). Se você estvier em um nó de login do SDumont (<tt>sdumont[15-18]</tt>) ou do SDumont2nd (<tt>sdumont2nd[4-7]</tt>), a transferência '''não funcionará!'''
+
 
 =Estrutura de diretórios=
 Definições: 
@@ -56,13 +60,13 @@ Certifique-se de que existe quota suficiente para criar o arquivo tar antes de i
 
 ```
  Quota do projeto no Lustre do SDumont:
- $ lfs quota -hg PROJETO /scratch
+ [MEU.LOGIN@sdumont2nd2 ~]$  lfs quota -hg PROJETO /scratch
  Disk quotas for grp PROJETO (gid NNN):
      Filesystem    used   quota   limit   grace   files   quota   limit   grace
       /scratch/    36.45G    0k   1.50T       -      81       0       0       -
  
  Quota do projeto no Lustre do SDumont2nd:
- $ lfs quota -hg PROJETO /mnt/sdumont2/scratch
+ [MEU.LOGIN@sdumont2nd2 ~]$ lfs quota -hg PROJETO /mnt/sdumont2/scratch
  Disk quotas for grp PROJETO (gid NNN):
      Filesystem               used   quota   limit   grace   files   quota   limit   grace
       /mnt/sdumont2/scratch/   68k      0k   1.50T       -      10       0       0       -
@@ -80,13 +84,13 @@ Para realizar a cópia de arquivos utilize o comando <tt>cp -av</tt> e para cóp
 Os exemplos abaixo demonstram a cópia arquivo dados-sd1.tar do SDumont para o SDumont2nd no contexto dos tipos de projetos existentes.
 
 '''Projetos LNCC'''
- $ cp -av /scratch/PROJETO/LOGIN/dados-sd1.tar  /mnt/sdumont2/scratch/PROJETO/LOGIN 
+ [MEU.LOGIN@sdumont2nd2 ~]$ cp -av /scratch/PROJETO/LOGIN/dados-sd1.tar  /mnt/sdumont2/scratch/PROJETO/LOGIN 
 
 '''Projetos de ICTs'''
- $ cp -av /petrobr/parceirosbr/home/LOGIN/dados-sd1   /mnt/sdumont2/petrobr/parceirosbr/home/LOGIN 
+ [MEU.LOGIN@sdumont2nd2 ~]$ cp -av /petrobr/parceirosbr/home/LOGIN/dados-sd1   /mnt/sdumont2/petrobr/parceirosbr/home/LOGIN 
 
 '''Projetos Petrobras'''
- $ cp -av /petrobr/home/LOGIN/dados-sd1   /mnt/sdumont2/petrobr/home/LOGIN
+ [MEU.LOGIN@sdumont2nd2 ~]$ cp -av /petrobr/home/LOGIN/dados-sd1   /mnt/sdumont2/petrobr/home/LOGIN
 
 =IMPORTANTE=
 No momento, não é recomendado utilizar o comando rsync, pois este apresentou baixo desempenho. Recomendamos que a cópia seja realizada através do comando <tt>cp</tt>. 
