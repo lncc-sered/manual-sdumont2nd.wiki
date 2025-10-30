@@ -56,7 +56,23 @@ O desempenho para transferência de um único arquivo é muito superior em rela�
 
 '''IMPORTANTE'''
 
-Certifique-se de que existe quota suficiente para criar o arquivo tar antes de iniciar o comando. Siga os passos abaixo para verificar a quota do seu projeto:
+* <u>Primeiro</u>, é necessário verificar se está no nó correto para realizar a transferência dos arquivos!
+
+
+```
+[MEU.LOGIN@sdumont2nd2 ~]$ df -h -t lustre --output=fstype,size,used,avail,target
+Tipo    Tam. Usado Disp. Montado em
+lustre  3,0P  163T  2,7P /mnt/sdumont2/scratch # -> FS Lustre do SDumont2nd para projetos LNCC/SINAPAD
+lustre  2,2P  257T  1,9P /mnt/sdumont2/petrobr # -> FS Lustre do SDumont2nd para projetos Petrobas/ICTs
+lustre  1,4P  941T  390T /petrobr              # -> FS Lustre do SDumont (Expansão) para projetos Petrobas/ICTs
+lustre  1,4P  941T  390T /scratch              # -> FS Lustre do SDumont (Expansão) para projetos LNCC/SINAPAD
+
+```
+
+Apenas o DTN possui acesso aos dois FileSystems Lustre dos dois Clusters (SDumont e SDumont2nd). Se você estvier em um nó de login do SDumont (<tt>sdumont[15-18]</tt>) ou do SDumont2nd (<tt>sdumont2nd[4-7]</tt>), a transferência '''não funcionará!'''
+
+
+* <u>Segundo</u>, certifique-se de que existe quota suficiente para criar o arquivo tar antes de iniciar o comando. Siga os passos abaixo para verificar a quota do seu projeto:
 
 ```
  Quota do projeto no Lustre do SDumont:
@@ -96,4 +112,16 @@ Os exemplos abaixo demonstram a cópia arquivo dados-sd1.tar do SDumont para o S
 No momento, não é recomendado utilizar o comando rsync, pois este apresentou baixo desempenho. Recomendamos que a cópia seja realizada através do comando <tt>cp</tt>. 
 
 ==Erros conhecidos==
-<tt>Cannot send after transport endpoint shutdown</tt>: Pode aparecer ao copiar grandes volumes de dados (muitos arquivos/diretórios). Recomendamos que seja copiado apenas o necessário e diretórios ou arquivos específicos por vez. 
+
+* <tt>Cannot send after transport endpoint shutdown</tt>: Pode aparecer ao copiar grandes volumes de dados (muitos arquivos/diretórios). Recomendamos que seja copiado apenas o necessário e diretórios ou arquivos específicos por vez. 
+
+* <tt>Ponto final de transporte não está conectado</tt>: Caso ocorre esse erro ao executar o comando <tt>df</tt> ou outro, para tentar acessar o filesystem, basta repetir o comando. Ex:
+```
+ [MEU.LOGIN@sdumont2nd2 ~]$ df -h /mnt/sdumont2/scratch
+df: /mnt/sdumont2/scratch: Ponto final de transporte não está conectado
+ [MEU.LOGIN@sdumont2nd2 ~]$ df -h /mnt/sdumont2/scratch
+Sist. Arq.                                                                                                                                                     Tam. Usado Disp. Uso% Montado em
+172.21.10.1@o2ib1:172.21.10.2@o2ib1:172.21.10.3@o2ib1:172.21.10.4@o2ib1:172.21.10.5@o2ib1:172.21.10.6@o2ib1:172.21.10.7@o2ib1:172.21.10.8@o2ib1:/exa1/scratch  3,0P  163T  2,7P   6% /mnt/sdumont2/scratch
+
+```
+
