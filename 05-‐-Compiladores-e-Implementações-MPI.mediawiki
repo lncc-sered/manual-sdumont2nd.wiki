@@ -209,5 +209,5 @@ Compiladores MPI
 ** [https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html Mais informações]
 * Cuda Math Libraries: Disponível através do módulo do NVIDIA HPC SDK
 ** [https://docs.nvidia.com/hpc-sdk/#math-libraries Mais informações]
-* AMD Optimizing CPU Libraries (AOCL): Disponível através do módulos: <tt>module load amd-libraries/5.0.0</tt>
+* AMD Optimizing CPU Libraries (AOCL): Disponível através do módulos: <tt>module load amd-libraries</tt>
 ** [https://www.amd.com/pt/developer/aocl.htm Mais informações]
