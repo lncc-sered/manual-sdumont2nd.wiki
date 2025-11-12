@@ -174,7 +174,7 @@ OBS: A coluna <tt>quota</tt> vai sempre aparecer com <b>0</b>. Essa coluna não 
 
 
 ```
-$ lfs quota -h -u USUARIO /petrobr
+$ lfs quota -h -p $(id -u $USER) /petrobr
 
 Disk quotas for usr USUARIO (uid NUMERO-DO-UID-DO-USUARIO):
      Filesystem    used   quota   limit   grace   files   quota   limit   grace
