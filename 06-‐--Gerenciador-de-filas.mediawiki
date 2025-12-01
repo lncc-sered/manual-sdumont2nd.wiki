@@ -311,11 +311,6 @@ Para balancear o tempo de 24 horas, mais curto em relação ao SDumont1, a quant
 | 1
 | SINAPAD/LNCC
 |-
-| grace_dev
-| 00:20:00
-| 1
-| Todos os tipos de projetos
-|-
 |}
 
 As filas de desenvolvimento e teste possuem limites reduzidos. Essas filas devem ser utilizadas para testar o script de submissão e a correta execução da aplicação, além de possibilitar execuções rápidas, como a preparação de arquivos de entrada. <b>A prioridade dessas filas é maior, para que os testes possam entrar em execução mais rapidamente.</b>
