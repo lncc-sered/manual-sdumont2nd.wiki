@@ -115,7 +115,7 @@ As quotas de armazenamento para os projetos Standard, Premium, Embaixadores e Ed
 
 ==Filesystem Lustre - Projetos SINAPAD==
 
-<b>Utilização do projeto em /scratch</b>
+===Utilização do projeto em /scratch===
 ```
 $ lfs quota -h -g PROJETO /scratch
 
@@ -132,7 +132,7 @@ OBS: A coluna <tt>quota</tt> vai sempre aparecer com <b>0</b>. Essa coluna não 
 
 
 
-<b>Utilização do usuario</b>
+===Utilização do usuario===
 
 
 ```
@@ -154,7 +154,8 @@ OBS²: A coluna <tt>limit</tt> vai sempre aparecer com <b>0</b>. Os usuários do
 ----
 
 ==Filesystem Lustre - Projetos PETROBRAS e Parceiros/ICTs==
-<b>Utilização do projeto em /petrobr</b>
+
+===Utilização do projeto em /petrobr===
 ```
 $ lfs quota -h -g PROJETO /petrobr
 
@@ -170,7 +171,7 @@ Onde:
 OBS: A coluna <tt>quota</tt> vai sempre aparecer com <b>0</b>. Essa coluna não representa o espaço de armazenamento designado para o projeto.
 
 
-<b>Utilização de espaço do usuario</b>
+===Utilização de espaço do usuario===
 
 ```
 $ lfs quota -h -p $(id -u $USER) /petrobr
@@ -187,7 +188,7 @@ Onde:
 OBS¹: A coluna <tt>quota</tt> vai sempre aparecer com <b>0</b>. Essa coluna não rempresenta o espaço de armazenamento designado para o projeto.
 
 
-<b>Utilização de número de arquivos do usuario</b>
+===Utilização de número de arquivos do usuario===
 
 ```
 $ lfs quota -hu $USER /petrobr
