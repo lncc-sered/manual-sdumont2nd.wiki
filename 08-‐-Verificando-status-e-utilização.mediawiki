@@ -170,8 +170,7 @@ Onde:
 OBS: A coluna <tt>quota</tt> vai sempre aparecer com <b>0</b>. Essa coluna não representa o espaço de armazenamento designado para o projeto.
 
 
-<b>Utilização do usuario</b>
-
+<b>Utilização de espaço do usuario</b>
 
 ```
 $ lfs quota -h -p $(id -u $USER) /petrobr
@@ -186,6 +185,27 @@ Onde:
 * <i>FF</i>: Representa a quantidade de arquivos do usuário no Filesystem /scratch (<tt>SCRATCH</tt>).
 
 OBS¹: A coluna <tt>quota</tt> vai sempre aparecer com <b>0</b>. Essa coluna não rempresenta o espaço de armazenamento designado para o projeto.
+
+
+<b>Utilização de número de arquivos do usuario</b>
+
+```
+$ lfs quota -hu $USER /petrobr
+
+Exemplo de saída:
+
+[@sdumont2nd5 ~]$ lfs quota -hu $USER /petrobr
+Disk quotas for usr user.name (uid 123456):
+      Filesystem    used   quota   limit   grace   files     quota
+limit   grace
+        /petrobr    1.4G      0k      0k       -    2147 10000000
+0       -
+```
+
+Neste exemplo, o usuário possui 2.147 arquivos criados e sua quota está  definida em 10.000.000 arquivos.
+
+<b>ATENÇÃO<b>: Caso sua pesquisa exija um número superior ao limite estabelecido, solicitamos que envie uma requisição formal ao Service Desk (helpdesk-sdumont@lncc.br), incluindo uma justificativa técnica detalhada. Todas as solicitações serão analisadas e avaliadas pelo
+comitê gestor da Petrobras. 
 
 ----
 
