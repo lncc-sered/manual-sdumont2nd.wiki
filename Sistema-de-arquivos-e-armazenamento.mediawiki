@@ -34,6 +34,8 @@ Essas áreas de armazenamento devem ser utilizadas da seguinte forma:
 ** Possui uma única quota para todo o projeto definida no momento da criação.
 * O HOMEDIR dos usuários de projetos PETROBRAS possuirão a seguinte estrutura: <tt>/petrobr/home/LOGIN.USUARIO</tt>
 ** Cada usuário possui quota de '''100GB''' no HOMEDIR. 
+* Cada usuário possui um limite máximo de 10.000.000 (dez milhões) de arquivos no sistema de arquivos Lustre (/petrobr).
+
 
 '''Projetos de parceiros PETROBRAS e ICTs'''
 * A área de SCRATCH dos projetos PARCEIROS/ICTs possui a seguinte estrutura: <tt>/petrobr/parceirosbr/SIGLA-DO-PROJETO</tt>
@@ -41,6 +43,7 @@ Essas áreas de armazenamento devem ser utilizadas da seguinte forma:
 ** Possui uma única quota para todo o projeto definida no momento da criação.
 * O HOMEDIR dos usuários de projetos PARCEIROS/ICTs possuirão a seguinte estrutura: <tt>/petrobr/parceirosbr/home/LOGIN.USUARIO</tt>
 ** Cada usuário possui quota de '''100GB''' no HOMEDIR.
+* Cada usuário possui um limite máximo de 10.000.000 (dez milhões) de arquivos no sistema de arquivos Lustre (/petrobr).
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/02-%E2%80%90-Caracter%C3%ADsticas Início]
 ----
