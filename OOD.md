@@ -39,7 +39,7 @@ Referências:<br />
 ## Como usar o Open OnDemand - OOD 
 Tenha em mente que será necessário previamente ter um usuário cadastrado no supercomputador Sdumont2nd, Para acessar o portal Open On Demand. 
 
-Inicialmente em seu navegador como Chrome, Firefox, Safari, etc. Acesse o link -> [Portal de login do ODD no Sdumont2nd](https://ondemand-auth.sdumont2nd.lncc.br)<br />
+Inicialmente em seu navegador como Chrome, Firefox, Safari, etc. Acesse o link -> [Portal de login do ODD no Sdumont2nd](https://ondemand.sdumont2nd.lncc.br/)<br />
 Você será direcionado para o a área de login do usuário como mostrado na figura 1:
 
 ![image](https://github.com/user-attachments/assets/a786e03f-b6ee-426a-9b2c-549245c1b495) <br />
