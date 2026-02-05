@@ -79,9 +79,9 @@ Script <tt>sub_gromacs_compilado_h100.srm</tt>
 ```
 #!/bin/bash
 #SBATCH --nodes=1 
-#SBATCH --ntasks-per-node=1
-#SBATCH --ntasks=1
-#SBATCH --cpus-per-task=24
+#SBATCH --ntasks-per-node=3
+#SBATCH --ntasks=3
+#SBATCH --cpus-per-task=8
 #SBATCH --gpus-per-node=1
 #SBATCH -p lncc-mi300a_dev
 #SBATCH -J gromacs+stmv+compilado
@@ -116,9 +116,9 @@ Para esse exemplo, o desempenho obtido em nossos testes foi:
 
 ```
                Core t (s)   Wall t (s)        (%)
-       Time:     4183.845      174.383     2399.2
+       Time:     3022.085       62.994     4797.4
                  (ns/day)    (hour/ns)
-Performance:        9.910        2.422
+Performance:       27.434        0.875
 ```
 
 ----
