@@ -168,6 +168,114 @@ O tempo máximo de execução '''(Wallclock) de 24 horas''' para as filas com GP
 
 Para balancear o tempo de 24 horas, mais curto em relação ao SDumont1, a quantidade de jobs que podem ser submetidos aumentou para 30. É fortemente recomendado o uso de checkpoint como forma de viabilizar simulações e treinamentos que necessitem de tempos de execução mais longos.
 
+==Cálculo de Unidades de Alocação (UAs) no SDumont2nd==
+
+<b>ATENÇÃO: O CÁLCULO DE UTILIZAÇÃO DE UAs SÓ É REALIZADA PARA PROJETOS PREMIUM!</b>
+
+Para fins de alocação e contabilização de uso, pesquisadores que ganham acesso aos recursos do SDumont2nd recebem uma cota de '''Unidades de Alocação (UA)'''. Cada UA corresponde à alocação por um recurso de um nó de computação por uma hora. 
+
+Dependendo da arquitetura, o número de recursos alocados de uma fila no SDumont2nd (núcleos no caso dos nós com CPU somente; GPUs no caso dos nós com GPU) possuem um custo associado por hora, conforme a tabela a seguir:
+
+{|
+! fila
+! custo
+! Arquitetura
+! núcleos
+! gpus
+! max nós
+! limite UAs
+|-
+| lncc-cpu_amd
+| 1
+| CPU AMD Genoa-X 9684X
+| 192
+| 0
+| 4
+| 19906560
+|-
+| lncc-h100
+| 200
+| Intel Xeon SHR + Nvidia HGX H100
+| 96
+| 4
+| 2
+| 41472000
+|-
+| lncc-h100_shared
+| 200
+| Intel Xeon SHR + Nvidia HGX H100
+| 96
+| 2
+| 2
+| 20736000
+|-
+| lncc-gh200
+| 170
+| Nvidia SuperChip Grace-Hopper GH200
+| 288
+| 4
+| 2
+| 35251200
+|-
+| lncc-gh200_shared
+| 170
+| Nvidia SuperChip Grace-Hopper GH200
+| 288
+| 2
+| 2
+| 17625600
+|-
+| lncc-mi300a
+| 150
+| APU AMD MI300A
+| 48
+| 2
+| 1
+| 7776000
+|-
+| lncc-mi300a_shared
+| 150
+| APU AMD MI300A
+| 48
+| 1
+| 1
+| 3888000
+|-
+| lncc-grace
+| 1
+| ARM Nvidia Grace-Grace C2 Super-Chip
+| 144
+| 0
+| 1
+| 3732480
+|}
+
+Ou seja:
+* O uso de '''1 core''' da arquitetura ''CPU AMD Genoa-X 9684X'' por '''uma hora''' custa '''1 UA'''.
+* O uso de '''1 GPU''' da arquiteutra ''H100'' por '''uma hora''' custa '''200 UAs'''.
+* O uso de '''1 GPU''' da arquiteutra ''GH200'' por '''uma hora''' custa '''170 UAs'''.
+* O uso de '''1 GPU''' da arquiteutra ''MI300A'' por '''uma hora''' custa '''150 UAs'''.
+* O uso de '''1 core''' da arquitetura ''ARM Nvidia Grace-Grace C2 Super-Chip'' por '''uma hora''' custa '''1 UA'''.
+
+A última coluna, '''limite UAs''', consiste na quantidade total de UAs que um projeto Premium consumiria, caso utilizasse de maneira ininterrupta o máximo de recursos de cada fila durante os três anos de vigência do projeto (normal+extensão).
+
+Por exemplo, para a fila <code>lncc-h100</code>, que possui custo igual a 200, o cálulo do limite é dado por:
+ limiteUAs = custo x núcleos ou gpus x max nós x 24 horas x 360 dias x 3 anos
+ limiteUAs = 200 x 4 x 2 x 24 x 360 x 3 = 41.472.000 UAs
+
+Essa metodologia pode ser utilizada para obter a estimativa de UAs do projeto.
+
+Como primeiro exemplo, suponha que se espera alocar 2 nós inteiros na fila <code>lncc-h100</code> 2hs por dia ao longo de 3 anos de projeto:
+ limiteUAs = custo x gpus x nós x 2 horas x 360 dias x 3 anos
+ limiteUAs = 200 x 4 x 2 x 2 x 360 x 3 = 3.456.000 UAs
+
+Como segundo exemplo, suponha que se espera alocar 4 nós inteiros na fila <code>lncc-cpu_amd</code> 2hs por dia ao longo de 3 anos de projeto:
+
+ limiteUAs = custo x cores x nós x 2 horas x 360 dias x 3 anos
+ limiteUAs = 1 x 192 x 4 x 2 x 360 x 3 = 1.658.880 UAs
+
+
+
 =Filas para Projetos PETROBRAS e Parceiros/ICTs=
 
 {| class="wikitable" style="text-align:center; font-size:small;"
