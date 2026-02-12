@@ -251,11 +251,11 @@ Dependendo da arquitetura, o número de recursos alocados de uma fila no SDumont
 |}
 
 Ou seja:
-* O uso de '''1 core''' da arquitetura ''CPU AMD Genoa-X 9684X'' por '''uma hora''' custa '''1 UA'''.
+* O uso de '''1 núcleo''' da arquitetura ''CPU AMD Genoa-X 9684X'' por '''uma hora''' custa '''1 UA'''.
 * O uso de '''1 GPU''' da arquiteutra ''H100'' por '''uma hora''' custa '''200 UAs'''.
 * O uso de '''1 GPU''' da arquiteutra ''GH200'' por '''uma hora''' custa '''170 UAs'''.
 * O uso de '''1 GPU''' da arquiteutra ''MI300A'' por '''uma hora''' custa '''150 UAs'''.
-* O uso de '''1 core''' da arquitetura ''ARM Nvidia Grace-Grace C2 Super-Chip'' por '''uma hora''' custa '''1 UA'''.
+* O uso de '''1 núcleo''' da arquitetura ''ARM Nvidia Grace-Grace C2 Super-Chip'' por '''uma hora''' custa '''1 UA'''.
 
 A última coluna, '''limite UAs''', consiste na quantidade total de UAs que um projeto Premium consumiria, caso utilizasse de maneira ininterrupta o máximo de recursos de cada fila durante os três anos de vigência do projeto (normal+extensão).
 
@@ -271,7 +271,7 @@ Como primeiro exemplo, suponha que se espera alocar 2 nós inteiros na fila <cod
 
 Como segundo exemplo, suponha que se espera alocar 4 nós inteiros na fila <code>lncc-cpu_amd</code> 2hs por dia ao longo de 3 anos de projeto:
 
- limiteUAs = custo x cores x nós x 2 horas x 360 dias x 3 anos
+ limiteUAs = custo x núcleos x nós x 2 horas x 360 dias x 3 anos
  limiteUAs = 1 x 192 x 4 x 2 x 360 x 3 = 1.658.880 UAs
 
 
