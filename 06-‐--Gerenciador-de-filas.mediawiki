@@ -168,7 +168,7 @@ O tempo máximo de execução '''(Wallclock) de 24 horas''' para as filas com GP
 
 Para balancear o tempo de 24 horas, mais curto em relação ao SDumont1, a quantidade de jobs que podem ser submetidos aumentou para 30. É fortemente recomendado o uso de checkpoint como forma de viabilizar simulações e treinamentos que necessitem de tempos de execução mais longos.
 
-==Cálculo de Unidades de Alocação (UAs) no SDumont2nd==
+==Cálculo de Unidades de Alocação (UAs)==
 
 <b>ATENÇÃO: O CÁLCULO DE UTILIZAÇÃO DE UAs SÓ É REALIZADA PARA PROJETOS PREMIUM!</b>
 
