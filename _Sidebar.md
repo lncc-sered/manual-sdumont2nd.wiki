@@ -10,3 +10,4 @@
 * [Data Transfer Node - DTN](https://github.com/lncc-sered/manual-sdumont2nd/wiki/Data-Transfer-Node-%E2%80%90-DTN)
 * [Verificando status e utilização](https://github.com/lncc-sered/manual-sdumont2nd/wiki/08-%E2%80%90-Verificando-status-e-utiliza%C3%A7%C3%A3o)
 * [FAQ](https://github.com/lncc-sered/manual-sdumont2nd/wiki/09-%E2%80%90-FAQ)
+* [Treinamento](https://github.com/lncc-sered/manual-sdumont2nd/wiki/09-%E2%80%90-Treinamento)
