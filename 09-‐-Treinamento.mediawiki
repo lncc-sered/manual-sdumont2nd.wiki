@@ -1,0 +1,38 @@
+=Informações Gerais=
+
+Conteúdo sobre treinamentos relacionados à HPC e ao SDumont2nd
+
+=ESD 2026=
+
+Escola Supercomputador Santos Dumont 2026
+
+==Introdução ao SDumont2nd: a segunda geração do Supercomputador Santos Dumont==
+Escola Supercomputador Santos Dumont, ministrada entre os dias 26 de janeiro e 06 de fevereiro de 2026.
+
+O LNCC, em parceria com a EVIDEN/BULL, apresentou o minicurso especial "Introdução ao SDumont2nd: a segunda geração do Supercomputador Santos Dumont", da XVIII Escola Supercomputador Santos Dumont, parte integrante do Programa de Verão 2026.
+
+O objetivo deste minicurso é apresentar o ambiente do SDumont2nd e os primeiros passos para a utilização eficiente dos recursos.
+
+PROGRAMAÇÃO
+
+Apresentação de arquitetura do Cluster (PROF: LUCAS SANTOS (EVIDEN)):
+* HPC: Arquitetura Lógica
+* SDUMONT2ND: XH3000
+* Utilizando o SDUMONT2ND: Slurm & Modules
+* Singularity
+* Open OnDemand
+* SEMS
+
+Utilização do Ambiente Computacional na prática (PROFS: RAFAEL SOARES, ANDRÉ CARNEIRO, BRUNO FAGUNDES (LNCC)):
+* Softwares e bibliotecas disponíveis
+* Utilizando a arquitetura TIYA (CPU Intel Xeon SHR + GPU H100): compilando e executando
+* Utilizando a arquitetura NEBA (CPU ARM64 + GPU GH200): compilando e executando
+* Utilizando a arquitetura MATO (CPU AMD Genoa-X 9684X): compilando e executando
+* Utilizando a arquitetura MANA (APU AMD Instinct MI300A): compilando e executando
+* Utilizando a arquitetura GRACE (CPU ARM64): compilando e executando
+* Utilizando nodes com e sem GRES
+* Utilizando o Open OnDemand
+
+Link da Vídeoaula no YouTube:  https://www.youtube.com/watch?v=9KHjGtCWiOU
+
+Conteúdo do mincurso: https://github.com/lncc-sered/manual-sdumont2nd/blob/main/treinamento/ESD_2026/sdumont2nd_ESD_2026.zip
