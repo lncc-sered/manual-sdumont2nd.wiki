@@ -465,16 +465,41 @@ Cada um dos fatores acima possuem um peso que é multiplicado por um fator norma
 
 * '''QOS''': Cada QOS possui um valor de prioridade específico. Quanto maior o número, maior será a prioridade do job com essa QOS.
 
-<b><u>Listando a prioridade dos jobs</u></b>
+==Listando a prioridade dos jobs==
 
 Para ter uma lista dos jobs em relação à prioridade (e seus fatores), é possível usar um dos comandos abaixo:
 
- sprio -l" ou "sprio -l -p fila1,fila2
+ sprio -l 
+ou
+ sprio -l -p fila1,fila2
 ou
  squeue -O jobid,username:20,partition:20,PriorityLong" ou "squeue -O jobid,username:20,partition:20,PriorityLong -p fila1,fila2
 
+Para listar as informações sobre o FairShare:
+ sshare -l
+ou
+ sshare -l -A PROJETO
+ou
+ sshare -l -u USUARIO
+
+Como interpretar a saída do <tt>sshare</tt>:
+* <b>RawShares / NormShares</b> → cota relativa
+* <b>RawUsage</b> → uso total
+* <b>EffectvUsage</b> → uso com decaimento
+* <b>FairShare</b> → fator final usado na prioridade
+
+
+
+
+[https://github.com/lncc-sered/manual-sdumont2nd/wiki/06-%E2%80%90--Gerenciador-de-filas Início]
+----
+
 ==Prioridade das filas==
 Cada fila possui uma prioridade específica, sendo que as de desenvolvimento (*_dev) possuem uma prioridade maior do que outras, já que são de curta duração e com o intuito de testar jobs pequenos.
+
+[https://github.com/lncc-sered/manual-sdumont2nd/wiki/06-%E2%80%90--Gerenciador-de-filas Início]
+----
+
 
 ==Previsão do início da execução de um job==
 O comando <tt>squeue -O JobID,Partition,StartTime -t PD -u $USER</tt> exibe o tempo esperado de quando um job pendente ('''PD = PENDING''') entrará em execução (coluna <tt>START_TIME</tt>). A data prevista informada é alterada levando em conta os fatores de prioridade que são constantemente recalculados. Dependendo dos recursos solicitados (tempo de execução, número de nós/cores), alguns jobs acabam aguardando na fila por um tempo maior que o previsto.
