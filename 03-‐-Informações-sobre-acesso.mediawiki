@@ -46,7 +46,9 @@ Ou acessar o balanceador de carga e depois saltar para um dos nós de login excl
 
 ===Acesso a partir do cluster Atena===
 
-De dentro da Rede Interna Corporativa da Petrobras (RIC), só é possível acessar os nós de login exclusivos ("ambiente Petrobras" descrito acima) a partir do cluster Atena (máquina atena02). 
+A partir da Rede Interna Corporativa da Petrobras (RIC) é possível acessar o "ambiente Petrobras" (nós de login exclusivos, descritos acima) diretamente, sem a necessidade de estabelecer a VPN previamente.
+
+De dentro da RIC da Petrobras só é possível acessar os nós de login exclusivos a partir do cluster Atena (máquina atena02). 
 
 O acesso dos usuários dos Projetos Petrobras é realizado exclusivamente a partir da '''máquina atena02''' com o comando:
 
