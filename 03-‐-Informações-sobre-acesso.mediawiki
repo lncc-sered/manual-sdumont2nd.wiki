@@ -65,7 +65,7 @@ Além deste alias simplificado, também é possível o acesso usando os IPs ou n
 
 Os nomes <tt>sdumont2nd6</tt> e <tt>sdumont2nd7</tt> estão registrados como um alias na máquina <tt>atena02</tt>, sendo o nome <tt>sdumont</tt> outro alias do servidor <tt>146.134.176.7</tt>. Não existe balanceador de carga (<tt>login.sdumont2nd.lncc.br</tt>) a partir do <tt>atena02</tt> para saltar para um dos nós em caso de manutenção do outro, devendo ser manual essa escolha pelo usuário, se necessário.
 
-'''ATENÇÃO''': Não é possível aos usuários de projetos do tipo Parceiros/ICTs acessar o SDumont2nd a partir do <tt>atena02</tt> ou de qualquer outro ambiente na Rede Interna Corporativa (RIC) Petrobras. Os usuários de projetos do tipo Parceiros/ICTs '''não possuem acesso aos nós de login exclusivos da Petrobras''' (descritos acima). 
+'''ATENÇÃO''': Não é permitido aos usuários de projetos do tipo Parceiros/ICTs acessar o SDumont2nd a partir do <tt>atena02</tt> ou de qualquer outro ambiente na Rede Interna Corporativa (RIC) Petrobras. Os usuários de projetos do tipo Parceiros/ICTs '''não têm acesso aos nós de login exclusivos da Petrobras''' (descritos acima). 
 
 
 =Acesso do Cluster à Internet=
