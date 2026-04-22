@@ -1,22 +1,25 @@
 =Informações gerais=
 * O Sistema Operacional do SDumont2nd é o '''RedHat Linux'''.
 * As conexões externas deverão obrigatoriamente ser feitas através da VPN do LNCC.
+** Com exceção das conexões oriundas do cluster Atena (Petrobras) - detalhes abaixo.
 * O acesso ao SDumont2dn deve ser feito por meio de SSH, após a conexão VPN ter sido estabelecida.
 ** A instalação e configuração do cliente SSH (Linux ou Windows) para acessar o SDumont2nd é de '''responsabilidade do próprio usuário(a)'''.
 * Atualmente, o acesso ao SDumont2nd é permitido apenas para projetos do [https://sdumont.lncc.br/alloc.php?pg=alloc# Programa de Alocação Premium], Projetos Petrobras e projetos Parceiros/ICTs.
 
 =Acessando o SDumont2nd=
-Existem 4 nós de login disponíveis para acesso ao SDumont2nd, conforme detalhamento abaixo:
+Existem 4 nós de login disponíveis para acesso ao SDumont2nd, conforme detalhamento abaixo. 
 
-Não é permitido a execução de aplicações nos nós de login (sdumont2nd[4-7]). Os processos em execução contínua, nesses nós, possuem um tempo limite de 30 minutos.
+'''ATENÇÃO''': Não é permitida a execução de aplicações nos nós de login (sdumont2nd[4-7]). Os processos em execução contínua, nesses nós, possuem um tempo limite de 30 minutos, com o intuito de realizar compilações ou transferências de arquivos. Caso a equipe de administração identifique a execução de aplicações nos nós de login, o processo será encerrado e o usuário será notificado.
 
-==Projetos SINAPAD PREMIUM, Parceiros PETROBRAS e ICTs==
+==Projetos SINAPAD PREMIUM, Parceiros PETROBRAS/ICTs==
+
 '''login.sdumont2nd.lncc.br'''
-Hostname do balanceador de carga para acesso ao SDumont2nd. Os usuários de projetos SINAPAD PREMIUM devem utilizar esse nome para acesso ao supercomputador.
+
+Hostname do balanceador de carga para acesso ao SDumont2nd. Os usuários de projetos SINAPAD PREMIUM ou Parceiros/ICTs devem utilizar esse nome para acesso ao supercomputador.
 
  ssh login.name@login.sdumont2nd.lncc.br
 
-Após concluir a conexão o usuário será direcionado para um dos dois nós de login abaixo.
+Após concluir a conexão, o usuário será direcionado para um dos dois nós de login abaixo.
 *sdumont2nd4 - 146.134.176.5
 *sdumont2nd5 - 146.134.176.6
 
@@ -24,6 +27,11 @@ O acesso também poderá ser feito diretamente para o nó de login desejado, ent
 
 
 ==Projetos PETROBRAS==
+
+O ambiente de acesso exclusivo da Petrobras é composto pelos nós de login sdumont2nd6 e sdumont2nd7. Estes só podem ser acessados por usuários façam parte de Projetos Petrobras. 
+
+Após estabelecer a VPN (a partir de uma rede particular ou da Universidade/Instituição), é possível acessar o ambiente conforme descrito abaixo:
+
 '''146.134.176.7 - sdumont2nd6 - não possui nome FQDN'''
 
 '''146.134.176.8 - sdumont2nd7 - não possui nome FQDN'''
@@ -35,6 +43,30 @@ Ou acessar o balanceador de carga e depois saltar para um dos nós de login excl
 
  ssh login.name@login.sdumont2nd.lncc.br
  ssh login.name@sdumont2nd7
+
+===Acesso a partir do cluster Atena===
+
+De dentro da Rede Interna Corporativa da Petrobras (RIC), só é possível acessar os nós de login exclusivos ("ambiente Petrobras" descrito acima) a partir do cluster Atena (máquina atena02). 
+
+O acesso dos usuários dos Projetos Petrobras é realizado exclusivamente a partir da '''máquina atena02''' com o comando:
+
+ ssh login.name@sdumont
+
+Além deste alias simplificado, também é possível o acesso usando os IPs ou nomes abaixo:
+
+'''146.134.176.7 - sdumont2nd6 - não possui nome FQDN'''
+
+'''146.134.176.8 - sdumont2nd7 - não possui nome FQDN'''
+
+ ssh login.name@146.134.176.7
+ ssh login.name@146.134.176.8
+ ssh login.name@sdumont2nd6
+ ssh login.name@sdumont2nd7
+
+Os nomes <tt>sdumont2nd6</tt> e <tt>sdumont2nd7</tt> estão registrados como um alias na máquina <tt>atena02</tt>, sendo o nome <tt>sdumont</tt> outro alias do servidor <tt>146.134.176.7</tt>. Não existe balanceador de carga (<tt>login.sdumont2nd.lncc.br</tt>) a partir do <tt>atena02</tt> para saltar para um dos nós em caso de manutenção do outro, devendo ser manual essa escolha pelo usuário, se necessário.
+
+'''ATENÇÃO''': Não é possível aos usuários de projetos do tipo Parceiros/ICTs acessar o SDumont2nd a partir do <tt>atena02</tt> ou de qualquer outro ambiente na Rede Interna Corporativa (RIC) Petrobras. Os usuários de projetos do tipo Parceiros/ICTs '''não possuem acesso aos nós de login exclusivos da Petrobras''' (descritos acima). 
+
 
 =Acesso do Cluster à Internet=
 
