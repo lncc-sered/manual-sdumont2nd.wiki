@@ -139,7 +139,8 @@ O desempenho obtido para esse teste foi de:
 
 
 # OBS: O argumento <tt>+p</tt> é usado para especificar o número de núcleos (cores ou tarefas) a serem usados, devendo ser configurado de acordo com o número de tarefas do job (<tt>--ntasks</tt>), bastando utilizar a variável de ambiente <tt>${SLURM_NTASKS}</tt> conforme o exemplo.
-# OBS: O argumento <tt>+devices</tt> especifica as GPUs usadas, devendo ser ajustada utilizando a variável de ambiente <tt>$CUDA_VISIBLE_DEVICES</tt>.
+# OBS: O argumento <tt>+devices</tt> especifica as GPUs usadas, devendo ser ajustado por meio da variável de ambiente <tt>$CUDA_VISIBLE_DEVICES</tt>.
+## Para as filas de alocação exclusiva (lncc-h100 e lncc-gh200), deve-se utilizar <tt>+devices 0,1,2,3</tt> para utilizar as 4 GPUs em uma única simulação.
 
 ----
 
@@ -176,6 +177,7 @@ $SINGULARITY $NAMD_EXE  +p${SLURM_NTASKS} +devices $CUDA_VISIBLE_DEVICES stmv_nv
 
 # OBS: O argumento <tt>+p</tt> é usado para especificar o número de núcleos (cores ou tarefas) a serem usados, devendo ser configurado de acordo com o número de tarefas do job (<tt>--ntasks</tt>), bastando utilizar a variável de ambiente <tt>${SLURM_NTASKS}</tt> conforme o exemplo.
 # OBS: O argumento <tt>+devices</tt> especifica as GPUs usadas, devendo ser ajustada utilizando a variável de ambiente <tt>$CUDA_VISIBLE_DEVICES</tt>.
+## Para as filas de alocação exclusiva (lncc-h100 e lncc-gh200), deve-se utilizar <tt>+devices 0,1,2,3</tt> para utilizar as 4 GPUs em uma única simulação.
 
 
 [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07.01-%E2%80%90-Jobs-para-aplica%C3%A7%C3%B5es-conhecidas Início]
