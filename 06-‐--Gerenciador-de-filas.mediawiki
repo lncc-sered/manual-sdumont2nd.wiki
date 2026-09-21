@@ -1,18 +1,18 @@
 =Informações Gerais=
-Não é permitido a execução de aplicações nos nós de login ('''sdumont[4-7]'''). Os processos em execução contínua, nesses nós, possuem um tempo limite de '''30''' minutos.
+Não é permitida a execução de aplicações nos nós de login ('''sdumont[4-7]'''). Os processos em execução contínua, nesses nós, possuem um tempo limite de '''30''' minutos.
 
-O gerenciador de filas utilizado é o '''Slurm v24.05.3''' (Customizado pela ATOS/EVIDEN). Todos os jobs devem ser submetidos através do Slurm.
+O gerenciador de filas utilizado é o '''Slurm v24.05.3''' (customizado pela ATOS/EVIDEN). Todos os jobs devem ser submetidos através do Slurm.
 
-Para consultar quais filas você possui acesso (e seus respectivos limites), basta executar o comando:
+Para consultar a quais filas você possui acesso (e seus respectivos limites), basta executar o comando:
  sacctmgr list user $USER -s format=partition%20,MaxJobs,MaxSubmit,MaxNodes,MaxCPUs,MaxWall
 
 =Limite de recursos em execução=
 
-O limite de jobs em execução é feito através da quantidade total de recursos que um usuário pode ter em execução. O limite wallclock máximo dos jobs foi reduzido visando reduzir o tempo de espera em fila. '''Recomendamos que todos os usuários implementem mecanismos de checkpoint/restart''' em seus jobs para evitar a perda de dados caso o job seja finalizado antes do previsto.
+O limite de jobs em execução é definido pela quantidade total de recursos que um usuário pode ter em execução. O limite wallclock máximo dos jobs foi reduzido visando reduzir o tempo de espera em fila. '''Recomendamos que todos os usuários implementem mecanismos de checkpoint/restart''' em seus jobs para evitar a perda de dados caso o job seja finalizado antes do previsto.
 
-Recomendamos também que as demandas de trabalho que exijam um tempo superior ao wallclock máximo da fila sejam organizadas em multiplos jobs com dependencia através do parâmetro <tt>--dependency</tt> do SLURM. [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs#user-content-Jobs_com_dependncia Exemplo de submissão de jobs com dependência]
+Recomendamos também que as demandas de trabalho que exijam um tempo superior ao wallclock máximo da fila sejam organizadas em múltiplos jobs com dependência através do parâmetro <tt>--dependency</tt> do SLURM. [https://github.com/lncc-sered/manual-sdumont2nd/wiki/07-%E2%80%90-Submeter-Jobs#user-content-Jobs_com_dependncia Exemplo de submissão de jobs com dependência]
 
-A quantidade limite de recursos em execução está presente nas tabelas sobre as filas, na coluna "'''Recursos em execução'''". O limite máximo de jobs em execução fica restrito à quantidade de recursos que um usuário pode utilizar, relativo a quantidade de nós. Após alocar estes recursos (ter jobs em execução), os outros jobs submetidos, solicitando para utilizar recursos além do limite permitido, ficarão presos na fila com o motivo indicando QOS (<tt>QOSMaxCpuPerNode</tt>, <tt>QOSMaxGRESPerUser</tt>, etc).
+A quantidade limite de recursos em execução está presente nas tabelas sobre as filas, na coluna "'''Recursos em execução'''". O limite máximo de jobs em execução fica restrito à quantidade de recursos que um usuário pode utilizar, relativa à quantidade de nós. Após alocar estes recursos (ter jobs em execução), os outros jobs submetidos, solicitando utilizar recursos além do limite permitido, ficarão presos na fila com o motivo indicando QOS (<tt>QOSMaxCpuPerNode</tt>, <tt>QOSMaxGRESPerUser</tt>, etc.).
 
 <!--
 Exemplo: 
@@ -24,20 +24,20 @@ Exemplo:
 * Projetos SINAPAD/LNCC - Total de recursos alocáveis: recursos relativos à '''4 nós inteiros'''
 * Parceiros/ICTs - Total de recursos alocáveis: recursos relativos à '''10 nós inteiros'''
 
-Ex: um usuário pode, contanto que haja recursos disponíveis, ter até 8 jobs em execução (cada utilizando 1 GPU, que pode ser em 8 nós diferentes), 2 jobs (cada utilizando 4 GPUs) ou 1 job (utilizando as 8 gpus de dois nós). OBS: o mesmo é válido para a quantidade de CPUs (cores).
+Ex.: um usuário pode, contanto que haja recursos disponíveis, ter até 8 jobs em execução (cada utilizando 1 GPU, que pode ser em 8 nós diferentes), 2 jobs (cada utilizando 4 GPUs) ou 1 job (utilizando as 8 gpus de dois nós). OBS: o mesmo é válido para a quantidade de CPUs (cores).
 
 '''Nós GPU H100 e GPU GH200'''
 
 Total de recursos alocáveis: recursos relativos à '''2 nós inteiros'''
 
-Ex: um usuário pode, contanto que haja recursos disponíveis, ter até 8 jobs em execução (cada utilizando 1 GPU, que pode ser em 8 nós diferentes), 2 jobs (cada utilizando 4 GPUs) ou 1 job (utilizando as 8 gpus de dois nós). OBS: o mesmo é válido para a quantidade de CPUs (cores).
+Ex.: um usuário pode, contanto que haja recursos disponíveis, ter até 8 jobs em execução (cada utilizando 1 GPU, que pode ser em 8 nós diferentes), 2 jobs (cada utilizando 4 GPUs) ou 1 job (utilizando as 8 gpus de dois nós). OBS: o mesmo é válido para a quantidade de CPUs (cores).
 
 
 '''Nós MI300A'''
 
 Total de recursos alocáveis: recursos relativos à '''1 nó inteiro'''. 
 
-Ex: um usuário pode, contanto que haja recursos disponíveis, ter até 2 jobs em execução (cada utilizando 1 GPU, que pode ser em 2 nós diferentes), 1 job (utilizando as 2 gpus do nó). OBS: o mesmo é válido para a quantidade de CPUs (cores).
+Ex.: um usuário pode, contanto que haja recursos disponíveis, ter até 2 jobs em execução (cada utilizando 1 GPU, que pode ser em 2 nós diferentes), 1 job (utilizando as 2 gpus do nó). OBS: o mesmo é válido para a quantidade de CPUs (cores).
 
 
 '''Nós ARM'''
@@ -48,7 +48,7 @@ Total de recursos alocáveis: '''1 job''' e '''1 nó'''.
 
 ==Cenários de uso==
 
-Abaixo um cenário para exemplificar a alocação de recursos e as possibilidades existentes, usando como base a arquitetura H100.
+Abaixo, um cenário para exemplificar a alocação de recursos e as possibilidades existentes, usando como base a arquitetura H100.
 
 Levando em consideração que é permitido o uso em execução de recursos equivalentes a 2 nós inteiros, no total, um usuário de um projeto premium (SINAPAD/LNCC) teria direito a utilizar, como limite global:
 
@@ -160,21 +160,21 @@ A fila <tt>lncc-cpu_amd</tt> também permite o compartilhamento.
 
 ==Wallclock (<sup>3</sup>)==
 
-Uma das fases de liberação do SDumont2nd foi o período chamado de "Early Access", onde alguns projetos selecioados pelo Comitê Gestor do SDumont utilizaram o ambiente em carater preliminar, analisando questões como desempenho e usabilidade. 
+Uma das fases de liberação do SDumont2nd foi o período chamado de "Early Access", em que alguns projetos selecionados pelo Comitê Gestor do SDumont utilizaram o ambiente em caráter preliminar, analisando questões como desempenho e usabilidade. 
 
 <!--As análises obtidas desses projetos foi de que... -->
 
-O tempo máximo de execução '''(Wallclock) de 24 horas''' para as filas com GPU, adotado para fase operacional do SDumont levou em consideração as análises obtidas durante o "Early Access" e também foi baseada em levantamentos feitos junto a centros europeus de propósito e capacidade semelhante ao SDumont (em particular, no que concerne àqueles intensamente apoiados em GPUs). 
+O tempo máximo de execução '''(Wallclock) de 24 horas''' para as filas com GPU, adotado para fase operacional do SDumont levou em consideração as análises obtidas durante o "Early Access" e também foi baseado em levantamentos feitos junto a centros europeus de propósito e capacidade semelhantes ao SDumont (em particular, no que concerne àqueles intensamente apoiados em GPUs). 
 
 Para balancear o tempo de 24 horas, mais curto em relação ao SDumont1, a quantidade de jobs que podem ser submetidos aumentou para 30. É fortemente recomendado o uso de checkpoint como forma de viabilizar simulações e treinamentos que necessitem de tempos de execução mais longos.
 
 ==Cálculo de Unidades de Alocação (UAs)==
 
-<b>ATENÇÃO: O CÁLCULO DE UTILIZAÇÃO DE UAs SÓ É REALIZADA PARA PROJETOS PREMIUM!</b>
+<b>ATENÇÃO: O CÁLCULO DE UTILIZAÇÃO DE UAs SÓ É REALIZADO PARA PROJETOS PREMIUM E STANDARDAI!</b>
 
-Para fins de alocação e contabilização de uso, pesquisadores que ganham acesso aos recursos do SDumont2nd recebem uma cota de '''Unidades de Alocação (UA)'''. Cada UA corresponde à alocação por um recurso de um nó de computação por uma hora. 
+Para fins de alocação e contabilização de uso, pesquisadores que ganham acesso aos recursos do SDumont2nd recebem uma cota de '''Unidades de Alocação (UA)'''. Cada UA corresponde à alocação de um recurso de um nó de computação por uma hora. 
 
-Dependendo da arquitetura, o número de recursos alocados de uma fila no SDumont2nd (núcleos no caso dos nós com CPU somente; GPUs no caso dos nós com GPU) possuem um custo associado por hora, conforme a tabela a seguir:
+Dependendo da arquitetura, o número de recursos alocados de uma fila no SDumont2nd (núcleos no caso dos nós com CPU somente; GPUs no caso dos nós com GPU) possui um custo associado por hora, conforme a tabela a seguir:
 
 {|
 ! fila
@@ -252,9 +252,9 @@ Dependendo da arquitetura, o número de recursos alocados de uma fila no SDumont
 
 Ou seja:
 * O uso de '''1 núcleo''' da arquitetura ''CPU AMD Genoa-X 9684X'' por '''uma hora''' custa '''1 UA'''.
-* O uso de '''1 GPU''' da arquiteutra ''H100'' por '''uma hora''' custa '''200 UAs'''.
-* O uso de '''1 GPU''' da arquiteutra ''GH200'' por '''uma hora''' custa '''170 UAs'''.
-* O uso de '''1 GPU''' da arquiteutra ''MI300A'' por '''uma hora''' custa '''150 UAs'''.
+* O uso de '''1 GPU''' da arquitetura ''H100'' por '''uma hora''' custa '''200 UAs'''.
+* O uso de '''1 GPU''' da arquitetura ''GH200'' por '''uma hora''' custa '''170 UAs'''.
+* O uso de '''1 GPU''' da arquitetura ''MI300A'' por '''uma hora''' custa '''150 UAs'''.
 * O uso de '''1 núcleo''' da arquitetura ''ARM Nvidia Grace-Grace C2 Super-Chip'' por '''uma hora''' custa '''1 UA'''.
 
 A última coluna, '''limite UAs''', consiste na quantidade total de UAs que um projeto Premium consumiria, caso utilizasse de maneira ininterrupta o máximo de recursos de cada fila durante os três anos de vigência do projeto (normal+extensão).
