@@ -1,10 +1,10 @@
 =Filesystem e Armazenamento=
 
-O SDumont2nd  não possui um HOMEDIR em sistema de armazenamento dedicado, nos moldes do SDumont (HOMEDIR -> /prj). Desse forma, tanto a variável $HOME quando a $SCRATCH apontam para a área de armazenamento do Lustre (/scratch ou /petrobr).
+O SDumont2nd  não possui um HOMEDIR em sistema de armazenamento dedicado, nos moldes do SDumont (HOMEDIR -> /prj). Dessa forma, tanto a variável $HOME quanto a $SCRATCH apontam para a área de armazenamento do Lustre (/scratch ou /petrobr).
 
-'''IMPORTANTE: Os dados armazenado no SDumont2nd NÃO POSSUEM BACKUP. Os usuários são responsáveis por manter uma copia dos seus dados.'''
+'''IMPORTANTE: Os dados armazenados no SDumont2nd NÃO POSSUEM BACKUP. Os usuários são responsáveis por manter uma cópia dos seus dados.'''
 
-Os arquivos podem ser copiados de e para o SDumont2nd através da Internet utilizando o comando o "scp" do SSH.
+Os arquivos podem ser copiados de e para o SDumont2nd através da Internet utilizando o comando "scp" do SSH.
 
 Para movimentação dos dados entre o SDumont e o SDumont2nd deverá ser utilizado o DTN (Data Transfer Node). Mais detalhes em [DTN - Data Transfer Node]
 
@@ -21,7 +21,7 @@ Com 2 desses sistemas, a solução será capaz de manter mais de 100 GB/s para o
 ==Estrutura do sistema de arquivos==
 Essas áreas de armazenamento devem ser utilizadas da seguinte forma:
 
-'''Projetos SINAPAD PREMIUM'''
+'''Projetos SINAPAD PREMIUM/STANDARDAI'''
 * A área de SCRATCH dos projetos SINAPAD possui a seguinte estrutura: <tt>/scratch/SIGLA-DO-PROJETO</tt>
 ** Essa é a área compartilhada entre todos os usuários do projeto.
 ** Possui uma única quota para todo o projeto definida no momento da criação.
@@ -32,7 +32,7 @@ Essas áreas de armazenamento devem ser utilizadas da seguinte forma:
 * A área de SCRATCH dos projetos PETROBRAS possui a seguinte estrutura: <tt>/petrobr/SIGLA-DO-PROJETO</tt>
 ** Essa é a área de uso comum entre todos os usuários pertencentes à esse projeto e é onde deverão armazenar os dados utilizados para processamento e as respectivas saídas.
 ** Possui uma única quota para todo o projeto definida no momento da criação.
-* O HOMEDIR dos usuários de projetos PETROBRAS possuirão a seguinte estrutura: <tt>/petrobr/home/LOGIN.USUARIO</tt>
+* O HOMEDIR dos usuários de projetos PETROBRAS possuirá a seguinte estrutura: <tt>/petrobr/home/LOGIN.USUARIO</tt>
 ** Cada usuário possui quota de '''100GB''' no HOMEDIR. 
 * Cada usuário possui um limite máximo de 10.000.000 (dez milhões) de arquivos no sistema de arquivos Lustre (/petrobr).
 
@@ -41,7 +41,7 @@ Essas áreas de armazenamento devem ser utilizadas da seguinte forma:
 * A área de SCRATCH dos projetos PARCEIROS/ICTs possui a seguinte estrutura: <tt>/petrobr/parceirosbr/SIGLA-DO-PROJETO</tt>
 ** Essa é a área de uso comum entre todos os usuários pertencentes à esse projeto e é onde deverão armazenar os dados utilizados para processamento e as respectivas saídas.
 ** Possui uma única quota para todo o projeto definida no momento da criação.
-* O HOMEDIR dos usuários de projetos PARCEIROS/ICTs possuirão a seguinte estrutura: <tt>/petrobr/parceirosbr/home/LOGIN.USUARIO</tt>
+* O HOMEDIR dos usuários de projetos PARCEIROS/ICTs possuirá a seguinte estrutura: <tt>/petrobr/parceirosbr/home/LOGIN.USUARIO</tt>
 ** Cada usuário possui quota de '''100GB''' no HOMEDIR.
 * Cada usuário possui um limite máximo de 10.000.000 (dez milhões) de arquivos no sistema de arquivos Lustre (/petrobr).
 
