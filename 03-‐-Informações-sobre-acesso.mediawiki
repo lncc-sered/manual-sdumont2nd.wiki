@@ -4,18 +4,18 @@
 ** Com exceção das conexões oriundas do cluster Atena (Petrobras) - detalhes abaixo.
 * O acesso ao SDumont2dn deve ser feito por meio de SSH, após a conexão VPN ter sido estabelecida.
 ** A instalação e configuração do cliente SSH (Linux ou Windows) para acessar o SDumont2nd é de '''responsabilidade do próprio usuário(a)'''.
-* Atualmente, o acesso ao SDumont2nd é permitido apenas para projetos do [https://sdumont.lncc.br/alloc.php?pg=alloc# Programa de Alocação Premium], Projetos Petrobras e projetos Parceiros/ICTs.
+* Atualmente, o acesso ao SDumont2nd é permitido apenas para projetos dos [https://sdumont.lncc.br/alloc.php?pg=alloc# Programas de Alocação Premium] e StandardAI, Projetos Petrobras e projetos Parceiros/ICTs.
 
 =Acessando o SDumont2nd=
 Existem 4 nós de login disponíveis para acesso ao SDumont2nd, conforme detalhamento abaixo. 
 
 '''ATENÇÃO''': Não é permitida a execução de aplicações nos nós de login (sdumont2nd[4-7]). Os processos em execução contínua, nesses nós, possuem um tempo limite de 30 minutos, com o intuito de realizar compilações ou transferências de arquivos. Caso a equipe de administração identifique a execução de aplicações nos nós de login, o processo será encerrado e o usuário será notificado.
 
-==Projetos SINAPAD PREMIUM, Parceiros PETROBRAS/ICTs==
+==Projetos SINAPAD, Parceiros PETROBRAS/ICTs==
 
 '''login.sdumont2nd.lncc.br'''
 
-Hostname do balanceador de carga para acesso ao SDumont2nd. Os usuários de projetos SINAPAD PREMIUM ou Parceiros/ICTs devem utilizar esse nome para acesso ao supercomputador.
+Hostname do balanceador de carga para acesso ao SDumont2nd. Os usuários de projetos SINAPAD (PREMIUM e STANDARDAI) ou Parceiros/ICTs devem utilizar esse nome para acesso ao supercomputador.
 
  ssh login.name@login.sdumont2nd.lncc.br
 
