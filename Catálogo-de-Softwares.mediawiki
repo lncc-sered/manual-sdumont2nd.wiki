@@ -1,11 +1,11 @@
-*O LNCC mantém um catálogo de softwares homologados para o ambiente do SDumont2nd. Esse catalogo será formado pelos principais softwares e bibliotecas utilizados pela comunidade científica.
+*O LNCC mantém um catálogo de softwares homologados para o ambiente do SDumont2nd. Esse catálogo será formado pelos principais softwares e bibliotecas utilizados pela comunidade científica.
 *A inclusão de novos softwares no catálogo depende de aprovação do Comitê Técnico do SDumont.
 *A remoção de um software ou versão será notificada aos usuários com 60 dias de antecedência.
-*Versões RC (release candidate) ou que o fabricante/desenvolvedor não aponte como estável não poderão fazer parte do catálogo.
-*A instalação de aplicações python deverá ser realizada pelo próprio usuário, utilizando um ambiente virtual Conda, conforme descrito [https://github.com/lncc-sered/manual-sdumont2nd/wiki/09-%E2%80%90-FAQ#user-content-Pacotes_PythonR_e_Ambientes_Virtuais aqui].
+*Versões RC (release candidate) ou que o fabricante/desenvolvedor não aponte como estáveis não poderão fazer parte do catálogo.
+*A instalação de aplicações Python deverá ser realizada pelo próprio usuário, utilizando um ambiente virtual Conda, conforme descrito [https://github.com/lncc-sered/manual-sdumont2nd/wiki/09-%E2%80%90-FAQ#user-content-Pacotes_PythonR_e_Ambientes_Virtuais aqui].
 *A utilização de softwares que não fazem parte do catálogo será de responsabilidade exclusiva dos usuários.
-** Será responsabilidade do próprio usuário realizar a compilação de aplicações que não fazem parte do catálogo, incluíndo aplicações de desenvolvimento próprio.
-** A equipe do Helpdesk poderá auxiliar na compilação, tirando dúvidas sobre a utilização das ferramentas e compiladores, ou instalando alguma bibliteca que seja dependência.
+** Será responsabilidade do próprio usuário realizar a compilação de aplicações que não fazem parte do catálogo, incluindo aplicações de desenvolvimento próprio.
+** A equipe do Helpdesk poderá auxiliar na compilação, tirando dúvidas sobre a utilização das ferramentas e compiladores, ou instalando alguma biblioteca que seja dependência.
 
 
 Versão: 1.0
